@@ -1,0 +1,90 @@
+{
+  "schema": "devin-baseline.implementation_gate/v1",
+  "gate_id": "voice-ipc-tip-connector",
+  "task_id": "voice-ipc-tip-connector",
+  "gate_type": "normal",
+  "status": "under_review",
+  "scope": {
+    "summary": "TIPに named pipe client を追加し、Hapemos voice service からのバイナリフレームイベントを既存 TipVoiceInputController/Bridge (HandleVoiceInputEvent) へ marshal する。wire protocol v1 は共有DR voice-ipc-bridge で定義",
+    "in_scope": [
+      "src/win32/tip/tip_voice_input_client.h",
+      "src/win32/tip/tip_voice_input_client.cc",
+      "src/win32/tip/tip_voice_input_client_test.cc",
+      "src/win32/tip/tip_voice_input_frame.h",
+      "src/win32/tip/tip_voice_input_frame.cc",
+      "src/win32/tip/tip_voice_input_frame_test.cc",
+      "src/win32/tip/tip_text_service.h",
+      "src/win32/tip/tip_text_service.cc",
+      "src/win32/tip/tip_private_context.h",
+      "src/win32/tip/tip_private_context.cc",
+      "src/win32/tip/BUILD.bazel",
+      "docs/dr/voice-ipc-bridge.md",
+      ".devin/implementation_gates/voice-ipc-tip-connector.json"
+    ],
+    "out_of_scope": [
+      "voice service 本体（Hapemos repo・別gate voice-ipc-service）",
+      "実ASR、マイク取得、network通信、socket/HTTP IPC",
+      "auto-submit、continuous dictation、candidate選択",
+      "capability token / 相互認証",
+      "commands.proto、server/session/converter 本体の変更",
+      "installer/MSI/署名、language bar menu、hotkey",
+      "実アプリでの実機検証（ユーザー作業）"
+    ]
+  },
+  "expected_files": [
+    "src/win32/tip/tip_voice_input_client.h",
+    "src/win32/tip/tip_voice_input_client.cc",
+    "src/win32/tip/tip_voice_input_client_test.cc",
+    "src/win32/tip/tip_voice_input_frame.h",
+    "src/win32/tip/tip_voice_input_frame.cc",
+    "src/win32/tip/tip_voice_input_frame_test.cc",
+    "src/win32/tip/tip_text_service.h",
+    "src/win32/tip/tip_text_service.cc",
+    "src/win32/tip/tip_private_context.h",
+    "src/win32/tip/tip_private_context.cc",
+    "src/win32/tip/BUILD.bazel",
+    "docs/dr/voice-ipc-bridge.md",
+    ".devin/implementation_gates/voice-ipc-tip-connector.json"
+  ],
+  "references": [
+    "AGENTS.md",
+    "docs/security/invariants.md",
+    "docs/security/architecture.md",
+    "docs/security/threat_model.md",
+    "src/win32/tip/tip_voice_input_controller.h",
+    "src/win32/tip/tip_voice_input_bridge.h",
+    "src/win32/tip/tip_text_service.cc",
+    "docs/dr/voice-ipc-bridge.md",
+    "docs/dr/mozkey-tip-voice-bridge-prototype.md",
+    "I:/Programming/Hapemos/docs/dr/2026-12-10-mozkey-voice-ime-integration.md"
+  ],
+  "detailed_dr": {
+    "path": "docs/dr/voice-ipc-bridge.md",
+    "required": true
+  },
+  "people": {
+    "author": "devin",
+    "reviewer": "devin",
+    "approved_by": null
+  },
+  "approval": {
+    "approved_at": null,
+    "expires_at": null,
+    "evidence": "承認待ち。DR確認項目1-6のユーザー回答を得てから approved へ更新する",
+    "renewals": []
+  },
+  "commit": {
+    "required_trailer": "Gate: voice-ipc-tip-connector"
+  },
+  "verification": {
+    "required": true,
+    "commands": [
+      "cd src && BAZEL_LLVM=I:/Programming/hapemos-ime/src/third_party/llvm npx --yes @bazel/bazelisk test --config oss_windows -c dbg --test_output=errors //win32/tip:tip_voice_input_frame_test //win32/tip:tip_voice_input_client_test",
+      "cd src && BAZEL_LLVM=I:/Programming/hapemos-ime/src/third_party/llvm npx --yes @bazel/bazelisk test --config oss_windows -c dbg --test_output=errors //win32/tip:tip_voice_input_controller_test //win32/tip:tip_voice_input_bridge_test",
+      "git diff --check",
+      "python I:/Programming/devin-baseline/tools/implementation_gate/verify.py --root I:/Programming/hapemos-ime --staged",
+      "python I:/Programming/devin-baseline/tools/implementation_gate/verify.py --root I:/Programming/hapemos-ime --unpushed"
+    ],
+    "results": []
+  }
+}
