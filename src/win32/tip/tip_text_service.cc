@@ -78,6 +78,7 @@
 #include "win32/tip/tip_thread_context.h"
 #include "win32/tip/tip_ui_handler.h"
 #include "win32/tip/tip_voice_input_bridge.h"
+#include "win32/tip/tip_voice_input_client.h"
 
 namespace mozc {
 namespace win32 {
@@ -114,6 +115,7 @@ volatile bool g_module_unloaded = false;
 volatile DWORD g_tls_index = TLS_OUT_OF_INDEXES;
 
 constexpr UINT kUpdateUIMessage = WM_USER;
+constexpr UINT kVoiceInputMessage = WM_USER + 1;
 constexpr UINT_PTR kDelayedSessionCommandTimerId = 1;
 constexpr UINT_PTR kFocusIndicatorMouseTimerId = kDelayedSessionCommandTimerId + 1;
 constexpr UINT_PTR kFirstDynamicTimerId = kFocusIndicatorMouseTimerId + 1;
@@ -523,6 +525,9 @@ class TipTextServiceImpl
       return S_OK;
     }
 
+    // Stop the voice pipe client before its delivery window goes away.
+    voice_input_client_.Stop();
+
     // Stop advising the ITfThreadFocusSink events.
     UninitThreadFocusSink();
 
@@ -614,6 +619,15 @@ class TipTextServiceImpl
     if (FAILED(result)) {
       LOG(ERROR) << "InitTaskWindow failed: " << result;
       return Deactivate();
+    }
+
+    // Opt-in voice IPC connector (DR: docs/dr/voice-ipc-bridge.md).
+    // Disabled unless HAPEMOS_VOICE_INPUT is set; clearing it and
+    // restarting the host application rolls the connector back out.
+    wchar_t voice_env[2] = {};
+    if (::GetEnvironmentVariableW(L"HAPEMOS_VOICE_INPUT", voice_env, 2) >
+        0) {
+      voice_input_client_.Start(task_window_handle_, kVoiceInputMessage);
     }
 
     // Theme following is non-critical to text input itself.  Keep the IME
@@ -872,6 +886,9 @@ class TipTextServiceImpl
       TipEditSession::OnSetFocusAsync(this, document_manager.get(), false);
     }
     TipUiHandler::OnFocusChange(this, document_manager.get());
+    // OS-level keyboard focus entered this thread: claim the voice
+    // service's delivery target for this connection.
+    voice_input_client_.ReportFocus(true);
     return S_OK;
   }
   STDMETHODIMP OnKillThreadFocus() override {
@@ -880,6 +897,7 @@ class TipTextServiceImpl
     }
     ResetFocusIndicator();
     InvalidateAllVoiceInput();
+    voice_input_client_.ReportFocus(false);
     // See the comment in OnSetThreadFocus().
     TipUiHandler::OnFocusChange(this, nullptr);
     return S_OK;
@@ -1392,6 +1410,8 @@ class TipTextServiceImpl
           private_context->get()->mutable_voice_input_bridge() != nullptr) {
         private_context->get()->mutable_voice_input_bridge()->Invalidate();
       }
+    }
+  }
 
   HRESULT OnDocumentMgrChanged(ITfDocumentMgr* document_mgr) {
     // nullptr document is not an error.
@@ -1812,6 +1832,11 @@ class TipTextServiceImpl
         return 0;
       }
 
+      if (message == kVoiceInputMessage) {
+        self->OnVoiceInputMessage();
+        return 0;
+      }
+
       if (message == WM_TIMER && wparam == kFocusIndicatorMouseTimerId) {
         self->OnFocusIndicatorMouseTimer();
         return 0;
@@ -1823,6 +1848,27 @@ class TipTextServiceImpl
     }
 
     return ::DefWindowProcW(window_handle, message, wparam, lparam);
+  }
+
+  // Marshaled voice events are applied to the currently focused
+  // ITfContext only; a focus change between service-side routing and
+  // delivery is rechecked here so text never lands on a stale context.
+  void OnVoiceInputMessage() {
+    if (voice_input_client_.ConsumeDisconnectFlag()) {
+      InvalidateAllVoiceInput();
+    }
+    while (auto event = voice_input_client_.PopEvent()) {
+      wil::com_ptr_nothrow<ITfDocumentMgr> document_mgr;
+      if (FAILED(thread_mgr_->GetFocus(&document_mgr)) || !document_mgr) {
+        continue;
+      }
+      wil::com_ptr_nothrow<ITfContext> context;
+      if (FAILED(document_mgr->GetTop(&context)) || !context) {
+        continue;
+      }
+      EnsurePrivateContextExists(context.get());
+      HandleVoiceInputEvent(context.get(), *event);
+    }
   }
 
   void OnFocusIndicatorMouseTimer() {
@@ -2038,6 +2084,9 @@ class TipTextServiceImpl
   };
   UINT_PTR next_delayed_session_timer_id_ = kFirstDynamicTimerId;
   std::map<UINT_PTR, PendingDelayedSessionCommand> delayed_session_commands_;
+
+  // Outbound pipe client for the local Hapemos voice service.
+  TipVoiceInputClient voice_input_client_;
 };
 
 }  // namespace

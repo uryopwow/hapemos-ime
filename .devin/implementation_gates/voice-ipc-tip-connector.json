@@ -3,7 +3,7 @@
   "gate_id": "voice-ipc-tip-connector",
   "task_id": "voice-ipc-tip-connector",
   "gate_type": "normal",
-  "status": "under_review",
+  "status": "approved",
   "scope": {
     "summary": "TIPに named pipe client を追加し、Hapemos voice service からのバイナリフレームイベントを既存 TipVoiceInputController/Bridge (HandleVoiceInputEvent) へ marshal する。wire protocol v1 は共有DR voice-ipc-bridge で定義",
     "in_scope": [
@@ -65,12 +65,12 @@
   "people": {
     "author": "devin",
     "reviewer": "devin",
-    "approved_by": null
+    "approved_by": "yoshi"
   },
   "approval": {
-    "approved_at": null,
-    "expires_at": null,
-    "evidence": "承認待ち。DR確認項目1-6のユーザー回答を得てから approved へ更新する",
+    "approved_at": "2026-12-13",
+    "expires_at": "2027-01-12",
+    "evidence": "ユーザー明示承認「承認・実装開始」（2026-12-13）。voice-ipc-bridge 設計・実装を承認。イベント粒度は final-only 既定で実装（partial は後続gate）",
     "renewals": []
   },
   "commit": {

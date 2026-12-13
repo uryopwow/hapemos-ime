@@ -66,3 +66,30 @@
   旧dirはアーカイブとして残存）
 - remote 構成: `origin`=koyasi777/mozkey(upstream)、`fork`=uryopwow/hapemos-ime。
   以後のpush先は `fork`
+
+## 2026-12-13 — voice-ipc-tip-connector 実装(gate検証PASS)
+
+- 共有DR `docs/dr/voice-ipc-bridge.md` に基づく TIP 側コネクタ実装。
+  Hapemos voice service (named pipe `\.\pipe\HapemosVoiceInput`) への
+  outbound connect + wire v1 バイナリフレーム送受信。
+- 新規: `tip_voice_input_frame.{h,cc}` (encode/decode, fail-closed:
+  unknown type/bad version/oversize/bad UTF-8 → reject+poison)、
+  `tip_voice_input_client.{h,cc}` (overlapped pipe I/O worker thread,
+  HELLO送信, FOCUS latest-wins, 3s reconnect backoff, bounded event
+  queue 64 → PostMessage marshal)、各 gtest。
+- 配線 `tip_text_service.cc`: `kVoiceInputMessage=WM_USER+1` で
+  OnVoiceInputMessage → focused ITfContext解決 → HandleVoiceInputEvent。
+  focus 報告: OnSetThreadFocus→true / OnKillThreadFocus→false。
+  disconnect 検知 → InvalidateAllVoiceInput。
+  opt-in: 環境変数 `HAPEMOS_VOICE_INPUT` 未設定では client 非起動
+  (rollback: env除去+host再起動)。
+- 既存破壊修正: `InvalidateAllVoiceInput` の閉じbrace 2個が commit
+  `bc123b7` (rename) で欠落 → tip_text_service_impl がコンパイル不可
+  だったのを復旧(本gateの配線作業で発覚)。
+- 検証: bazel test 4/4 pass (frame/client/controller/bridge)、
+  tip_text_service_impl + tip_voice_input_probe build OK、
+  `git diff --check` clean、gate `--staged` PASS。
+- stale gate整理: `mozkey-tip-voice-bridge-prototype`(verified)・
+  `rename-to-hapemos`(approved/実装push済) → closed(曖昧判定解消)。
+- 未コミット残置: `.devin/hooks.v1.json`(kosmos ローカルhook設定)、
+  `data/`(生成evidence)。

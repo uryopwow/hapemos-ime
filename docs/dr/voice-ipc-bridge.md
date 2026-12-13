@@ -129,6 +129,10 @@
 
 ## 指摘一覧
 
+- 🔴 本 gate は prototype の内部入口を外部プロセスから到達可能な IPC へ
+  開放する。wire format の検証が甘いとアプリへの任意テキスト注入経路に
+  なりうるため、bounded size・未知type拒否・malformed即切断の
+  fail-closed は必須である。
 - 🟡 TIP は arbitrary host process のため、service 側で client を強く認証できない。
   同一 user/session 内の悪意 process によるイベント注入は残余リスク
   （capability token は別 gate で検討）
