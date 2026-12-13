@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mozkey Zenz runtime pin synchronization and fail-closed integrity checks.
+"""hapemos Zenz runtime pin synchronization and fail-closed integrity checks.
 
 No network access, Git writes, installer changes, or execution of binaries.
 Only `sync --write` edits approved text consumers; binaries and historical
@@ -159,7 +159,7 @@ def rules(data: dict) -> list[Rule]:
         Rule(wc, "Windows contract arm64 provenance", r'(?P<prefix>^- Portable ARM64 candidate SHA256: `)(?P<value>[0-9a-fA-F]{64})(?P<suffix>`)', w["arm64"]["sha256"]),
         markdown(wn, "Windows third-party source tag", "- Source tag: ", tag),
         markdown(wn, "Windows third-party source commit", "- Source commit: ", commit),
-        markdown(wn, "Windows third-party patch", "- Mozkey tokenizer compatibility patch SHA256: ", patch),
+        markdown(wn, "Windows third-party patch", "- hapemos tokenizer compatibility patch SHA256: ", patch),
         markdown(wn, "Windows third-party vocab", "- Patched src/llama-vocab.cpp SHA256: ", vocab),
         Rule(wn, "Windows notices x64 EXE", r'(?P<prefix>Windows x64 is [^\r\n(]+\(SHA256 )(?P<value>[0-9a-fA-F]{64})(?P<suffix>\))', w["x64"]["sha256"]),
         Rule(wn, "Windows notices ARM64 EXE", r'(?P<prefix>Windows ARM64 is [^\r\n(]+\(SHA256 )(?P<value>[0-9a-fA-F]{64})(?P<suffix>\))', w["arm64"]["sha256"]),
@@ -277,7 +277,7 @@ def main(argv: list[str] | None = None) -> int:
     require(not ns.write or ns.action == "sync", "--write valid only with sync")
     root = ns.repo.resolve()
     data = read_lock(root)
-    print("===== MOZKEY ZENZ RUNTIME LOCK =====")
+    print("===== HAPEMOS ZENZ RUNTIME LOCK =====")
     print(f"Action={ns.action} Write={ns.write} Schema={data['schema_version']}")
     print("WindowsPin=" + data["windows"]["upstream"]["tag"] + "@" + data["windows"]["upstream"]["commit"])
     print("macOSPin=" + data["macos"]["upstream"]["tag"] + "@" + data["macos"]["upstream"]["commit"])

@@ -20,7 +20,7 @@ This product includes third-party software and model files.
 - Source repository URL: https://github.com/ggml-org/llama.cpp
 - Source tag: v0.7.0
 - Source commit: 620d2225cc436ab0b001e3200e590e3b286ef9ab
-- Mozkey tokenizer compatibility patch SHA256: 6DB5C11B2DA8415D6B37200EC6AA4F3FDCDDE8EFB1E7A71375FE331A7B0E829A
+- Hapemos tokenizer compatibility patch SHA256: 6DB5C11B2DA8415D6B37200EC6AA4F3FDCDDE8EFB1E7A71375FE331A7B0E829A
 - Patched src/llama-vocab.cpp SHA256: 2CEF3BDD758D9F2EB4CB80C1FC149C75461E9E32AF06E03D67D99E36FF69BBED
 - Source assets:
   - x64/llama-server.exe

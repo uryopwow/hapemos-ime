@@ -1,4 +1,4 @@
-// Mozkey built-in English spelling presets.
+// hapemos built-in English spelling presets.
 // Each row is {lowercase_romaji, preferred_ASCII, automatic_bool}.
 // true = AUTO_ASCII; false = CANDIDATE_ONLY.
 // This is a compile-time list, not a file loaded at runtime.
@@ -166,7 +166,7 @@
         {"mongodb", "MongoDB", true},
         {"mozc", "Mozc", true},
         {"mozilla", "Mozilla", true},
-        {"mozkey", "Mozkey", true},
+        {"hapemos", "hapemos", true},
         {"msime", "MS-IME", false},
         {"mysql", "MySQL", true},
         {"neon", "Neon", false},

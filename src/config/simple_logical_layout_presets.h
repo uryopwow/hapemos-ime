@@ -1,4 +1,4 @@
-// Copyright 2026, Mozkey contributors.
+// Copyright 2026, hapemos contributors.
 // SPDX-License-Identifier: BSD-3-Clause
 // All rights reserved.
 //

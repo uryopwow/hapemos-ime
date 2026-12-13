@@ -1,4 +1,4 @@
-// Copyright 2026, Mozkey contributors.
+// Copyright 2026, hapemos contributors.
 // SPDX-License-Identifier: BSD-3-Clause
 // All rights reserved.
 //
@@ -28,7 +28,7 @@
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-// Simple character-layout editor for Mozkey.  No global key capture.
+// Simple character-layout editor for hapemos.  No global key capture.
 #include "gui/config_dialog/config_dialog.h"
 
 #include <QByteArray>

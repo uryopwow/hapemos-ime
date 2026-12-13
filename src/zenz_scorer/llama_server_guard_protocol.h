@@ -22,7 +22,7 @@ inline constexpr int kWorkerGuardLifetimeFd = 24;
 // Worker reads it through /proc/self/fd/25; the key is never in worker argv.
 inline constexpr int kWorkerApiKeyFd = 25;
 inline constexpr char kWorkerDualLifetimeSwitch[] =
-    "--mozkey-zenz-dual-liveness-v1";
+    "--hapemos-zenz-dual-liveness-v1";
 // Placeholder is non-secret; the actual per-launch key travels via an
 // inherited Unix socket, never in the guard's process arguments.
 inline constexpr char kGuardApiKeyPlaceholder[] =

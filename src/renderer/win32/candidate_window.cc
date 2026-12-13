@@ -1146,7 +1146,7 @@ void CandidateWindow::OnPinPopupSelected(HWND popup) {
   // This bridge queues a Windows message; the Output is not a synchronous
   // acknowledgement from Session. Only transport rejection is known here.
   if (!success) {
-    LOG(WARNING) << "[mozkey-pin] renderer callback rejected the command";
+    LOG(WARNING) << "[hapemos-pin] renderer callback rejected the command";
   }
 }
 

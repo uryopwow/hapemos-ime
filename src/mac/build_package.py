@@ -67,7 +67,7 @@ def main():
     identifier = 'org.mozc.pkg.JapaneseInput'
     pkg_name = 'Mozc.pkg'
     if not args.version_file:
-      raise ValueError('--version_file is required for Mozkey OSS packages')
+      raise ValueError('--version_file is required for hapemos OSS packages')
     installer_version = mozc_version.MozcVersion(
         args.version_file
     ).GetMozkeyInstallerVersion()
@@ -98,10 +98,10 @@ def main():
     for component in components:
       component['BundleOverwriteAction'] = ''
       if args.oss:
-        # Keep Mozkey's OSS input method at its canonical installation path.
+        # Keep hapemos's OSS input method at its canonical installation path.
         # Bundle-ID-based relocation can select another copy of Mozc.app.
         component['BundleIsRelocatable'] = False
-        # Mozc 3.x -> Mozkey 0.x is a version-number transition.
+        # Mozc 3.x -> hapemos 0.x is a version-number transition.
         # Otherwise PackageKit skips both app bundles even on a successful pkg.
         component['BundleIsVersionChecked'] = False
     with open(component_plist, 'wb') as f:

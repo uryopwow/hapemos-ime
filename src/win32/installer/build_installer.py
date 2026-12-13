@@ -167,7 +167,7 @@ def run_wix4(args) -> None:
         f'Software\\Google\\Update\\ClientState\\{{{omaha_guid}}}'
     )
   elif branding == 'Mozc':
-    upgrade_code = 'DD94B570-B5E2-4100-9D42-61930C611D8A'
+    upgrade_code = 'EC2807B6-C961-4240-8C49-0BB18D9BC0D6'
 
   # Keep the original Mozc build identity separate from the installer version.
   msi_version = (version.GetMozkeyMsiVersion() if branding == 'Mozc'

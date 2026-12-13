@@ -56,8 +56,8 @@
 
 ## MSI architecture contract
 
-- x64 MSI: x64 Mozkey + x64 scorer + x64 llama-server + x64 CRT
-- ARM64 MSI: ARM64 Mozkey + ARM64 scorer + ARM64 llama-server + ARM64 CRT
+- x64 MSI: x64 Hapemos + x64 scorer + x64 llama-server + x64 CRT
+- ARM64 MSI: ARM64 Hapemos + ARM64 scorer + ARM64 llama-server + ARM64 CRT
 - the Zenz model is architecture-independent and has one fixed SHA256.
 - universal MSI is not treated as a dual-native whole-product package in this phase.
 

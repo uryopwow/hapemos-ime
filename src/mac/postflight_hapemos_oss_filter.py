@@ -23,7 +23,7 @@ KEEP_LINES = (
     b"/usr/bin/sudo -u $CONSOLE_USER /usr/bin/killall mozc_zenz_scorer > /dev/null 2>&1\n",
     b"/usr/bin/sudo -u $CONSOLE_USER /usr/bin/killall Mozc > /dev/null\n",
 )
-TAIL_MARKER = b"# Mozkey OSS-only postinstall tail."
+TAIL_MARKER = b"# Hapemos OSS-only postinstall tail."
 
 
 def transform(base: bytes, tail: bytes) -> bytes:

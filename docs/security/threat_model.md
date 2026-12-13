@@ -1,6 +1,6 @@
 # Threat model
 
-This document specifies the review model for Mozkey, not an assertion that all
+This document specifies the review model for hapemos, not an assertion that all
 threats are mitigated. See [architecture](architecture.md) for data paths and
 [invariants](invariants.md) for requirements.
 

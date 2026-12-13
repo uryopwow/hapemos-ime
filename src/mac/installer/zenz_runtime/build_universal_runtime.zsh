@@ -21,7 +21,7 @@ MODEL_SHA256="29c223d4c23327b80fd13ebb5ab2555057a46317997d5da391584ffbef0db673"
 MODEL_URL="https://huggingface.co/${MODEL_REPOSITORY}/resolve/${MODEL_REVISION}/${MODEL_REMOTE_FILE}?download=true"
 
 MINIMUM_MACOS="12.0"
-CONTRACT_FORMAT="mozkey-macos-zenz-runtime-v1"
+CONTRACT_FORMAT="hapemos-macos-zenz-runtime-v1"
 
 die() {
   print -u2 -- "ERROR: $*"
@@ -132,7 +132,7 @@ fi
 script_path="${0:A}"
 script_dir="${script_path:h}"
 patch_file="$script_dir/patches/llama-vocab-gpt2-small-japanese-char.patch"
-dual_patch_file="$script_dir/patches/llama-server-mozkey-dual-liveness.patch"
+dual_patch_file="$script_dir/patches/llama-server-hapemos-dual-liveness.patch"
 
 [[ -f "$patch_file" ]] ||
   die "Tracked patch missing: $patch_file"
@@ -191,7 +191,7 @@ universal="$output_root/llama-server"
 output_model="$models/$MODEL_OUTPUT_FILE"
 contract="$output_root/BUILD-CONTRACT.txt"
 
-work_root="$(/usr/bin/mktemp -d "${TMPDIR:-/tmp}/mozkey-zenz-builder.XXXXXX")"
+work_root="$(/usr/bin/mktemp -d "${TMPDIR:-/tmp}/hapemos-zenz-builder.XXXXXX")"
 source_dir="$work_root/source"
 arm_build="$work_root/build-arm64"
 x86_build="$work_root/build-x86_64"
@@ -499,7 +499,7 @@ llama = Path(sys.argv[1]).resolve()
 model = Path(sys.argv[2]).resolve()
 log_path = Path(sys.argv[3]).resolve()
 
-api_key = "mozkey-formal-runtime-builder-smoke"
+api_key = "hapemos-formal-runtime-builder-smoke"
 
 with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
     sock.bind(("127.0.0.1", 0))
@@ -631,7 +631,7 @@ PY
 echo
 # The exact opt-in switch must be present in both universal slices.
 for thin in "$extracted_arm" "$extracted_x86"; do
-  /usr/bin/strings "$thin" | /usr/bin/grep -F --     '--mozkey-zenz-dual-liveness-v1' >/dev/null ||
+  /usr/bin/strings "$thin" | /usr/bin/grep -F --     '--hapemos-zenz-dual-liveness-v1' >/dev/null ||
     die "Missing dual-liveness opt-in marker in $thin"
 done
 

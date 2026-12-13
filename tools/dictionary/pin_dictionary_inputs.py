@@ -84,7 +84,7 @@ def stage_wiki(repo: Path, lock: dict) -> Path:
     with tempfile.NamedTemporaryFile(dir=target.parent, suffix='.part', delete=False) as tf:
         tmp = Path(tf.name)
     try:
-        req = urllib.request.Request(spec['url'], headers={'User-Agent': 'Mozkey-dictionary-reproducibility/1.0'})
+        req = urllib.request.Request(spec['url'], headers={'User-Agent': 'hapemos-dictionary-reproducibility/1.0'})
         total = 0
         with urllib.request.urlopen(req, timeout=60) as response, tmp.open('wb') as output:
             while True:
@@ -122,7 +122,7 @@ def patch_merge_make(text: str, lock: dict) -> str:
 
 def patch_merge_python(text: str) -> str:
     if 'import os\n' not in text or 'MOZKEY_DICTIONARY_OSS_DIR' not in text:
-        raise RuntimeError('Expected managed merge-ut/Mozkey base dictionary patch is missing')
+        raise RuntimeError('Expected managed merge-ut/hapemos base dictionary patch is missing')
     header = 'def generate_jawiki_hit_dict():\n'
     begin = text.find(header)
     if begin < 0 or text.count(header) != 1:
@@ -134,7 +134,7 @@ def patch_merge_python(text: str) -> str:
     if 'jawiki-latest' not in original or 'jawiki_index_file' not in original:
         raise RuntimeError('Unexpected upstream Wikipedia fetch block; manual review required')
     replacement = (header +
-                   '    # Mozkey: never consult latest RSS; index is pinned and hash-verified.\n'
+                   '    # hapemos: never consult latest RSS; index is pinned and hash-verified.\n'
                    '    index_path = os.environ.get("MOZKEY_JAWIKI_INDEX_BZ2")\n'
                    '    if not index_path:\n'
                    '        raise RuntimeError("MOZKEY_JAWIKI_INDEX_BZ2 is required")\n'

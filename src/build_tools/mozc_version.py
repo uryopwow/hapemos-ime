@@ -332,7 +332,7 @@ class MozcVersion(object):
     return self._properties.get('TARGET_PLATFORM', None)
 
   def GetMozkeyReleaseVersionString(self):
-    """Returns the public Mozkey release version, e.g. 0.7.7."""
+    """Returns the public hapemos release version, e.g. 0.7.7."""
     return self.GetVersionInFormat(
         '@MOZKEY_RELEASE_VERSION_MAJOR@.@MOZKEY_RELEASE_VERSION_MINOR@.'
         '@MOZKEY_RELEASE_VERSION_PATCH@'
@@ -344,7 +344,7 @@ class MozcVersion(object):
         int, self.GetMozkeyReleaseVersionString().split('.')
     )
     if major < 0 or not (0 <= minor <= 99 and 0 <= patch <= 99):
-      raise ValueError('Unsupported Mozkey release version components')
+      raise ValueError('Unsupported hapemos release version components')
     # Corresponds to the 100+major mapping in src/version.bzl.
     return f'{100 + major}.{minor}.{patch}'
 
@@ -368,18 +368,18 @@ class MozcVersion(object):
         '@MOZKEY_RELEASE_VERSION_PATCH@')
     fields = version_text.split('.')
     if len(fields) != 3 or any(not re.fullmatch(r'[0-9]+', f) for f in fields):
-      raise ValueError('Invalid Mozkey release version: %r' % version_text)
+      raise ValueError('Invalid hapemos release version: %r' % version_text)
     parts = tuple(int(f) for f in fields)
     if any(str(n) != f for n, f in zip(parts, fields)):
-      raise ValueError('Noncanonical Mozkey release version: %r' % version_text)
+      raise ValueError('Noncanonical hapemos release version: %r' % version_text)
     major, minor, patch = parts
     if major > 155 or minor > 255 or patch > 65535:
-      raise ValueError('Mozkey release version exceeds Windows MSI limits: %r'
+      raise ValueError('hapemos release version exceeds Windows MSI limits: %r'
                        % version_text)
     return parts
 
   def GetMozkeyReleaseVersion(self):
-    """Returns the user-facing Mozkey release version (major.minor.patch)."""
+    """Returns the user-facing hapemos release version (major.minor.patch)."""
     return '.'.join(str(v) for v in self.GetMozkeyReleaseVersionParts())
 
   def GetMozkeyMsiVersion(self):

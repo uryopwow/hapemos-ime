@@ -1,6 +1,6 @@
 ﻿#requires -Version 7.0
 # Isolated portable-baseline ARM64 ClangCL build and smoke test for pinned llama.cpp.
-# Does not install, stage, or modify the packaged Mozkey runtime.
+# Does not install, stage, or modify the packaged Hapemos runtime.
 [CmdletBinding()]
 param(
     [Parameter(Mandatory=$true)][string]$RepositoryRoot,
@@ -57,7 +57,7 @@ $RepositoryRoot = (Resolve-Path -LiteralPath $RepositoryRoot).Path
 $OutputRoot = [IO.Path]::GetFullPath($OutputRoot)
 if ($OutputRoot.StartsWith(($RepositoryRoot.TrimEnd('\')+'\'),[StringComparison]::OrdinalIgnoreCase) -or
     $OutputRoot.TrimEnd('\') -eq $RepositoryRoot.TrimEnd('\')) {
-    throw 'OutputRoot must be separate from Mozkey repository'
+    throw 'OutputRoot must be separate from Hapemos repository'
 }
 if (Test-Path -LiteralPath $OutputRoot) { throw 'Refusing to overwrite an existing candidate output directory' }
 New-Item -ItemType Directory -Force -Path $OutputRoot | Out-Null
@@ -91,7 +91,7 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Git identity check failed' }
     $lines.Add("MozkeyHEAD=$head")
     $changed=@(& git -C $RepositoryRoot status --porcelain)
-    if ($LASTEXITCODE -ne 0 -or $changed.Count -ne 0) { throw 'Mozkey worktree not clean; refusing to continue' }
+    if ($LASTEXITCODE -ne 0 -or $changed.Count -ne 0) { throw 'Hapemos worktree not clean; refusing to continue' }
 
     Invoke-Checked 'CLONE EXACT UPSTREAM TAG' {
         & git -c core.autocrlf=false clone --depth 1 --filter=blob:none --single-branch --branch v0.7.0 'https://github.com/ggml-org/llama.cpp.git' $source
@@ -179,7 +179,7 @@ try {
     Invoke-WebRequest -Uri $ModelUrl -OutFile $model -MaximumRedirection 10 -TimeoutSec 900
     $lines.Add('ModelSHA256='+(Assert-Hash $model $ModelHash))
     $port=LocalPort
-    $apiKey='mozkey-ci-'+[guid]::NewGuid().ToString('N')
+    $apiKey='hapemos-ci-'+[guid]::NewGuid().ToString('N')
     $stdout=Join-Path $evidence 'llama-stdout.log'
     $stderr=Join-Path $evidence 'llama-stderr.log'
     $serverArgs=@('-m',('"'+$model+'"'),'-c','256','-t','4','--parallel','1','--cache-ram','0',

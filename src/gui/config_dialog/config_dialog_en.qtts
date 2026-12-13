@@ -821,8 +821,8 @@
     </message>
     <message>
         <location filename="config_dialog.ui" line="0"/>
-        <source>Requires a running Mozkey server. No dictionary data is modified.</source>
-        <translation>Requires a running Mozkey server. No dictionary data is modified.</translation>
+        <source>Requires a running Hapemos server. No dictionary data is modified.</source>
+        <translation>Requires a running Hapemos server. No dictionary data is modified.</translation>
     </message>
     <message>
         <location filename="config_dialog.ui" line="0"/>
@@ -1083,20 +1083,20 @@
         <translation>Standard</translation>
     </message>
     <message>
-        <source>Standard Mozkey rules</source>
-        <translation>Standard Mozkey rules</translation>
+        <source>Standard Hapemos rules</source>
+        <translation>Standard Hapemos rules</translation>
     </message>
     <message>
         <source>Custom rules: not updated automatically</source>
         <translation>Custom rules: not updated automatically</translation>
     </message>
     <message>
-        <source>Personal preset: remains unchanged when Mozkey is updated</source>
-        <translation>Personal preset: remains unchanged when Mozkey is updated</translation>
+        <source>Personal preset: remains unchanged when Hapemos is updated</source>
+        <translation>Personal preset: remains unchanged when Hapemos is updated</translation>
     </message>
     <message>
-        <source>Bundled preset: follows Mozkey updates unless edited</source>
-        <translation>Bundled preset: follows Mozkey updates unless edited</translation>
+        <source>Bundled preset: follows Hapemos updates unless edited</source>
+        <translation>Bundled preset: follows Hapemos updates unless edited</translation>
     </message>
     <message>
         <source>Current: %1 — %2</source>
@@ -2325,24 +2325,24 @@ These assignments can match the same physical key input. Choose non-overlapping 
         <translation>Standard</translation>
     </message>
     <message>
-        <source>Uses the Mozkey standard rules.</source>
-        <translation>Uses the Mozkey standard rules.</translation>
+        <source>Uses the Hapemos standard rules.</source>
+        <translation>Uses the Hapemos standard rules.</translation>
     </message>
     <message>
         <source>Custom</source>
         <translation>Custom</translation>
     </message>
     <message>
-        <source>Personal edits are kept; Mozkey updates do not replace them.</source>
-        <translation>Personal edits are kept; Mozkey updates do not replace them.</translation>
+        <source>Personal edits are kept; Hapemos updates do not replace them.</source>
+        <translation>Personal edits are kept; Hapemos updates do not replace them.</translation>
     </message>
     <message>
         <source>Personal preset</source>
         <translation>Personal preset</translation>
     </message>
     <message>
-        <source>Saved by you; unchanged by Mozkey updates.</source>
-        <translation>Saved by you; unchanged by Mozkey updates.</translation>
+        <source>Saved by you; unchanged by Hapemos updates.</source>
+        <translation>Saved by you; unchanged by Hapemos updates.</translation>
     </message>
     <message>
         <source>Follows bundled updates until you customize the rules.</source>
@@ -2469,7 +2469,7 @@ These assignments can match the same physical key input. Choose non-overlapping 
         <translation></translation>
     </message>
     <message>
-        <source>These presets include their original notices. Changes to a selected preset follow Mozkey updates unless you edit the table.</source>
+        <source>These presets include their original notices. Changes to a selected preset follow Hapemos updates unless you edit the table.</source>
         <translation></translation>
     </message>
     <message>

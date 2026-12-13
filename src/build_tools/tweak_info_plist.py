@@ -95,7 +95,7 @@ def main():
     long_version = version.GetMozkeyInstallerVersion()
     short_version = version.GetMozkeyReleaseVersionString()
     domain_prefix = 'org.mozc'
-    product_name = 'Mozkey'
+    product_name = 'hapemos'
 
   finder_version = (long_version if options.branding == 'GoogleJapaneseInput'
                     else short_version)

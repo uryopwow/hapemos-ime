@@ -6,7 +6,7 @@ setopt null_glob
 
 export PATH="/usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin:${PATH:-}"
 
-EXPECTED_FORMAT="mozkey-macos-zenz-runtime-v1"
+EXPECTED_FORMAT="hapemos-macos-zenz-runtime-v1"
 EXPECTED_LLAMA_REPOSITORY="https://github.com/ggml-org/llama.cpp.git"
 EXPECTED_LLAMA_TAG="v0.7.0"
 EXPECTED_LLAMA_COMMIT="620d2225cc436ab0b001e3200e590e3b286ef9ab"
@@ -238,7 +238,7 @@ titles = [
     for node in root.findall("./title")
 ]
 
-if titles != ["Mozkey"]:
+if titles != ["hapemos"]:
     raise SystemExit(f"unexpected installer title: {titles}")
 
 host_architectures = [
@@ -266,7 +266,7 @@ if len(architectures) != 2 or set(architectures) != {"arm64", "x86_64"}:
     )
 
 print("Minimum macOS     = 12.0")
-print("Installer title   = Mozkey")
+print("Installer title   = hapemos")
 print("hostArchitectures = arm64,x86_64")
 PY
 
@@ -362,10 +362,10 @@ signing="$(contract_value "$contract" signing)"
 [[ "$patched_llama_main_sha" == "$EXPECTED_PATCHED_LLAMA_MAIN_SHA" ]] ||
   die "Unexpected patched llama-server main.cpp identity"
 
-[[ -f "$script_dir/patches/llama-server-mozkey-dual-liveness.patch" ]] ||
+[[ -f "$script_dir/patches/llama-server-hapemos-dual-liveness.patch" ]] ||
   die "Dual-liveness patch missing from verifier source tree"
 
-[[ "$(sha256_file "$script_dir/patches/llama-server-mozkey-dual-liveness.patch")" == "$dual_liveness_patch_sha" ]] ||
+[[ "$(sha256_file "$script_dir/patches/llama-server-hapemos-dual-liveness.patch")" == "$dual_liveness_patch_sha" ]] ||
   die "Current dual-liveness patch differs from embedded BUILD-CONTRACT"
 
 [[ "$model_repository" == "$EXPECTED_MODEL_REPOSITORY" ]] ||
@@ -492,7 +492,7 @@ for thin in \
   "$tmp_slices/llama.arm64" \
   "$tmp_slices/llama.x86_64"; do
   /usr/bin/strings "$thin" | /usr/bin/grep -F -- \
-    '--mozkey-zenz-dual-liveness-v1' >/dev/null ||
+    '--hapemos-zenz-dual-liveness-v1' >/dev/null ||
     die "Dual-liveness worker marker missing: $thin"
 done
 
@@ -619,7 +619,7 @@ echo
 echo "===== WRITE VERIFIER AUDIT ====="
 
 {
-  echo "===== MOZKEY macOS ZENZ FINAL PACKAGE VERIFICATION ====="
+  echo "===== HAPEMOS macOS ZENZ FINAL PACKAGE VERIFICATION ====="
   echo "Timestamp = $(date '+%Y-%m-%d %H:%M:%S %z')"
   echo "Package = $pkg"
   echo "Package SHA256 = $pkg_sha"

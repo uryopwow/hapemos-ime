@@ -1,4 +1,4 @@
-# Mozkey development instructions
+# hapemos development instructions
 
 These instructions apply repository-wide unless a more specific instruction
 adds compatible constraints. They apply to automated coding agents as well as
@@ -9,7 +9,7 @@ human contributors. They are guidance, not a sandbox or an automated gate.
 - Read [security invariants](docs/security/invariants.md) before changing
   security-sensitive code. Use [architecture](docs/security/architecture.md)
   and [threat model](docs/security/threat_model.md) to identify trust boundaries.
-- Preserve upstream security mechanisms and Mozkey's existing offline and
+- Preserve upstream security mechanisms and hapemos's existing offline and
   privacy contracts. Do not bypass peer checks, relax ACLs, disable sandboxing,
   elevate a process, or silently introduce network access to fix a functional
   problem. A justified change to a security boundary needs explicit maintainer

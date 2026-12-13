@@ -37,9 +37,9 @@ class ReleaseContractTests(unittest.TestCase):
                 c.load_release_parts(f)
 
     def test_origin_restriction(self):
-        for ok in ("https://github.com/koyasi777/mozkey.git", "git@github.com:koyasi777/mozkey.git"):
+        for ok in ("https://github.com/koyasi777/hapemos-ime.git", "git@github.com:koyasi777/hapemos-ime.git"):
             self.assertTrue(c.EXPECTED_ORIGIN.fullmatch(ok))
-        for no in ("https://github.com/other/mozkey", "https://evil.test/koyasi777/mozkey", "https://github.com/koyasi777/mozkey.evil"):
+        for no in ("https://github.com/other/hapemos", "https://evil.test/koyasi777/hapemos-ime", "https://github.com/koyasi777/hapemos-ime.evil"):
             self.assertFalse(c.EXPECTED_ORIGIN.fullmatch(no))
 
     def write_dictionary_fixture(self, repo):
@@ -143,7 +143,7 @@ class ReleaseContractTests(unittest.TestCase):
                     '_MSI_FILE = "Mozc64.msi" if BRANDING == "Mozc"\n'
                     '"//win32/installer/zenz_runtime:llama-server.exe"\n'
                     '"//win32/installer/zenz_runtime:models/zenz-v3.2-small-Q5_K_M.gguf"\n'),
-                'src/win32/installer/installer_oss_64bit.wxs': '<Package Name="Mozkey" Manufacturer="koyasi777" />\n',
+                'src/win32/installer/installer_oss_64bit.wxs': '<Package Name="hapemos" Manufacturer="koyasi777" />\n',
                 'src/win32/installer/build_installer.py': f'{c.EXPECTED_UPGRADE_CODE}\nversion.GetMozkeyMsiVersion()\n',
                 'src/zenz_runtime/llama_runtime.lock.json': json.dumps({
                     'model': {'sha256': 'a'*64,
@@ -163,11 +163,11 @@ class ReleaseContractTests(unittest.TestCase):
             info = c.check_contract(repo, '1.0.0')
             self.assertTrue(info['dictionary_notices_match_lock'])
             self.assertEqual('101.0.0', info['expected_msi_product_version'])
-            self.assertEqual('Mozkey_v1.0.0_windows_x64.msi',
+            self.assertEqual('Hapemos_v1.0.0_windows_x64.msi',
                              info['expected_release_filenames']['windows_x64'])
-            self.assertEqual('Mozkey_v1.0.0_windows_arm64.msi',
+            self.assertEqual('Hapemos_v1.0.0_windows_arm64.msi',
                              info['expected_release_filenames']['windows_arm64'])
-            self.assertEqual('Mozkey_v1.0.0_macos_universal.pkg',
+            self.assertEqual('Hapemos_v1.0.0_macos_universal.pkg',
                              info['expected_release_filenames']['macos_universal'])
             self.assertEqual('C' * 64, info['llama_arm64_sha256'])
             notice_path = repo / 'src/data/installer/DICTIONARY_NOTICES.md'
@@ -191,8 +191,8 @@ class ReleaseContractTests(unittest.TestCase):
         self.assertIn('tools/release/artifact_name.py', macos)
         self.assertIn('steps.resolve_artifact.outputs.filename', macos)
         self.assertIn('steps.verify_msi.outputs.filename', windows_ci)
-        self.assertNotIn('Mozkey_v${ReleaseVersion}_${Architecture}.msi', windows)
-        self.assertNotIn('Mozkey_v${EXPECTED_RELEASE_VERSION}_macos_universal.pkg', macos)
+        self.assertNotIn('Hapemos_v${ReleaseVersion}_${Architecture}.msi', windows)
+        self.assertNotIn('Hapemos_v${EXPECTED_RELEASE_VERSION}_macos_universal.pkg', macos)
 
     def test_workflow_does_not_publish_or_sign(self):
         workflow = (pathlib.Path(__file__).resolve().parents[3] /

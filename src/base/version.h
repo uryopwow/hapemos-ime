@@ -44,7 +44,7 @@ class Version {
   // Get current mozc version (former called MOZC_VERSION)
   static std::string GetMozcVersion();
 
-  // Get the user-facing Mozkey release version, such as "v0.7.6".
+  // Get the user-facing hapemos release version, such as "v0.7.6".
   static std::string GetMozkeyReleaseVersion();
 
 #ifdef _WIN32

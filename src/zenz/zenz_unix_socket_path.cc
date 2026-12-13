@@ -97,12 +97,12 @@ std::string GetZenzUnixSocketDirectory() {
   return "";
 #elif defined(__linux__)
   const std::string root = GetValidatedRuntimeRoot();
-  return root.empty() ? std::string() : absl::StrCat(root, "/mozkey-zenz");
+  return root.empty() ? std::string() : absl::StrCat(root, "/hapemos-zenz");
 #elif defined(__APPLE__)
   // Not /tmp: any local user can pre-create a predictable directory there
   // and serve a socket that receives another user's typed text.
   const std::string root = GetValidatedDarwinUserTempDirectory();
-  return root.empty() ? std::string() : absl::StrCat(root, "/mozkey-zenz");
+  return root.empty() ? std::string() : absl::StrCat(root, "/hapemos-zenz");
 #else
   return absl::StrCat("/tmp/mozc_zenz_",
                       static_cast<uint64_t>(::geteuid()));

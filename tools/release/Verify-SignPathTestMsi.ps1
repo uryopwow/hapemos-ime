@@ -193,14 +193,14 @@ foreach ($key in @('ProductName','Manufacturer','ProductVersion','ProductCode','
   Assert-Ok ($unsignedProperties.ContainsKey($key) -and $signedProperties.ContainsKey($key)) "Missing MSI property: $key"
   Assert-Ok ($unsignedProperties[$key] -ceq $signedProperties[$key]) "MSI metadata changed after signing: $key"
 }
-Assert-Ok ($signedProperties['ProductName'] -ceq 'Mozkey') 'Wrong MSI product name.'
+Assert-Ok ($signedProperties['ProductName'] -ceq 'hapemos') 'Wrong MSI product name.'
 Assert-Ok ($signedProperties['Manufacturer'] -ceq 'koyasi777') 'Wrong MSI manufacturer.'
 Assert-Ok ($signedProperties['ProductVersion'] -ceq [string]$manifest.msi_product_version) 'Wrong MSI product version.'
 Assert-Ok ($signedProperties['ProductCode'] -ceq [string]$manifest.msi_product_code) 'Wrong MSI ProductCode.'
 Assert-Ok ($signedProperties['UpgradeCode'] -ceq [string]$manifest.msi_upgrade_code) 'Wrong MSI UpgradeCode.'
 
 Write-VerifyCheckpoint 'MSI_PROPERTIES_PASS'
-$scratch = Join-Path $env:RUNNER_TEMP ('mozkey-signpath-payload-' + [guid]::NewGuid().ToString('N'))
+$scratch = Join-Path $env:RUNNER_TEMP ('hapemos-signpath-payload-' + [guid]::NewGuid().ToString('N'))
 try {
   $unsignedFiles = Get-ExtractedFileHashMap $UnsignedMsi (Join-Path $scratch 'unsigned') 'unsigned'
   $signedFiles = Get-ExtractedFileHashMap $signed.FullName (Join-Path $scratch 'signed') 'signed'

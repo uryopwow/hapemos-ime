@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Offline contract checks for the patched upstream merge_dictionaries.py.
 
-Run after applying patches/merge_ut_mozkey_local.patch to the isolated
-upstream checkout. No downloads or changes to the Mozkey source tree.
+Run after applying patches/merge_ut_hapemos_local.patch to the isolated
+upstream checkout. No downloads or changes to the hapemos source tree.
 """
 from __future__ import annotations
 
@@ -50,7 +50,7 @@ class MozkeyDictionaryBaseContract(unittest.TestCase):
             self.assertEqual(noun_id, "123")
             self.assertEqual(entries, [["てすと", "10", "11", "7000", "Test"]])
 
-            # Base Mozkey candidates should suppress duplicate UT rows.
+            # Base hapemos candidates should suppress duplicate UT rows.
             filtered = self.script.remove_duplicate(
                 entries, [["てすと", "id_ut", "id_ut", "9000", "Test"],
                           ["ほか", "id_ut", "id_ut", "9000", "その他"]],

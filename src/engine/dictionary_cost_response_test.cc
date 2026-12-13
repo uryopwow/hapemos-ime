@@ -1,4 +1,4 @@
-// Copyright 2026, Mozkey contributors.
+// Copyright 2026, hapemos contributors.
 #include "engine/dictionary_cost_response.h"
 
 #include <cstddef>

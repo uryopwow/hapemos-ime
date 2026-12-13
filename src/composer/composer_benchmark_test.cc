@@ -1,6 +1,6 @@
 
 
-// Mozkey benchmark: fixed desktop Roman input, without dictionary conversion.
+// hapemos benchmark: fixed desktop Roman input, without dictionary conversion.
 
 #include <memory>
 #include <string>

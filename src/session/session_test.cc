@@ -20380,7 +20380,7 @@ TEST_F(SessionTest, ZenzRevertPreservesLiveStateWhenEnabled) {
   config::Config config = session.context().GetConfig();
   config.set_use_live_conversion(true);
   // Construct the deterministic ordinary-conversion fixture before enabling
-  // automatic live conversion; Mozkey product defaults enable live mode.
+  // automatic live conversion; hapemos product defaults enable live mode.
   config::Config setup_config = config;
   setup_config.set_use_live_conversion(false);
   session.SetConfig(setup_config);
@@ -20427,7 +20427,7 @@ TEST_F(SessionTest, ZenzRevertPhysicalBackspaceWithLiveOnReconverts) {
   config.set_live_conversion_delay_msec(0);
   config.set_live_conversion_min_key_length(1);
   // Construct the deterministic ordinary-conversion fixture before enabling
-  // automatic live conversion; Mozkey product defaults enable live mode.
+  // automatic live conversion; hapemos product defaults enable live mode.
   config::Config setup_config = config;
   setup_config.set_use_live_conversion(false);
   session.SetConfig(setup_config);
@@ -20475,7 +20475,7 @@ TEST_F(SessionTest, ExplicitLiveBackspaceCancelOverridesLegacyPhysicalKey) {
   config::Config config = session.context().GetConfig();
   config.set_use_live_conversion(true);
   // Construct the deterministic ordinary-conversion fixture before enabling
-  // automatic live conversion; Mozkey product defaults enable live mode.
+  // automatic live conversion; hapemos product defaults enable live mode.
   config::Config setup_config = config;
   setup_config.set_use_live_conversion(false);
   session.SetConfig(setup_config);
@@ -20504,7 +20504,7 @@ TEST_F(SessionTest, ManualZenzFromOrdinaryConversionWithLiveEnabledStaysOrdinary
   config::Config config = session.context().GetConfig();
   config.set_use_live_conversion(true);
   // Construct the deterministic ordinary-conversion fixture before enabling
-  // automatic live conversion; Mozkey product defaults enable live mode.
+  // automatic live conversion; hapemos product defaults enable live mode.
   config::Config setup_config = config;
   setup_config.set_use_live_conversion(false);
   session.SetConfig(setup_config);
@@ -20550,7 +20550,7 @@ TEST_F(SessionTest, ManualZenzVisibleWithLiveEnabledDoesNotInheritLiveKeys) {
   config::Config config = session.context().GetConfig();
   config.set_use_live_conversion(true);
   // Construct the deterministic ordinary-conversion fixture before enabling
-  // automatic live conversion; Mozkey product defaults enable live mode.
+  // automatic live conversion; hapemos product defaults enable live mode.
   config::Config setup_config = config;
   setup_config.set_use_live_conversion(false);
   session.SetConfig(setup_config);
@@ -29125,7 +29125,7 @@ TEST_F(SessionTest, ZenzMixedNumericIdenticalSurfacePreservesLiteralEdge) {
   EXPECT_EQ(result.value, "いつか5日");
 }
 
-// Mozkey verified-personal-name proxy regression tests.
+// hapemos verified-personal-name proxy regression tests.
 // This fixture exercises production Session scheduling, a single asynchronous
 // fake scorer response, restoration, strict-reading validation and rejection.
 // It must not be used to claim that the fake scorer represents a live model.

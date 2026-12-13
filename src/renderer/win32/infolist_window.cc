@@ -682,7 +682,7 @@ void InfolistWindow::UpdateLayout(
   ClearBitmapCache();
   *candidate_window_ = candidate_window;
 
-  // InfolistWindow caches both RendererStyle and TextRenderer.  Mozkey's
+  // InfolistWindow caches both RendererStyle and TextRenderer.  hapemos's
   // candidate/ruby font setting updates RendererStyle without sending
   // WM_SETTINGCHANGE, so refresh them whenever the infolist layout is updated.
   GetScaledRendererStyleForWindowType(

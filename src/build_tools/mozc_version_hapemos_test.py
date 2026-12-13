@@ -1,4 +1,4 @@
-"""Independent regression tests for Mozkey release-to-MSI version mapping."""
+"""Independent regression tests for hapemos release-to-MSI version mapping."""
 
 import os
 import tempfile

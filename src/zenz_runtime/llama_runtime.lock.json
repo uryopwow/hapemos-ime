@@ -14,7 +14,7 @@
       "sha256": "6DB5C11B2DA8415D6B37200EC6AA4F3FDCDDE8EFB1E7A71375FE331A7B0E829A"
     },
     "dual_liveness": {
-      "file": "src/mac/installer/zenz_runtime/patches/llama-server-mozkey-dual-liveness.patch",
+      "file": "src/mac/installer/zenz_runtime/patches/llama-server-hapemos-dual-liveness.patch",
       "sha256": "3267E978F61456C32DFB83B15BF0F3A75393C5F98C946EE7A2846F7121B36DDA"
     }
   },

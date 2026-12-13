@@ -28,7 +28,7 @@
 # (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 # OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-"""Create and validate a native Linux Bazel vendor archive for Mozkey.
+"""Create and validate a native Linux Bazel vendor archive for hapemos.
 
 Run in a dedicated Git checkout with the daily dictionary prepared and real
 Linux development packages installed. Use the same preinstalled Bazel binary
@@ -106,7 +106,7 @@ def git_root(src: pathlib.Path) -> pathlib.Path:
   root = pathlib.Path(subprocess.check_output(
       ['git', 'rev-parse', '--show-toplevel'], cwd=src, text=True).strip())
   if (root / 'src').resolve() != src:
-    raise ValueError('Expected the Mozkey Git checkout src directory')
+    raise ValueError('Expected the hapemos Git checkout src directory')
   return root
 
 

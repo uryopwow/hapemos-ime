@@ -536,7 +536,7 @@ $metadataRows | Export-Csv (Join-Path $EvidenceDir "msi-metadata.csv") `
 
 if ((Get-MsiProductState $baselineProduct) -eq 5 -or
     (Get-MsiProductState $currentProduct) -eq 5) {
-  throw "Mozkey product unexpectedly installed before lifecycle audit."
+  throw "Hapemos product unexpectedly installed before lifecycle audit."
 }
 Assert-FirewallRuleCount -Expected 0
 

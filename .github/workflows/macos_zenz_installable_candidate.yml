@@ -36,7 +36,7 @@ jobs:
           set -euo pipefail
           test "$GITHUB_EVENT_NAME" = workflow_dispatch
           test "$GITHUB_REF" = refs/heads/main
-          test "$GITHUB_REPOSITORY" = koyasi777/mozkey
+          test "$GITHUB_REPOSITORY" = koyasi777/hapemos-ime
           test "$(/usr/bin/uname -m)" = arm64
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test -z "$(git status --porcelain --untracked-files=no)"
@@ -83,7 +83,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 src/mac/preflight_mozkey_release_test.py
+          python3 src/mac/preflight_hapemos_release_test.py
 
       - name: Prepare daily dictionary
         shell: pwsh
@@ -126,7 +126,7 @@ jobs:
         shell: /bin/zsh {0}
         run: |
           set -euo pipefail
-          RUNTIME="$RUNNER_TEMP/mozkey-zenz-installable-candidate-runtime"
+          RUNTIME="$RUNNER_TEMP/hapemos-zenz-installable-candidate-runtime"
           test ! -e "$RUNTIME"
           src/mac/installer/zenz_runtime/build_universal_runtime.zsh "$RUNTIME"
           src/mac/installer/zenz_runtime/stage_runtime_assets.zsh "$RUNTIME"
@@ -220,7 +220,7 @@ jobs:
           packaged = preinstall[0].read_bytes()
           assert source == packaged, 'Packaged preinstall differs from Bazel-generated preflight'
           text = packaged.decode('utf-8')
-          assert f"_mozkey_target='{expected_version}'" in text, 'Unexpected resolved Mozkey installer version'
+          assert f"_mozkey_target='{expected_version}'" in text, 'Unexpected resolved Hapemos installer version'
           assert "_mozkey_pkg_id='org.mozc.pkg.JapaneseInput'" in text, 'Unexpected receipt identity'
           assert '_mozkey_valid_pkg_version' in text, 'Release preflight checks missing'
           assert 'stage-1 PKG is NOT INSTALLABLE' not in text, 'Stage-1 guard unexpectedly packaged'
@@ -264,7 +264,7 @@ jobs:
       - name: Upload isolated installable candidate (not signed or notarized)
         uses: actions/upload-artifact@v6
         with:
-          name: mozkey-macos-universal-unsigned-candidate-${{ github.run_id }}-${{ github.run_attempt }}
+          name: hapemos-macos-universal-unsigned-candidate-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             installable-candidate/${{ steps.resolve_artifact.outputs.filename }}
             installable-candidate/BUILD-CONTRACT.txt
@@ -302,7 +302,7 @@ jobs:
       - name: Download exact candidate
         uses: actions/download-artifact@v6
         with:
-          name: mozkey-macos-universal-unsigned-candidate-${{ github.run_id }}-${{ github.run_attempt }}
+          name: hapemos-macos-universal-unsigned-candidate-${{ github.run_id }}-${{ github.run_attempt }}
           path: installable-candidate
 
       - name: Verify x86_64 and artifact identity
@@ -352,7 +352,7 @@ jobs:
       - name: Upload native Intel audit
         uses: actions/upload-artifact@v6
         with:
-          name: mozkey-macos-universal-intel-audit-${{ github.run_id }}-${{ github.run_attempt }}
+          name: hapemos-macos-universal-intel-audit-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             installable-candidate/ARTIFACT-CONTRACT.txt
             installable-candidate/PREINSTALL-AUDIT.txt

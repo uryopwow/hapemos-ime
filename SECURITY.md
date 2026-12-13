@@ -7,7 +7,7 @@
 ### Supported versions
 
 Security fixes are prioritized for the latest stable release published on
-[Mozkey Releases](https://github.com/koyasi777/mozkey/releases).
+[hapemos Releases](https://github.com/koyasi777/hapemos-ime/releases).
 Older releases and development builds are not guaranteed to receive backported
 fixes. Reports affecting them are welcome, especially if the issue also affects
 the latest stable release or the current `main` branch.
@@ -15,14 +15,14 @@ the latest stable release or the current `main` branch.
 ### Reporting a vulnerability
 
 Please use GitHub's private vulnerability reporting feature on the
-[Security advisories page](https://github.com/koyasi777/mozkey/security/advisories)
+[Security advisories page](https://github.com/koyasi777/hapemos-ime/security/advisories)
 and select **Report a vulnerability**. Reports in Japanese or English are welcome.
 Do not post vulnerability details, exploit code, or sensitive data in public
 Issues, Discussions, or pull requests.
 
 Where possible, include:
 
-- Mozkey version or commit, OS version and CPU architecture.
+- hapemos version or commit, OS version and CPU architecture.
 - Package source, filename and SHA-256, if relevant.
 - Affected component, prerequisites, and security impact.
 - Safe reproduction steps and expected versus actual behavior.
@@ -56,14 +56,14 @@ vulnerabilities exist.
 
 ### サポート対象バージョン
 
-セキュリティ修正は、[Mozkey Releases](https://github.com/koyasi777/mozkey/releases)
+セキュリティ修正は、[hapemos Releases](https://github.com/koyasi777/hapemos-ime/releases)
 で公開されている最新の安定版を優先します。旧バージョンや開発版への修正の
 バックポートは保証しません。ただし、それらに関する報告も歓迎します。
 特に最新の安定版や現在の `main` ブランチにも影響する場合はご報告ください。
 
 ### 脆弱性の報告方法
 
-[Security advisories](https://github.com/koyasi777/mozkey/security/advisories)
+[Security advisories](https://github.com/koyasi777/hapemos-ime/security/advisories)
 から **Report a vulnerability** を選択し、GitHub の非公開脆弱性報告機能を
 利用してください。日本語・英語のいずれでも報告できます。
 脆弱性の詳細、悪用コード、機密情報を公開の Issues、Discussions、Pull Request
@@ -71,7 +71,7 @@ vulnerabilities exist.
 
 可能な範囲で、以下の情報を添えてください。
 
-- Mozkey のバージョンまたはコミット、OS のバージョン、CPU アーキテクチャ
+- hapemos のバージョンまたはコミット、OS のバージョン、CPU アーキテクチャ
 - 関係する場合は配布元、パッケージのファイル名、SHA-256
 - 影響を受ける機能、発生条件、セキュリティ上の影響
 - 安全な再現手順、期待される動作と実際の動作

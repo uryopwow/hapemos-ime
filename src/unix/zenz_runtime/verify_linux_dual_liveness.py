@@ -62,7 +62,7 @@ def sha256(path: Path) -> str:
 
 
 def create_key_fd() -> int:
-    fd = os.memfd_create("mozkey-dual-liveness-mock-key",
+    fd = os.memfd_create("hapemos-dual-liveness-mock-key",
                          flags=os.MFD_CLOEXEC | os.MFD_ALLOW_SEALING)
     try:
         os.write(fd, b"a" * 64 + b"\n")
@@ -118,7 +118,7 @@ def spawn_with_lifetimes(executable: Path, close_channel: str,
             (os.POSIX_SPAWN_CLOSE, read2),
             (os.POSIX_SPAWN_CLOSE, key_fd),
         ]
-        args = [str(executable), "--mozkey-zenz-dual-liveness-v1",
+        args = [str(executable), "--hapemos-zenz-dual-liveness-v1",
                 "--probe=wait", "--api-key-file", "/proc/self/fd/25"]
         # Do not forward any of the caller's environment variables to the mock.
         pid = os.posix_spawn(str(executable), args,
@@ -164,9 +164,9 @@ def main() -> None:
     require(sys.platform.startswith("linux"), "Linux host required")
     source_root = Path(__file__).resolve().parents[2]
     mac_patch = (source_root / "mac/installer/zenz_runtime/patches/"
-                 "llama-server-mozkey-dual-liveness.patch")
+                 "llama-server-hapemos-dual-liveness.patch")
     linux_patch = (Path(__file__).resolve().parent / "patches/"
-                   "llama-server-mozkey-linux-dual-liveness.patch")
+                   "llama-server-hapemos-linux-dual-liveness.patch")
     require(sha256(mac_patch) == MAC_PATCH_SHA256, "macOS patch identity mismatch")
     require(linux_patch.is_file(), "Linux overlay patch missing")
     fixture = PINNED_MAIN.encode("utf-8")
@@ -199,7 +199,7 @@ def main() -> None:
         require(no_switch.returncode == 17,
                 f"unmodified launch must bypass extension: {no_switch.returncode}")
         print("NO_SWITCH_BEHAVIOR=PASS", flush=True)
-        invalid = subprocess.run([str(worker), "--mozkey-zenz-dual-liveness-v1",
+        invalid = subprocess.run([str(worker), "--hapemos-zenz-dual-liveness-v1",
                                   "--probe=wait", "--api-key-file", "/proc/self/fd/25"],
                                  timeout=2, check=False)
         require(invalid.returncode == 73,

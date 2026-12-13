@@ -1,4 +1,4 @@
-# Mozkey release candidate workflows: Windows and macOS
+# hapemos release candidate workflows: Windows and macOS
 
 **Independent of signing providers.** These workflows generate unsigned
 Windows MSI and unsigned, unnotarized macOS PKG **release candidates**, with
@@ -35,8 +35,8 @@ remains a normal CI test target, **not** a public release candidate.
   and product version, requires unsigned status, administratively extracts
   (does not install) the MSI, and checks the architecture-specific hash and
   PE architecture of packaged llama-server and scorer, and the model SHA-256.
-- Verified artifacts are named `Mozkey_vX.Y.Z_windows_x64.msi` and
-  `Mozkey_vX.Y.Z_windows_arm64.msi`. Source build output remains `Mozc64.msi`;
+- Verified artifacts are named `Hapemos_vX.Y.Z_windows_x64.msi` and
+  `Hapemos_vX.Y.Z_windows_arm64.msi`. Source build output remains `Mozc64.msi`;
   ProductCode/UpgradeCode and existing installer identities are not changed.
 - Evidence is stored per architecture: source contract, dictionary input
   equality verification, MSI product identity, payload hashes, source revision,
@@ -55,7 +55,7 @@ remains a normal CI test target, **not** a public release candidate.
   `--define=macos_zenz_runtime=1`, and `--define=MOZKEY_INSTALLABLE=1`.
   **Ordinary guarded OSS PKGs reject installation; never promote them.**
 - Source Bazel output remains `src/bazel-bin/mac/Mozc.pkg`. The workflow copies
-  the identical bytes to `Mozkey_vX.Y.Z_macos_universal.pkg`. This is a
+  the identical bytes to `Hapemos_vX.Y.Z_macos_universal.pkg`. This is a
   filename change **only**; it must not modify the installer payload, receipt
   identifier, `101.0.0` technical version for v1.0.0, or code signature.
 - The arm64 job audits the **packaged** preinstall, package identifier/version,
@@ -109,9 +109,9 @@ release targets are `windows/x64/msi`, `windows/arm64/msi`, and
 `macos/universal/pkg`. For example:
 
 ```text
-Mozkey_vX.Y.Z_windows_x64.msi
-Mozkey_vX.Y.Z_windows_arm64.msi
-Mozkey_vX.Y.Z_macos_universal.pkg
+Hapemos_vX.Y.Z_windows_x64.msi
+Hapemos_vX.Y.Z_windows_arm64.msi
+Hapemos_vX.Y.Z_macos_universal.pkg
 ```
 
 The Bazel output names (`Mozc64.msi`, `Mozc.pkg`) and the package-internal
@@ -156,8 +156,8 @@ publishing the Release, record an explicit release-approval decision and check:
    warning. Generate `SHA256SUMS.txt` for precisely the packages to publish.
 7. Approve release publication, create `v1.0.0` at the **same source SHA**, and
    manually attach only the audited files:
-   `Mozkey_v1.0.0_x64.msi`, `Mozkey_v1.0.0_arm64.msi`,
-   `Mozkey_v1.0.0_macos_universal.pkg`, and `SHA256SUMS.txt`.
+   `Hapemos_v1.0.0_x64.msi`, `Hapemos_v1.0.0_arm64.msi`,
+   `Hapemos_v1.0.0_macos_universal.pkg`, and `SHA256SUMS.txt`.
    Compare the uploaded assets' checksums with the approved release manifest.
 
 **No release on failure:** missing build/audit, mismatched source SHA, altered

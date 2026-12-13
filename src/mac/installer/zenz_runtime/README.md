@@ -42,7 +42,7 @@ Commit:
 620d2225cc436ab0b001e3200e590e3b286ef9ab
 ```
 
-Mozkey applies the tracked compatibility patch:
+Hapemos applies the tracked compatibility patch:
 
 ```text
 patches/llama-vocab-gpt2-small-japanese-char.patch
@@ -140,7 +140,7 @@ Create a fresh runtime output directory:
 
 ```bash
 src/mac/installer/zenz_runtime/build_universal_runtime.zsh \
-  "$HOME/Downloads/mozkey-macos-zenz-runtime"
+  "$HOME/Downloads/hapemos-macos-zenz-runtime"
 ```
 
 If the exact pinned model already exists locally, avoid downloading it again:
@@ -148,13 +148,13 @@ If the exact pinned model already exists locally, avoid downloading it again:
 ```bash
 MOZKEY_ZENZ_MODEL_SOURCE="$HOME/path/to/zenz-v3.2-small-Q5_K_M.gguf" \
   src/mac/installer/zenz_runtime/build_universal_runtime.zsh \
-  "$HOME/Downloads/mozkey-macos-zenz-runtime"
+  "$HOME/Downloads/hapemos-macos-zenz-runtime"
 ```
 
 The output is:
 
 ```text
-mozkey-macos-zenz-runtime/
+hapemos-macos-zenz-runtime/
 ├── llama-server
 ├── BUILD-CONTRACT.txt
 ├── logs/
@@ -163,7 +163,7 @@ mozkey-macos-zenz-runtime/
 ```
 
 The release output `llama-server` is intentionally left unsigned. Signing is
-performed later by the Mozkey package pipeline after `lipo`, first on the raw
+performed later by the Hapemos package pipeline after `lipo`, first on the raw
 Zenz helpers and then on their parent app.
 
 ## BUILD-CONTRACT semantics
@@ -200,7 +200,7 @@ From the repository root:
 
 ```bash
 src/mac/installer/zenz_runtime/stage_runtime_assets.zsh \
-  "$HOME/Downloads/mozkey-macos-zenz-runtime"
+  "$HOME/Downloads/hapemos-macos-zenz-runtime"
 ```
 
 The staging script verifies:
@@ -252,7 +252,7 @@ bazelisk \
 package. Without it, the generic clean-checkout package build intentionally
 does not refer to the Git-excluded runtime/model/build-contract assets.
 
-**This example is intentionally a guarded, non-installable PKG build.** For an audited package explicitly intended for installation, add `--define=MOZKEY_INSTALLABLE=1` alongside `--config=oss_macos`; the runtime flag alone does not permit installation. Verify the extracted preinstall and receipt version before use. See [macOS installer regression tests](../../MOZKEY_MACOS_INSTALL_TESTING.md) for safety conditions, orphan-receipt recovery, and known input-source visibility limitations.
+**This example is intentionally a guarded, non-installable PKG build.** For an audited package explicitly intended for installation, add `--define=MOZKEY_INSTALLABLE=1` alongside `--config=oss_macos`; the runtime flag alone does not permit installation. Verify the extracted preinstall and receipt version before use. See [macOS installer regression tests](../../HAPEMOS_MACOS_INSTALL_TESTING.md) for safety conditions, orphan-receipt recovery, and known input-source visibility limitations.
 
 A successful Bazel build alone is not a release gate. The final `.pkg` must
 still be expanded and validated for the actual packaged Universal executables,
@@ -309,7 +309,7 @@ Example:
 MOZKEY_ZENZ_EXPECTED_CONTRACT="$PWD/mac/installer/zenz_runtime/BUILD-CONTRACT.txt" \
   mac/installer/zenz_runtime/verify_release_package.zsh \
   bazel-bin/mac/Mozc.pkg \
-  "$HOME/Downloads/mozkey-zenz-package-audit"
+  "$HOME/Downloads/hapemos-zenz-package-audit"
 ```
 
 The same verifier is intended to run against the exact same package artifact

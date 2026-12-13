@@ -1,4 +1,4 @@
-// Copyright 2026 Mozkey contributors.
+// Copyright 2026 hapemos contributors.
 #include "dictionary/external_dictionary_manager.h"
 
 #include <algorithm>

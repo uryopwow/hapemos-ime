@@ -457,7 +457,7 @@ mozc_macos_application(
 # generated only with BOTH --config=oss_macos and --define=MOZKEY_INSTALLABLE=1.
 # Never make the release preflight the default for local development builds.
 config_setting(
-    name = "mozkey_macos_installable",
+    name = "hapemos_macos_installable",
     define_values = {
         "TARGET": "oss_macos",
         "MOZKEY_INSTALLABLE": "1",
@@ -465,10 +465,10 @@ config_setting(
 )
 
 filegroup(
-    name = "mozkey_macos_preflight_source",
+    name = "hapemos_macos_preflight_source",
     srcs = select({
-        ":mozkey_macos_installable": ["preflight_mozkey_release.sh"],
-        "//conditions:default": ["preflight_mozkey_stage1.sh"],
+        ":hapemos_macos_installable": ["preflight_hapemos_release.sh"],
+        "//conditions:default": ["preflight_hapemos_stage1.sh"],
     }),
 )
 
@@ -476,7 +476,7 @@ genrule(
     name = "tweak_preflight",
     srcs = mozc_select(
         default = ["//mac/installer:preflight_template.sh"],
-        oss = [":mozkey_macos_preflight_source"],
+        oss = [":hapemos_macos_preflight_source"],
     ),
     outs = ["preflight.sh"],
     cmd = " ".join([
@@ -522,8 +522,8 @@ genrule(
 # path removes the one known unsafe generic llama-server killall, fail-closed.
 # Default/proprietary builds retain their original unmodified postflight.
 mozc_py_binary(
-    name = "filter_postflight_mozkey_oss",
-    srcs = ["postflight_mozkey_oss_filter.py"],
+    name = "filter_postflight_hapemos_oss",
+    srcs = ["postflight_hapemos_oss_filter.py"],
     test_lib = False,
 )
 
@@ -531,20 +531,20 @@ genrule(
     name = "tweak_postflight",
     srcs = [":tweak_postflight_common"] + mozc_select(
         default = [],
-        oss = ["postflight_mozkey_oss_cleanup.sh"],
+        oss = ["postflight_hapemos_oss_cleanup.sh"],
     ),
     outs = ["postflight.sh"],
     cmd = mozc_select(
         default = "/bin/cat $(location :tweak_postflight_common) > $@",
-        oss = "$(location :filter_postflight_mozkey_oss)" +
+        oss = "$(location :filter_postflight_hapemos_oss)" +
               " --input $(location :tweak_postflight_common)" +
-              " --tail $(location postflight_mozkey_oss_cleanup.sh)" +
+              " --tail $(location postflight_hapemos_oss_cleanup.sh)" +
               " --output $@",
     ),
     tags = MOZC_TAGS.MAC_ONLY,
     tools = mozc_select(
         default = [],
-        oss = [":filter_postflight_mozkey_oss"],
+        oss = [":filter_postflight_hapemos_oss"],
     ),
 )
 

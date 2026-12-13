@@ -1,10 +1,10 @@
-# Mozkey handoff
+# hapemos handoff
 
-## 2026-12-12 — mozkey-tip-voice-bridge-prototype（完了）
+## 2026-12-12 — hapemos-tip-voice-bridge-prototype（完了）
 
 ### 目的
 
-承認済み gate `mozkey-tip-voice-bridge-prototype` に基づき、外部 IPC/ASR/microphone/network/installer を追加せず、内部 synthetic voice event を既存 TSF composition/conversion rendering 経路へ通す review-mode prototype を実装する。
+承認済み gate `hapemos-tip-voice-bridge-prototype` に基づき、外部 IPC/ASR/microphone/network/installer を追加せず、内部 synthetic voice event を既存 TSF composition/conversion rendering 経路へ通す review-mode prototype を実装する。
 
 ### 完了済み
 
@@ -28,12 +28,29 @@
 
 ### 残件
 
-- commit+push（個別stage、`--staged` verify、trailer `Gate: mozkey-tip-voice-bridge-prototype`、pre-push `--unpushed`）。
+- ~~commit+push~~ commit済み（`015fff1`、`--staged`/`--unpushed` verify PASS、trailer `Gate: hapemos-tip-voice-bridge-prototype` 付き）。
+- **push blocked**: `origin` は `https://github.com/koyasi777/hapemos-ime.git` だが、credential `uryopwow` には write権限がなく 403。ユーザーによる認証修正またはfork remote追加が必要。
 - 実アプリ（Notepad/browser/Electron）での互換性は未検証。synthetic hostの結果を実機検証済みと誤称しない。
 - 後続gate候補: 外部IPC endpoint認証/ACL、実ASR service接続、continuous dictation/auto-submitのlearning semantics審査。
 
 ### git状態
 
-- branch: `main...origin/main`、未push commitなし。
-- 未コミット変更: `src/win32/tip/` 既存ファイル変更 + voice bridge/controller/probe/test新規 + gate/DR/handoff。
-- `data/` は生成 validation evidence を含む untracked directory。誤ってcommitしないこと。
+- branch: `main`、未push commit 1件（`015fff1` Add review-mode voice input bridge prototype to Windows TIP）。
+- working tree は clean（untracked `data/` のみ。生成 validation evidence で commitしない）。
+
+## 2026-12-13 — rename-to-hapemos 実装(gate検証PASS・push blocked)
+
+- Mozkey→Hapemos 全面リネーム実施(~250ファイル): TIP GUID新規発行
+  (TS `0af41a61-1d6b-4c42-afe3-d8b35b592050` / Profile `338e8cd5-...`)、
+  kProductNameInEnglish="Hapemos"、表示名・wxs・rc・テキスト全置換、
+  URL→koyasi777/hapemos-ime、アセット名 Hapemos_v*、
+  `*mozkey*`ファイル名→hapemos(BUILD.bazel/workflow/README参照更新済)
+- 維持(DR方針): mozc:: namespace、mozc_*ファイル名、MOZKEY_*識別子/環境変数、
+  `GetMozkeyMsiVersion`等のAPI名、履歴文書(rename-to-mozkey/mozkey-tip-*)、
+  UpgradeCode... → DR記載は新規発行 ec2807b6-... に変更済
+- gate `rename-to-hapemos` --staged PASS。pytest: postflight/artifact/contract等
+  ローカル実行分は全pass(merge_ut_patchはenv未設定でskip相当)
+- **push blocked**: origin `koyasi777/hapemos-ime` へwrite権限なし(403)。
+  `015fff1`に続き本コミットも滞留予定。fork追加か権限付与が必要
+- 残件: GitHub repo rename(実リポジトリ)、bazel build実機確認、
+  言語バー表示の実機確認、via側 `tools/mozkey_*`/`data/mozkey/` 参照更新

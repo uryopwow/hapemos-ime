@@ -1,4 +1,4 @@
-# Prepare the exact CRT staging directory expected by Mozkey's existing WiX build.
+# Prepare the exact CRT staging directory expected by hapemos's existing WiX build.
 # Run on an ephemeral GitHub-hosted Windows 2025 runner only.
 [CmdletBinding()]
 param()

@@ -1031,7 +1031,7 @@ TEST_F(ConfigHandlerTest, PunctuationConversionNormalizesLegacyConfigOnReload) {
   ASSERT_OK(FileUtil::UnlinkIfExists(config_file));
   ConfigHandler::SetConfigFileNameForTesting(config_file);
 
-  // A legacy config may omit the field that Mozkey now defaults to true.
+  // A legacy config may omit the field that hapemos now defaults to true.
   for (const bool explicit_live : {false, true}) {
     Config input;
     input.set_use_auto_conversion(true);

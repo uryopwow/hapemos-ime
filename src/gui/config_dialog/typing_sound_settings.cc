@@ -1,4 +1,4 @@
-// Copyright 2026 The Mozkey Authors.
+// Copyright 2026 The hapemos Authors.
 // All rights reserved.
 //
 // Redistribution and use in source and binary forms, with or without
@@ -253,8 +253,8 @@ TypingSoundControls AddTypingSoundControls(QVBoxLayout* layout, QWidget* parent,
   const auto notify_failure = [=](sound::SaveResult result) {
     if (result == sound::SaveResult::kSavedNotificationFailed) {
       QMessageBox::warning(group, label("打鍵音", "Typing sound"),
-          label("設定は保存されましたが、変更通知に失敗しました。ABCなどに切り替えてからMozkeyに戻してください。",
-                "Settings were saved, but notification failed. Switch to another input source and back to Mozkey."));
+          label("設定は保存されましたが、変更通知に失敗しました。ABCなどに切り替えてからhapemosに戻してください。",
+                "Settings were saved, but notification failed. Switch to another input source and back to hapemos."));
     }
   };
   const auto refresh = [=]() {

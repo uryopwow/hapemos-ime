@@ -1,10 +1,10 @@
-﻿# v0.7.0 Mozkey rename policy
+﻿# v0.7.0 hapemos rename policy
 
 This document records the rename policy used for the v0.7.0 release.
 
 ## Goal
 
-v0.7.0 renames the public-facing product branding from Mozc / my-product to Mozkey.
+v0.7.0 renames the public-facing product branding from Mozc / my-product to hapemos.
 
 The goal is to make the user-facing identity consistent while keeping internal Windows integration stable and keeping future upstream Mozc merges manageable.
 
@@ -12,12 +12,12 @@ The goal is to make the user-facing identity consistent while keeping internal W
 
 The public-facing product name is:
 
-- Mozkey
-- Mozkey（もずきー）
+- hapemos
+- hapemos（もずきー）
 
 ## Changed in v0.7.0
 
-The following areas are intentionally renamed to Mozkey:
+The following areas are intentionally renamed to hapemos:
 
 - README public branding
 - Windows installer display name and messages
@@ -70,7 +70,7 @@ The following are not part of the v0.7.0 rename:
 
 ## Copyright and attribution
 
-Mozkey is based on Mozc.
+hapemos is based on Mozc.
 
 User-facing copyright text may mention koyasi777 while preserving Google LLC attribution for Mozc-derived portions, for example:
 
@@ -84,12 +84,12 @@ Before publishing v0.7.0, verify:
 
 - MSI builds successfully
 - MSI administrative extract succeeds
-- `mozc_tool.exe`, `mozc_server.exe`, `mozc_tip32.dll`, and `mozc_tip64.dll` contain Mozkey version-resource strings
-- credits page contains Mozkey and the fork repository URL
+- `mozc_tool.exe`, `mozc_server.exe`, `mozc_tip32.dll`, and `mozc_tip64.dll` contain hapemos version-resource strings
+- credits page contains hapemos and the fork repository URL
 - clean uninstall and normal install succeed
-- IME list shows Mozkey
-- About dialog shows Mozkey
-- About dialog uses the Mozkey copyright text
+- IME list shows hapemos
+- About dialog shows hapemos
+- About dialog uses the hapemos copyright text
 - Settings dialog opens correctly
 - Privacy tab layout is correct
 - icons are updated

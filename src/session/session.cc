@@ -690,9 +690,9 @@ std::string InferProtectedKeyForEmbeddedSurface(absl::string_view segment_key,
   // reading when the protected surface starts the segment and the remaining
   // value suffix appears literally at the end of the segment key, e.g.
   //   key:   もずきーを
-  //   value: Mozkeyを
-  //   span:  もずきー -> Mozkey
-  // For converted suffixes such as "Mozkeyを使用しています" vs
+  //   value: hapemosを
+  //   span:  もずきー -> hapemos
+  // For converted suffixes such as "hapemosを使用しています" vs
   // "もずきーをしようしています", this returns empty and leaves the span
   // reject-only instead of guessing a boundary.
   if (!absl::StartsWith(segment_value, surface)) {
@@ -4006,7 +4006,7 @@ bool Session::RequestReconvertSelectionOrInsertSpace(
   }
 
   // The TSF client applies this output only when reconversion is unavailable.
-  // A half-width fallback must be committed by Mozkey: once OnTestKey reserves
+  // A half-width fallback must be committed by hapemos: once OnTestKey reserves
   // the physical Space, some clients will not deliver a pass-through key.
   // Normal InsertSpaceHalfWidth behavior remains unchanged elsewhere.
   const bool inserted =
@@ -4288,7 +4288,7 @@ bool Session::UpdatePinnedCandidate(commands::Command* command, bool pin) {
       !action.has_pin_reading() || context_->GetConfig().incognito_mode() ||
       context_->composer().GetInputFieldType() == commands::Context::PASSWORD ||
       live_conversion_pending_ || live_conversion_active_) {
-    LOG(WARNING) << "[mozkey-pin] rejected: unsupported session state";
+    LOG(WARNING) << "[hapemos-pin] rejected: unsupported session state";
     return DoNothing(command);
   }
 
@@ -4298,7 +4298,7 @@ bool Session::UpdatePinnedCandidate(commands::Command* command, bool pin) {
   if (!context_->converter().GetConversionSegmentKeys(&keys) ||
       keys.size() != 1 || keys[0].empty() ||
       keys[0] != action.pin_reading()) {
-    LOG(WARNING) << "[mozkey-pin] rejected: reading or segmentation mismatch";
+    LOG(WARNING) << "[hapemos-pin] rejected: reading or segmentation mismatch";
     return DoNothing(command);
   }
 
@@ -4306,7 +4306,7 @@ bool Session::UpdatePinnedCandidate(commands::Command* command, bool pin) {
   context_->converter().FillOutput(context_->composer(), &snapshot);
   if (!snapshot.has_candidate_window() ||
       snapshot.candidate_window().category() != commands::CONVERSION) {
-    LOG(WARNING) << "[mozkey-pin] rejected: no visible conversion list";
+    LOG(WARNING) << "[hapemos-pin] rejected: no visible conversion list";
     return DoNothing(command);
   }
 
@@ -4319,7 +4319,7 @@ bool Session::UpdatePinnedCandidate(commands::Command* command, bool pin) {
     }
   }
   if (!matches_visible_candidate) {
-    LOG(WARNING) << "[mozkey-pin] rejected: stale candidate identity";
+    LOG(WARNING) << "[hapemos-pin] rejected: stale candidate identity";
     return DoNothing(command);
   }
 
@@ -4328,7 +4328,7 @@ bool Session::UpdatePinnedCandidate(commands::Command* command, bool pin) {
   // persistent write; leave a previous valid pin for this reading intact.
   if (pin && !context_->converter().CanPinCandidate(
                  action.id(), keys[0], action.text())) {
-    LOG(WARNING) << "[mozkey-pin] rejected: candidate is not promotable";
+    LOG(WARNING) << "[hapemos-pin] rejected: candidate is not promotable";
     return DoNothing(command);
   }
 
@@ -4337,7 +4337,7 @@ bool Session::UpdatePinnedCandidate(commands::Command* command, bool pin) {
   const bool saved = pin ? store.Pin(keys[0], action.text())
                          : store.Unpin(keys[0], action.text());
   if (!saved) {
-    LOG(WARNING) << "[mozkey-pin] rejected: store write or conditional unpin failed";
+    LOG(WARNING) << "[hapemos-pin] rejected: store write or conditional unpin failed";
     return DoNothing(command);
   }
   // A successful pin should be visible immediately. Move the in-memory
@@ -4346,7 +4346,7 @@ bool Session::UpdatePinnedCandidate(commands::Command* command, bool pin) {
   // conversion compute ordinary ranking again.
   if (pin && !context_->mutable_converter()->PromotePinnedCandidate(
                  action.id(), keys[0], action.text())) {
-    LOG(WARNING) << "[mozkey-pin] persisted but in-place promotion unavailable";
+    LOG(WARNING) << "[hapemos-pin] persisted but in-place promotion unavailable";
   }
   command->mutable_output()->set_consumed(true);
   Output(command);

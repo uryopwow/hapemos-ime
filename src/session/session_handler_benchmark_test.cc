@@ -1,6 +1,6 @@
 
 
-// Mozkey benchmark: desktop SessionHandler, using the embedded OSS dataset.
+// hapemos benchmark: desktop SessionHandler, using the embedded OSS dataset.
 // No IPC, renderer, Zenz, or user-history learning is measured.
 
 #include <cstdint>

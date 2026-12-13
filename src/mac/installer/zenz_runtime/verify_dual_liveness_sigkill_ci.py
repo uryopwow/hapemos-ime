@@ -162,7 +162,7 @@ def ensure_absent_namespace():
                                check=True, capture_output=True,
                                text=True).stdout.strip()
     need(bool(user_temp), "DARWIN_USER_TEMP_DIR_UNAVAILABLE")
-    directory = Path(os.path.realpath(user_temp)) / "mozkey-zenz"
+    directory = Path(os.path.realpath(user_temp)) / "hapemos-zenz"
     need(not os.path.lexists(directory),
          "EXISTING_ZENZ_NAMESPACE_REFUSE_TO_TOUCH " + str(directory))
     return directory

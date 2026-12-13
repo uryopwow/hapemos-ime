@@ -54,19 +54,19 @@ static const GUID kGoogleJapaneseInputProfile = {
 
 #else  // GOOGLE_JAPANESE_INPUT_BUILD
 
-// {10A67BC8-22FA-4A59-90DC-2546652C56BF}
-static const GUID kMozcTextService = {
-    0x10a67bc8,
-    0x22fa,
-    0x4a59,
-    {0x90, 0xdc, 0x25, 0x46, 0x65, 0x2c, 0x56, 0xbf}};
+// {0AF41A61-1D6B-4C42-AFE3-D8B35B592050}
+static const GUID kHapemosTextService = {
+    0x0af41a61,
+    0x1d6b,
+    0x4c42,
+    {0xaf, 0xe3, 0xd8, 0xb3, 0x5b, 0x59, 0x20, 0x50}};
 
-// {186F700C-71CF-43FE-A00E-AACB1D9E6D3D}
-static const GUID kMozcProfile = {
-    0x186f700c,
-    0x71cf,
-    0x43fe,
-    {0xa0, 0x0e, 0xaa, 0xcb, 0x1d, 0x9e, 0x6d, 0x3d}};
+// {338E8CD5-B832-4173-80FF-FEBAF70717E4}
+static const GUID kHapemosProfile = {
+    0x338e8cd5,
+    0xb832,
+    0x4173,
+    {0x80, 0xff, 0xfe, 0xba, 0xf7, 0x07, 0x17, 0xe4}};
 
 #endif  // GOOGLE_JAPANESE_INPUT_BUILD
 
@@ -79,7 +79,7 @@ const GUID& TsfProfile::GetTextServiceGuid() {
 #ifdef GOOGLE_JAPANESE_INPUT_BUILD
   return kGoogleJapaneseInputTextService;
 #else   // GOOGLE_JAPANESE_INPUT_BUILD
-  return kMozcTextService;
+  return kHapemosTextService;
 #endif  // GOOGLE_JAPANESE_INPUT_BUILD
 }
 
@@ -87,7 +87,7 @@ const GUID& TsfProfile::GetProfileGuid() {
 #ifdef GOOGLE_JAPANESE_INPUT_BUILD
   return kGoogleJapaneseInputProfile;
 #else   // GOOGLE_JAPANESE_INPUT_BUILD
-  return kMozcProfile;
+  return kHapemosProfile;
 #endif  // GOOGLE_JAPANESE_INPUT_BUILD
 }
 

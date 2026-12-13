@@ -1,4 +1,4 @@
-// Copyright 2026 Mozkey contributors.
+// Copyright 2026 hapemos contributors.
 // SessionHandler-level external-dictionary tests; no installed IME is touched.
 #include <cstdint>
 #include <memory>

@@ -821,8 +821,8 @@
     </message>
     <message>
         <location filename="config_dialog.ui" line="0"/>
-        <source>Requires a running Mozkey server. No dictionary data is modified.</source>
-        <translation>実行中の Mozkey サーバーが必要です。辞書データは変更しません。</translation>
+        <source>Requires a running Hapemos server. No dictionary data is modified.</source>
+        <translation>実行中の Hapemos サーバーが必要です。辞書データは変更しません。</translation>
     </message>
     <message>
         <location filename="config_dialog.ui" line="0"/>
@@ -1083,7 +1083,7 @@
         <translation>標準</translation>
     </message>
     <message>
-        <source>Standard Mozkey rules</source>
+        <source>Standard Hapemos rules</source>
         <translation>Mozkey標準の入力規則</translation>
     </message>
     <message>
@@ -1091,11 +1091,11 @@
         <translation>カスタム規則：自動更新なし</translation>
     </message>
     <message>
-        <source>Personal preset: remains unchanged when Mozkey is updated</source>
+        <source>Personal preset: remains unchanged when Hapemos is updated</source>
         <translation>個人プリセット：Mozkey更新時も維持</translation>
     </message>
     <message>
-        <source>Bundled preset: follows Mozkey updates unless edited</source>
+        <source>Bundled preset: follows Hapemos updates unless edited</source>
         <translation>内蔵プリセット：編集するまでMozkeyの更新に追従</translation>
     </message>
     <message>
@@ -2393,7 +2393,7 @@ These assignments can match the same physical key input. Choose non-overlapping 
         <translation>標準</translation>
     </message>
     <message>
-        <source>Uses the Mozkey standard rules.</source>
+        <source>Uses the Hapemos standard rules.</source>
         <translation>Mozkey標準の規則を使用しています。</translation>
     </message>
     <message>
@@ -2401,7 +2401,7 @@ These assignments can match the same physical key input. Choose non-overlapping 
         <translation>カスタム</translation>
     </message>
     <message>
-        <source>Personal edits are kept; Mozkey updates do not replace them.</source>
+        <source>Personal edits are kept; Hapemos updates do not replace them.</source>
         <translation>独自編集した規則は保持され、Mozkey更新時にも置き換わりません。</translation>
     </message>
     <message>
@@ -2409,7 +2409,7 @@ These assignments can match the same physical key input. Choose non-overlapping 
         <translation>ユーザープリセット</translation>
     </message>
     <message>
-        <source>Saved by you; unchanged by Mozkey updates.</source>
+        <source>Saved by you; unchanged by Hapemos updates.</source>
         <translation>ユーザー保存版：Mozkey更新時も規則を維持します。</translation>
     </message>
     <message>
@@ -2537,7 +2537,7 @@ These assignments can match the same physical key input. Choose non-overlapping 
         <translation>プリセットの出典とライセンス</translation>
     </message>
     <message>
-        <source>These presets include their original notices. Changes to a selected preset follow Mozkey updates unless you edit the table.</source>
+        <source>These presets include their original notices. Changes to a selected preset follow Hapemos updates unless you edit the table.</source>
         <translation>各プリセットの出典とライセンスを確認できます。プリセットを編集しない限り、Mozkeyの更新に合わせて定義も更新されます。</translation>
     </message>
     <message>

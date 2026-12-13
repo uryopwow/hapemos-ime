@@ -17,7 +17,7 @@ $ExpectedMergeScriptBlob = "778e4620117aa0eda85f7572a40413e2783cef9a"
 $UpstreamUrl = "https://github.com/utuhiro78/merge-ut-dictionaries.git"
 $RunRoot = Join-Path $WorkRoot ("run-" + [guid]::NewGuid().ToString("N"))
 $MergeRepo = Join-Path $RunRoot "merge-ut-dictionaries"
-$PatchPath = Join-Path $PSScriptRoot "patches\merge_ut_mozkey_local.patch"
+$PatchPath = Join-Path $PSScriptRoot "patches\merge_ut_hapemos_local.patch"
 $InputLockFile = Join-Path $PSScriptRoot "locks\daily_sources.json"
 $PinTool = Join-Path $PSScriptRoot "pin_dictionary_inputs.py"
 if (-not (Test-Path -LiteralPath $InputLockFile -PathType Leaf)) { throw "Missing dictionary lock: $InputLockFile" }
@@ -199,7 +199,7 @@ Write-Host "Locked Wikipedia index: $WikiIndexPath"
 # A disposable checkout prevents dirty upstream state from affecting CI or
 # the developer's local dictionary preparation.
 if (-not (Test-Path -LiteralPath $PatchPath -PathType Leaf)) {
-    throw "Managed Mozkey patch is missing: $PatchPath"
+    throw "Managed hapemos patch is missing: $PatchPath"
 }
 
 New-Item -ItemType Directory -Force $RunRoot | Out-Null
@@ -224,15 +224,15 @@ if ($LASTEXITCODE -ne 0 -or $ActualBlob -ne $ExpectedMergeScriptBlob) {
 }
 
 & git -C $MergeRepo apply --unidiff-zero --check $PatchPath
-if ($LASTEXITCODE -ne 0) { throw "Managed Mozkey patch does not apply cleanly." }
+if ($LASTEXITCODE -ne 0) { throw "Managed hapemos patch does not apply cleanly." }
 & git -C $MergeRepo apply --unidiff-zero $PatchPath
-if ($LASTEXITCODE -ne 0) { throw "Managed Mozkey patch application failed." }
+if ($LASTEXITCODE -ne 0) { throw "Managed hapemos patch application failed." }
 Write-Host "Managed merge_dictionaries.py patch applied: PASS"
 
 $ContractTest = Join-Path $PSScriptRoot "tests\test_merge_ut_patch.py"
 & python $ContractTest --script $MergeScript
 if ($LASTEXITCODE -ne 0) { throw "Patched merge_dictionaries.py contract test failed." }
-Write-Host "Mozkey dictionary patch contract: PASS"
+Write-Host "hapemos dictionary patch contract: PASS"
 
 $MakePath = Join-Path $MergeRepo "src\merge\make.sh"
 if (-not (Test-Path $MakePath)) {
@@ -362,19 +362,19 @@ if ($LASTEXITCODE -ne 0) { throw "Failed to lock child clones and Wikipedia inde
 
 $MergeDir = Join-Path $MergeRepo "src\merge"
 
-# The managed patch reads Mozkey's own dictionary, never google/mozc master.
+# The managed patch reads hapemos's own dictionary, never google/mozc master.
 $DictionaryOssDir = Join-Path $RepoRoot "src\data\dictionary_oss"
 if (-not (Test-Path -LiteralPath (Join-Path $DictionaryOssDir "id.def") -PathType Leaf)) {
-    throw "Mozkey id.def is missing: $DictionaryOssDir"
+    throw "hapemos id.def is missing: $DictionaryOssDir"
 }
 $BaseDictFiles = @(Get-ChildItem -LiteralPath $DictionaryOssDir -File -Filter "dictionary0*.txt" | Sort-Object Name)
-if ($BaseDictFiles.Count -eq 0) { throw "Mozkey base dictionaries not found: $DictionaryOssDir" }
+if ($BaseDictFiles.Count -eq 0) { throw "hapemos base dictionaries not found: $DictionaryOssDir" }
 $PreviousDictionaryDir = [Environment]::GetEnvironmentVariable("MOZKEY_DICTIONARY_OSS_DIR", "Process")
 $PreviousWikiIndexPath = [Environment]::GetEnvironmentVariable("MOZKEY_JAWIKI_INDEX_BZ2", "Process")
 $env:MOZKEY_JAWIKI_INDEX_BZ2 = $WikiIndexPath
 $env:MOZKEY_DICTIONARY_OSS_DIR = (Resolve-Path -LiteralPath $DictionaryOssDir).Path
 
-Write-Host "Running make.sh with Mozkey base dictionary..."
+Write-Host "Running make.sh with hapemos base dictionary..."
 $PreviousPath = $env:PATH
 Push-Location $MergeDir
 try {

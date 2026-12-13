@@ -2470,7 +2470,7 @@ TEST_F(ConverterTest,
   user_defined_entries.push_back(
       UserDefinedEntry("じしょご", "辞書語", UserDictionary::NOUN));
   user_defined_entries.push_back(
-      UserDefinedEntry("もずきー", "Mozkey", UserDictionary::NOUN));
+      UserDefinedEntry("もずきー", "hapemos", UserDictionary::NOUN));
   user_defined_entries.push_back(
       UserDefinedEntry("よい", "よい", UserDictionary::ADJECTIVE));
 
@@ -2517,7 +2517,7 @@ TEST_F(ConverterTest,
   results.clear();
   converter->LookupUserDictionaryPrefixEntries(
       "もずきーをつかっています", &results);
-  EXPECT_TRUE(has_entry(results, "もずきー", "Mozkey"));
+  EXPECT_TRUE(has_entry(results, "もずきー", "hapemos"));
 
   UserDictionaryLookupResult stale_result;
   stale_result.key = "stale";

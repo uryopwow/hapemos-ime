@@ -1,4 +1,4 @@
-"""Regression tests for generated Mozkey OSS macOS postflight filtering."""
+"""Regression tests for generated hapemos OSS macOS postflight filtering."""
 import pathlib
 import subprocess
 import sys
@@ -7,7 +7,7 @@ import unittest
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import postflight_mozkey_oss_filter as filter_script
+import postflight_hapemos_oss_filter as filter_script
 
 
 def expected_base():
@@ -71,7 +71,7 @@ class PostflightSafetyTest(unittest.TestCase):
             filter_script.transform(expected_base().replace(b'\n', b'\r\n'), expected_tail())
 
     def test_checked_in_oss_tail_registers_after_signature_check(self):
-        tail = (HERE / 'postflight_mozkey_oss_cleanup.sh').read_bytes()
+        tail = (HERE / 'postflight_hapemos_oss_cleanup.sh').read_bytes()
         combined = filter_script.transform(expected_base(), tail)
         signature_check = (
             b'if ! /usr/bin/codesign --verify --deep --strict "$_mozkey_app"; then'

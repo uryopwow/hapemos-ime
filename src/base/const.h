@@ -35,8 +35,8 @@ namespace mozc {
 inline constexpr char kProductNameInEnglish[] = "Google Japanese Input";
 #define kProductPrefix "GoogleJapaneseInput"
 #else  // GOOGLE_JAPANESE_INPUT_BUILD
-inline constexpr char kProductNameInEnglish[] = "Mozc";
-#define kProductPrefix "Mozc"
+inline constexpr char kProductNameInEnglish[] = "Hapemos";
+#define kProductPrefix "Hapemos"
 #endif  // GOOGLE_JAPANESE_INPUT_BUILD
 
 inline constexpr char kVersionRewriterVersionPrefix[] = kProductPrefix "-";
@@ -148,10 +148,10 @@ inline constexpr char kMozcServerName[] = "mozc_server";
 inline constexpr char kMozcRenderer[] = "mozc_renderer";
 // Keep Android/ChromeOS and the other platforms' event names unchanged.
 #if defined(__linux__) && !defined(__ANDROID__) && !defined(OS_CHROMEOS)
-inline constexpr char kEventPathPrefix[] = "mozkey.event.";
+inline constexpr char kEventPathPrefix[] = "hapemos.event.";
 #else
 inline constexpr char kEventPathPrefix[] = "mozc.event.";
-#endif  // Linux Mozkey
+#endif  // Linux hapemos
 inline constexpr char kMozcTool[] = "mozc_tool";
 #endif  // _WIN32, __APPLE__, or else
 

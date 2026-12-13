@@ -5,7 +5,7 @@ setopt pipe_fail
 
 export PATH="/usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin:${PATH:-}"
 
-EXPECTED_FORMAT="mozkey-macos-zenz-runtime-v1"
+EXPECTED_FORMAT="hapemos-macos-zenz-runtime-v1"
 
 EXPECTED_LLAMA_REPOSITORY="https://github.com/ggml-org/llama.cpp.git"
 EXPECTED_LLAMA_TAG="v0.7.0"
@@ -105,7 +105,7 @@ check_tokenizer_marker() {
 check_dual_liveness_marker() {
   /usr/bin/strings "$1" |
     /usr/bin/grep -F -- \
-      '--mozkey-zenz-dual-liveness-v1' \
+      '--hapemos-zenz-dual-liveness-v1' \
       >/dev/null
 }
 
@@ -258,7 +258,7 @@ print -- "$archs" |
 
 tmp_dir="$(
   /usr/bin/mktemp -d \
-    "${TMPDIR:-/tmp}/mozkey-stage-runtime.XXXXXX"
+    "${TMPDIR:-/tmp}/hapemos-stage-runtime.XXXXXX"
 )"
 
 cleanup() {

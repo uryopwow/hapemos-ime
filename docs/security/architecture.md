@@ -47,7 +47,7 @@ contracts and release checks remain applicable.
   `src/session/zenz_output_validator.cc`.
 - Privileged installation: `src/win32/installer/installer_oss_64bit.wxs`,
   `src/win32/custom_action/`, `src/win32/cache_service/`,
-  `src/mac/preflight_mozkey_release.sh`, `src/mac/installer/`.
+  `src/mac/preflight_hapemos_release.sh`, `src/mac/installer/`.
 
 ## Privacy modes
 

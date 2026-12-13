@@ -1,4 +1,4 @@
-// Copyright 2026 Mozkey contributors.
+// Copyright 2026 hapemos contributors.
 #include "engine/pinned_candidate_store.h"
 
 #include <cerrno>

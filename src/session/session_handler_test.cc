@@ -1666,7 +1666,7 @@ struct PrivateCostEndpoint {
   std::string path;
 
   bool Create() {
-    char pattern[] = "/private/tmp/mozkey-cost-oss.XXXXXX";
+    char pattern[] = "/private/tmp/hapemos-cost-oss.XXXXXX";
     const char* created = mkdtemp(pattern);
     if (created == nullptr) return false;
     directory = created;

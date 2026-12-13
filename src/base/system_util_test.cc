@@ -60,36 +60,36 @@ TEST_F(SystemUtilTest, GetUserProfileDirectory) {
   FileUtilMock file_util_mock;
   SystemUtil::SetUserProfileDirectory("");
 
-  // The default path is "$HOME/.config/mozkey".
-  EXPECT_FALSE(FileUtil::DirectoryExists("/home/mozcuser/.config/mozkey").ok());
-  EXPECT_EQ("/home/mozcuser/.config/mozkey",
+  // The default path is "$HOME/.config/hapemos".
+  EXPECT_FALSE(FileUtil::DirectoryExists("/home/mozcuser/.config/hapemos").ok());
+  EXPECT_EQ("/home/mozcuser/.config/hapemos",
             SystemUtil::GetUserProfileDirectory());
-  EXPECT_OK(FileUtil::DirectoryExists("/home/mozcuser/.config/mozkey"));
+  EXPECT_OK(FileUtil::DirectoryExists("/home/mozcuser/.config/hapemos"));
 
   environ_mock.SetEnv("XDG_CONFIG_HOME", "/tmp/config");
 
   // Once the dir is initialized, the value is not changed.
-  EXPECT_EQ("/home/mozcuser/.config/mozkey",
+  EXPECT_EQ("/home/mozcuser/.config/hapemos",
             SystemUtil::GetUserProfileDirectory());
 
   // Resets the cache by setting an empty string.
   SystemUtil::SetUserProfileDirectory("");
 
   // $XDG_CONFIG_HOME is already set to "/tmp/config" above.
-  EXPECT_FALSE(FileUtil::DirectoryExists("/tmp/config/mozkey").ok());
-  EXPECT_EQ("/tmp/config/mozkey", SystemUtil::GetUserProfileDirectory());
-  EXPECT_OK(FileUtil::DirectoryExists("/tmp/config/mozkey"));
+  EXPECT_FALSE(FileUtil::DirectoryExists("/tmp/config/hapemos").ok());
+  EXPECT_EQ("/tmp/config/hapemos", SystemUtil::GetUserProfileDirectory());
+  EXPECT_OK(FileUtil::DirectoryExists("/tmp/config/hapemos"));
 
   // Resets again.
   SystemUtil::SetUserProfileDirectory("");
 
-  // A pre-existing Mozc legacy directory must not redirect Mozkey's profile.
+  // A pre-existing Mozc legacy directory must not redirect hapemos's profile.
   EXPECT_OK(FileUtil::CreateDirectory("/home/mozcuser/.mozc"));
   EXPECT_OK(FileUtil::DirectoryExists("/home/mozcuser/.mozc"));
   environ_mock.SetEnv("XDG_CONFIG_HOME", "");
-  EXPECT_EQ("/home/mozcuser/.config/mozkey",
+  EXPECT_EQ("/home/mozcuser/.config/hapemos",
             SystemUtil::GetUserProfileDirectory());
-  EXPECT_OK(FileUtil::DirectoryExists("/home/mozcuser/.config/mozkey"));
+  EXPECT_OK(FileUtil::DirectoryExists("/home/mozcuser/.config/hapemos"));
 
   // Resets again to avoid side effects to other tests.
   SystemUtil::SetUserProfileDirectory("");
@@ -102,11 +102,11 @@ TEST_F(SystemUtilTest, GetUserProfileDirectory) {
 
 #if defined(__linux__) && !defined(__ANDROID__)
 TEST_F(SystemUtilTest, LinuxInstallationPathsAreMozkeySpecific) {
-  EXPECT_EQ(SystemUtil::GetServerDirectory(), "/usr/lib/mozkey");
-  EXPECT_EQ(SystemUtil::GetServerPath(), "/usr/lib/mozkey/mozc_server");
-  EXPECT_EQ(SystemUtil::GetRendererPath(), "/usr/lib/mozkey/mozc_renderer");
-  EXPECT_EQ(SystemUtil::GetToolPath(), "/usr/lib/mozkey/mozc_tool");
-  EXPECT_EQ(SystemUtil::GetDocumentDirectory(), "/usr/lib/mozkey/documents");
+  EXPECT_EQ(SystemUtil::GetServerDirectory(), "/usr/lib/hapemos");
+  EXPECT_EQ(SystemUtil::GetServerPath(), "/usr/lib/hapemos/mozc_server");
+  EXPECT_EQ(SystemUtil::GetRendererPath(), "/usr/lib/hapemos/mozc_renderer");
+  EXPECT_EQ(SystemUtil::GetToolPath(), "/usr/lib/hapemos/mozc_tool");
+  EXPECT_EQ(SystemUtil::GetDocumentDirectory(), "/usr/lib/hapemos/documents");
 }
 #endif  // __linux__ && !__ANDROID__
 

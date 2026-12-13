@@ -1,4 +1,4 @@
-// Copyright 2026 Mozkey contributors.
+// Copyright 2026 hapemos contributors.
 // Use of this source code is governed by the BSD-style license.
 
 #include <algorithm>
@@ -28,10 +28,10 @@ std::string SemaphoreNameForIdentity(const std::string& identity) {
 }
 
 TEST(LinuxMozkeyNamespaceTest, NamedEventDoesNotShareMozcSemaphore) {
-  EXPECT_STREQ(kEventPathPrefix, "mozkey.event.");
+  EXPECT_STREQ(kEventPathPrefix, "hapemos.event.");
   const std::string uid = SystemUtil::GetUserSidAsString();
   const std::string suffix = absl::StrCat(uid, ".", "linux_namespace_test");
-  const std::string mozkey_identity = absl::StrCat("mozkey.event.", suffix);
+  const std::string mozkey_identity = absl::StrCat("hapemos.event.", suffix);
   const std::string mozc_identity = absl::StrCat("mozc.event.", suffix);
 
   const std::string actual = NamedEventUtil::GetEventPath("linux_namespace_test");
@@ -47,7 +47,7 @@ TEST(LinuxMozkeyNamespaceTest, AbstractSocketDoesNotUseMozcPrefix) {
   ASSERT_TRUE(manager->GetPathName(&socket_name));
 
   // The initial slash is NUL in Linux's abstract Unix socket namespace.
-  constexpr char kMozkeyPrefix[] = "\0tmp/.mozkey.";
+  constexpr char kMozkeyPrefix[] = "\0tmp/.hapemos.";
   constexpr char kMozcPrefix[] = "\0tmp/.mozc.";
   const std::string expected_prefix(kMozkeyPrefix, sizeof(kMozkeyPrefix) - 1);
   const std::string legacy_prefix(kMozcPrefix, sizeof(kMozcPrefix) - 1);
@@ -56,7 +56,7 @@ TEST(LinuxMozkeyNamespaceTest, AbstractSocketDoesNotUseMozcPrefix) {
   EXPECT_NE(socket_name.substr(0, legacy_prefix.size()), legacy_prefix);
 }
 
-#endif  // Linux Mozkey
+#endif  // Linux hapemos
 
 }  // namespace
 }  // namespace mozc

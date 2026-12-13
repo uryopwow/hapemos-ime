@@ -1044,7 +1044,7 @@ bool ConfigDialog::Update() {
   if (result == commands::Output::CONFIG_UPDATE_CONFLICT) {
     QMessageBox::warning(
         this, windowTitle(),
-        QStringLiteral("編集中に Mozkey の設定が更新されました。"
+        QStringLiteral("編集中に hapemos の設定が更新されました。"
                        "\n変更内容の上書きを防ぐため、設定画面を開き直してください。"));
     return false;
   }
@@ -1898,7 +1898,7 @@ int RunPowerShellScript(const std::wstring& script) {
 std::wstring BuildSetDefaultImeScript(const std::wstring& mozkey_input_tip) {
   return std::wstring(
              L"$ErrorActionPreference='Stop';"
-             L"$path='HKCU:\\Software\\Mozkey\\DefaultImeOverrideBackup';"
+             L"$path='HKCU:\\Software\\hapemos\\DefaultImeOverrideBackup';"
 
              // Read the current Windows default input method override.
              L"$current=Get-WinDefaultInputMethodOverride;"
@@ -1933,7 +1933,7 @@ std::wstring BuildSetDefaultImeScript(const std::wstring& mozkey_input_tip) {
              // historical restore point.
              L"$matchingTips=@($currentTips | Where-Object { $_ -ieq $mozkeyInputTip });"
              L"if ($matchingTips.Count -ne 1) {"
-             L"  throw 'Mozkey InputTip missing/duplicate';"
+             L"  throw 'hapemos InputTip missing/duplicate';"
              L"};"
              // Reject malformed active backups before any persistent change.
              L"if ($backupActive -eq 1) {"
@@ -1958,7 +1958,7 @@ std::wstring BuildSetDefaultImeScript(const std::wstring& mozkey_input_tip) {
 
              // Keep the first restore point, but never skip repairing an
              // already-selected override: it may not match the active TSF.
-             // Back up even if override=Mozkey when this operation
+             // Back up even if override=hapemos when this operation
              // will change Japanese IME ordering.
              L"if ($backupActive -ne 1 -and $needsBackup) {"
              L"if (!(Test-Path $path)) {"
@@ -2018,7 +2018,7 @@ std::wstring BuildFinalizeDefaultImeScript(
              L"$tips=@($ja[0].InputMethodTips);"
              L"$matchingTips=@($tips | Where-Object { $_ -ieq $target });"
              L"if ($matchingTips.Count -ne 1) {"
-             L"  throw 'Mozkey InputTip missing/duplicate';"
+             L"  throw 'hapemos InputTip missing/duplicate';"
              L"};"
              L"$expected=@($target) + @($tips | Where-Object { $_ -ine $target });"
              // Include other-language flags, not just their TIP sequences.
@@ -2139,7 +2139,7 @@ std::wstring BuildSafeSetDefaultImeScript(
     const std::wstring& mozkey_input_tip) {
   return std::wstring(
              L"$ErrorActionPreference='Stop';"
-             L"$backupPath='HKCU:\\Software\\Mozkey\\DefaultImeOverrideBackup';"
+             L"$backupPath='HKCU:\\Software\\hapemos\\DefaultImeOverrideBackup';"
              L"$backupExisted=Test-Path -LiteralPath $backupPath;"
              L"$defaultImeWriteStarted=$false;"
              L"$defaultImeRollbackVerified=$false;"
@@ -2172,7 +2172,7 @@ std::wstring BuildRestoreDefaultImeScript() {
   // historical backup is an appropriate transaction rollback target.
   return
       L"$ErrorActionPreference='Stop';"
-      L"$path='HKCU:\\Software\\Mozkey\\DefaultImeOverrideBackup';"
+      L"$path='HKCU:\\Software\\hapemos\\DefaultImeOverrideBackup';"
       L"if (!(Test-Path -LiteralPath $path)) { exit 2; };"
       L"$backup=Get-ItemProperty -LiteralPath $path;"
       L"if ($backup.BackupActive -ne 1) { exit 2; };"
@@ -7536,7 +7536,7 @@ void ConfigDialog::ConvertToProto(config::Config *config) const {
       FindComboBox(this, "suggestWindowFontNameComboBox"));
   const std::string ruby_font = selected_font(
       FindComboBox(this, "rubyWindowFontNameComboBox"));
-  // Retain the historical shared field for older Mozkey versions, with the
+  // Retain the historical shared field for older hapemos versions, with the
   // candidate font as its compatibility value.
   if (!candidate_font.empty()) {
     config->set_candidate_ruby_font_name(candidate_font);
@@ -8825,7 +8825,7 @@ void ShowEnglishExceptionsInfo(QWidget* parent) {
   info.resize(780, 610);
   auto* layout = new QVBoxLayout(&info);
   auto* guidance = new QLabel(QString::fromUtf8(
-      "Mozkey の英字表記辞書は、ローマ字入力中の特定の打鍵列を、"
+      "hapemos の英字表記辞書は、ローマ字入力中の特定の打鍵列を、"
       "ユーザーが指定した英字表記に結びつける機能です。\n\n"
       "英語と日本語のローマ字入力を完全に自動判別する機能ではありません。"
       "人名、一般的な日本語、独自のローマ字テーブルとの衝突もあり得ます。\n\n"
@@ -8852,7 +8852,7 @@ void ShowEnglishExceptionsInfo(QWidget* parent) {
   auto* prompt = new QPlainTextEdit(&info);
   prompt->setReadOnly(true);
   prompt->setPlainText(QString::fromUtf8(R"MOZKEYAI(
-Mozkey の英字表記辞書にインポートできる TSV ファイルを作成してください。
+hapemos の英字表記辞書にインポートできる TSV ファイルを作成してください。
 日本語のローマ字入力と英語表記の完全な自動判定はできません。
 短い略語・日本語入力の途中と衝突する語は必ず candidate としてください。
 UTF-8 TSV、先頭行は次の4列を実際のタブで区切ってください。

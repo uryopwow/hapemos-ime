@@ -127,7 +127,7 @@ TEST_F(VersionRewriterTest, RewriteTestVersion) {
 #else
     ASSERT_EQ(segment->candidates_size(), 3);
     const std::string release =
-        absl::StrCat("Mozkey ", Version::GetMozkeyReleaseVersion());
+        absl::StrCat("hapemos ", Version::GetMozkeyReleaseVersion());
     EXPECT_EQ(segment->candidate(1).value, release);
     const std::string& detail = segment->candidate(2).value;
     const std::string suffix =
@@ -185,7 +185,7 @@ TEST_F(VersionRewriterTest, PreserveInsertionRankAndOriginalOrder) {
 #else
   constexpr int kAdded = 2;
   const std::string release =
-      absl::StrCat("Mozkey ", Version::GetMozkeyReleaseVersion());
+      absl::StrCat("hapemos ", Version::GetMozkeyReleaseVersion());
   EXPECT_EQ(segment->candidate(9).value, release);
   EXPECT_TRUE(segment->candidate(10).value.starts_with(
       absl::StrCat(release, " (")));

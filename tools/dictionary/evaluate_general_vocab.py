@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Evaluate general vocabulary coverage for Mozkey.
+"""Evaluate general vocabulary coverage for hapemos.
 
 This script does not modify dictionaries.
 It prepares quality_regression_main input files, runs quality_regression_main,

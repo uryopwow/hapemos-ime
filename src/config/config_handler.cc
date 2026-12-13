@@ -297,7 +297,7 @@ bool MaybeMigrateMozkeyCustomKeymap(Config* config) {
   return changed;
 }
 
-// Applies Mozkey-specific product defaults only to fields that have not been
+// Applies hapemos-specific product defaults only to fields that have not been
 // explicitly stored.  Keep this shared by normalization and the user-facing
 // product-default accessor so that a fresh profile, an older profile missing
 // newer fields, and "Reset to defaults" all resolve to the same values without
@@ -375,7 +375,7 @@ void ApplyMozkeyProductDefaults(Config* config) {
   }
   // Inherit the original combined preference independently for each field.
   // Respect explicitly saved new values, even when they disagree with 1011.
-  // A missing legacy preference has just received the Mozkey ON default.
+  // A missing legacy preference has just received the hapemos ON default.
   const bool legacy_zenz_feedback_learning =
       config->use_zenz_feedback_learning();
   if (!config->has_use_zenz_feedback_recording()) {
@@ -414,7 +414,7 @@ void ApplyMozkeyProductDefaults(Config* config) {
     config->set_pending_roman_dimness_percent(85);
   }
 
-  // Default Windows TSF preedit underlines for Mozkey. Presence checks are
+  // Default Windows TSF preedit underlines for hapemos. Presence checks are
   // deliberate: older/fresh profiles get the product defaults, while any
   // explicitly stored user choice (including OFF or a custom color) is kept.
   if (!config->has_use_custom_preedit_underline_color()) {

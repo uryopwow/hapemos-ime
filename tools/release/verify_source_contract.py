@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail-closed, read-only Mozkey Windows release source identity checks.
+"""Fail-closed, read-only hapemos Windows release source identity checks.
 
 No remote API calls, source writes, or dependency installation.
 This is not a cryptographic provenance proof, and not a release approval.
@@ -17,7 +17,7 @@ from artifact_name import ReleaseTarget, artifact_name
 
 EXPECTED_ORIGIN = re.compile(
     r"^(?:https://github\.com/|git@github\.com:|ssh://git@github\.com/)"
-    r"koyasi777/mozkey(?:\.git)?/?$", re.I
+    r"koyasi777/hapemos-ime(?:\.git)?/?$", re.I
 )
 EXPECTED_UPGRADE_CODE = "DD94B570-B5E2-4100-9D42-61930C611D8A"
 VERSION_KEYS = (
@@ -42,7 +42,7 @@ def load_release_parts(version_file: pathlib.Path) -> tuple[int, int, int]:
         parts.append(int(vals[0]))
     major, minor, patch = parts
     require(0 <= major <= 155 and 0 <= minor <= 255 and 0 <= patch <= 65535,
-            "Release version exceeds Mozkey MSI version limits")
+            "Release version exceeds hapemos MSI version limits")
     return tuple(parts)  # type: ignore[return-value]
 
 
@@ -135,13 +135,13 @@ def check_contract(repo: pathlib.Path, requested_version: str) -> dict:
             "Installer no longer declares Zenz model input")
 
     wxs = (repo / "src/win32/installer/installer_oss_64bit.wxs").read_text(encoding="utf-8-sig")
-    require('<Package Name="Mozkey"' in wxs and 'Manufacturer="koyasi777"' in wxs,
+    require('<Package Name="hapemos"' in wxs and 'Manufacturer="koyasi777"' in wxs,
             "WiX product identity changed")
     install_script = (repo / "src/win32/installer/build_installer.py").read_text(encoding="utf-8-sig")
     require(EXPECTED_UPGRADE_CODE in install_script,
             "WiX UpgradeCode source identity changed")
     require("version.GetMozkeyMsiVersion()" in install_script,
-            "WiX installer no longer uses Mozkey MSI version mapping")
+            "WiX installer no longer uses hapemos MSI version mapping")
     lock = json.loads((repo / "src/zenz_runtime/llama_runtime.lock.json").read_text(encoding="utf-8-sig"))
     require(bool(re.fullmatch(r"[0-9a-fA-F]{64}", lock["model"]["sha256"])),
             "Missing pinned model hash")
@@ -168,7 +168,7 @@ def check_contract(repo: pathlib.Path, requested_version: str) -> dict:
             "macos_universal": artifact_name(requested_version, ReleaseTarget("macos", "universal", "pkg")),
         },
         "expected_msi_product_version": msi_version,
-        "product_name": "Mozkey",
+        "product_name": "hapemos",
         "manufacturer": "koyasi777",
         "upgrade_code": EXPECTED_UPGRADE_CODE,
         "model_sha256": lock["model"]["sha256"].upper(),

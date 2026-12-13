@@ -136,7 +136,7 @@ VersionRewriter::VersionRewriter(absl::string_view data_version) {
   const std::vector<std::string> outputs = {internal_version};
 #else
   const std::string release_version =
-      absl::StrCat("Mozkey ", Version::GetMozkeyReleaseVersion());
+      absl::StrCat("hapemos ", Version::GetMozkeyReleaseVersion());
   const std::vector<std::string> outputs = {
       release_version,
       absl::StrCat(release_version, " (", PlatformName(), " ",

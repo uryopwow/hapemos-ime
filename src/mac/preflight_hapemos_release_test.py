@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""27 isolated, non-root macOS Mozkey PKG preinstall regression cases.
+"""27 isolated, non-root macOS hapemos PKG preinstall regression cases.
 
 Run from the repository root:
-    python3 src/mac/preflight_mozkey_release_test.py
+    python3 src/mac/preflight_hapemos_release_test.py
 
-Only temporary fixture copies of preflight_mozkey_release.sh are executed.
+Only temporary fixture copies of preflight_hapemos_release.sh are executed.
 The installed application, pkgutil database and input source settings are not
 accessed or changed. No external Python packages are required.
 """
@@ -19,7 +19,7 @@ import sys
 import tempfile
 
 MAC_DIR = Path(__file__).resolve().parent
-SOURCE_PATH = MAC_DIR / "preflight_mozkey_release.sh"
+SOURCE_PATH = MAC_DIR / "preflight_hapemos_release.sh"
 VERSION_PATH = MAC_DIR.parent / "version.bzl"
 PKG_ID = "org.mozc.pkg.JapaneseInput"
 APP_ID = "org.mozc.inputmethod.Japanese"
@@ -114,7 +114,7 @@ def test_cases(target: str, old: str, new: str) -> list[tuple[str, str, dict, bo
         ("orphan_unreadable_receipt_listed", "unreadable", {}, False, "package receipt exists but cannot be read"),
         ("orphan_receipt_enumeration_error", "error", {}, False, "cannot enumerate package receipts"),
         ("existing_app_same_version", "present", {"app": True, "uninstaller": True}, True, "same-path version"),
-        ("existing_app_without_receipt", "none", {"app": True}, False, "Mozkey app exists without"),
+        ("existing_app_without_receipt", "none", {"app": True}, False, "hapemos app exists without"),
         ("existing_app_newer_than_package", "present", {"app": True, "app_version": new, "app_short": f"{int(new.split('.')[0]) - 100}.{new.split('.')[1]}.{new.split('.')[2]}"}, False, "downgrade refused"),
         ("existing_app_old_against_new_receipt", "present", {"app": True, "app_version": old, "app_short": f"{int(old.split('.')[0]) - 100}.{old.split('.')[1]}.{old.split('.')[2]}"}, True, "same-path version"),
         ("existing_app_bundle_id_invalid", "present", {"app": True, "app_bundle_id": "org.example.unexpected"}, False, "unexpected bundle identifier"),
