@@ -29,13 +29,17 @@
 ### 残件
 
 - ~~commit+push~~ commit済み（`015fff1`、`--staged`/`--unpushed` verify PASS、trailer `Gate: hapemos-tip-voice-bridge-prototype` 付き）。
-- **push blocked**: `origin` は `https://github.com/koyasi777/hapemos-ime.git` だが、credential `uryopwow` には write権限がなく 403。ユーザーによる認証修正またはfork remote追加が必要。
+- ~~push blocked~~ **解決済み(2026-12-13)**: `fork` remote
+  （`https://github.com/uryopwow/hapemos-ime.git`）を追加し push 済み。
+  `fork/main` == ローカル HEAD（`bc123b7`）。`origin`
+  （koyasi777/mozkey・upstream）への `ahead 2` は fork 運用では正常。
 - 実アプリ（Notepad/browser/Electron）での互換性は未検証。synthetic hostの結果を実機検証済みと誤称しない。
 - 後続gate候補: 外部IPC endpoint認証/ACL、実ASR service接続、continuous dictation/auto-submitのlearning semantics審査。
 
 ### git状態
 
-- branch: `main`、未push commit 1件（`015fff1` Add review-mode voice input bridge prototype to Windows TIP）。
+- branch: `main`、fork push 済み（`bc123b7` = fork/main）。
+  origin(upstream)基準の ahead 2 は `0058a7b` + `bc123b7` で意図どおり。
 - working tree は clean（untracked `data/` のみ。生成 validation evidence で commitしない）。
 
 ## 2026-12-13 — rename-to-hapemos 実装(gate検証PASS・push blocked)
@@ -50,7 +54,15 @@
   UpgradeCode... → DR記載は新規発行 ec2807b6-... に変更済
 - gate `rename-to-hapemos` --staged PASS。pytest: postflight/artifact/contract等
   ローカル実行分は全pass(merge_ut_patchはenv未設定でskip相当)
-- **push blocked**: origin `koyasi777/hapemos-ime` へwrite権限なし(403)。
-  `015fff1`に続き本コミットも滞留予定。fork追加か権限付与が必要
-- 残件: GitHub repo rename(実リポジトリ)、bazel build実機確認、
-  言語バー表示の実機確認、via側 `tools/mozkey_*`/`data/mozkey/` 参照更新
+- ~~push blocked~~ **解決済み(2026-12-13)**: fork remote へ `bc123b7` まで push 済み
+- 残件: bazel build実機確認、言語バー表示の実機確認（いずれもユーザー実機操作）
+- ~~GitHub repo rename~~ 済み（fork `uryopwow/hapemos-ime`）
+- ~~via側 `tools/mozkey_*`/`data/mozkey/` 参照更新~~ 済み（Hapemos `26def1f`）
+
+## 2026-12-13 — ローカルrename mozkey→hapemos-ime 後処理
+
+- deep_sync slug `mozkey-455390c8` → `hapemos-ime-b27b10e1` へ移行
+  （active_handoff.json のパス/slug参照書換 + history メトリクスを新dirへマージ。
+  旧dirはアーカイブとして残存）
+- remote 構成: `origin`=koyasi777/mozkey(upstream)、`fork`=uryopwow/hapemos-ime。
+  以後のpush先は `fork`
