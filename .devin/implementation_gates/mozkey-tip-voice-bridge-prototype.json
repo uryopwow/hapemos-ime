@@ -3,7 +3,7 @@
   "gate_id": "mozkey-tip-voice-bridge-prototype",
   "task_id": "mozkey-tip-voice-bridge-prototype",
   "gate_type": "normal",
-  "status": "verified",
+  "status": "closed",
   "scope": {
     "summary": "Mozkey Windows TIPに、外部IPCや実ASRを持たないmock音声イベント drivenなvoice input controller/bridge prototypeを追加し、UPDATE_COMPOSITIONとreview mode conversion表示の安全性を検証する",
     "in_scope": [

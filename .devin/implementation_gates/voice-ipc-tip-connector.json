@@ -3,7 +3,7 @@
   "gate_id": "voice-ipc-tip-connector",
   "task_id": "voice-ipc-tip-connector",
   "gate_type": "normal",
-  "status": "approved",
+  "status": "closed",
   "scope": {
     "summary": "TIPに named pipe client を追加し、Hapemos voice service からのバイナリフレームイベントを既存 TipVoiceInputController/Bridge (HandleVoiceInputEvent) へ marshal する。wire protocol v1 は共有DR voice-ipc-bridge で定義",
     "in_scope": [
@@ -85,6 +85,10 @@
       "python I:/Programming/devin-baseline/tools/implementation_gate/verify.py --root I:/Programming/hapemos-ime --staged",
       "python I:/Programming/devin-baseline/tools/implementation_gate/verify.py --root I:/Programming/hapemos-ime --unpushed"
     ],
-    "results": []
+    "results": [
+      "bazel test --config oss_windows -c dbg: frame/client/controller/bridge 4/4 PASS",
+      "bazel build: tip_text_service_impl + tip_voice_input_probe OK",
+      "git diff --check clean; gate --staged PASS"
+    ]
   }
 }

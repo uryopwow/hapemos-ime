@@ -3,7 +3,7 @@
   "gate_id": "rename-to-hapemos",
   "task_id": "rename-to-hapemos",
   "gate_type": "normal",
-  "status": "approved",
+  "status": "closed",
   "scope": {
     "summary": "hapemos→hapemos: TIP GUID新規発行(mozc共存化)、表示名・インストーラ名・製品定数・Linuxプロファイルをhapemosへ統一。namespace mozc::・mozc_*ファイル名・DLL成果物名はupstream追従のため維持",
     "in_scope": [
