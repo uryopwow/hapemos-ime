@@ -68,9 +68,9 @@
     "src/win32/tip/tip_surrounding_text.cc",
     "src/protocol/commands.proto",
     "docs/dr/mozkey-tip-voice-bridge-prototype.md",
-    "I:/Programming/via/docs/dr/2026-12-10-mozkey-voice-ime-integration.md",
-    "I:/Programming/via/docs/dr/mozkey-update-composition-poc.md",
-    "I:/Programming/via/docs/dr/voice-composition-preprocess.md"
+    "I:/Programming/Hapemos/docs/dr/2026-12-10-mozkey-voice-ime-integration.md",
+    "I:/Programming/Hapemos/docs/dr/mozkey-update-composition-poc.md",
+    "I:/Programming/Hapemos/docs/dr/voice-composition-preprocess.md"
   ],
   "detailed_dr": {
     "path": "docs/dr/mozkey-tip-voice-bridge-prototype.md",
@@ -93,12 +93,12 @@
   "verification": {
     "required": true,
     "commands": [
-      "cd src && BAZEL_LLVM=I:/Programming/mozkey/src/third_party/llvm npx --yes @bazel/bazelisk test --config oss_windows -c dbg --test_output=errors //win32/tip:tip_voice_input_controller_test //win32/tip:tip_voice_input_bridge_test",
-      "cd src && BAZEL_LLVM=I:/Programming/mozkey/src/third_party/llvm npx --yes @bazel/bazelisk test --config oss_windows -c dbg --test_output=errors //win32/tip:tip_input_mode_manager_test //win32/tip:tip_surrounding_text_test //win32/tip:tip_zenz_context_request_test",
-      "cd src && BAZEL_LLVM=I:/Programming/mozkey/src/third_party/llvm npx --yes @bazel/bazelisk build --config oss_windows -c dbg //win32/tip:tip_voice_input_probe",
+      "cd src && BAZEL_LLVM=I:/Programming/hapemos-ime/src/third_party/llvm npx --yes @bazel/bazelisk test --config oss_windows -c dbg --test_output=errors //win32/tip:tip_voice_input_controller_test //win32/tip:tip_voice_input_bridge_test",
+      "cd src && BAZEL_LLVM=I:/Programming/hapemos-ime/src/third_party/llvm npx --yes @bazel/bazelisk test --config oss_windows -c dbg --test_output=errors //win32/tip:tip_input_mode_manager_test //win32/tip:tip_surrounding_text_test //win32/tip:tip_zenz_context_request_test",
+      "cd src && BAZEL_LLVM=I:/Programming/hapemos-ime/src/third_party/llvm npx --yes @bazel/bazelisk build --config oss_windows -c dbg //win32/tip:tip_voice_input_probe",
       "git diff --check",
-      "python I:/Programming/devin-baseline/tools/implementation_gate/verify.py --root I:/Programming/mozkey --staged",
-      "python I:/Programming/devin-baseline/tools/implementation_gate/verify.py --root I:/Programming/mozkey --unpushed"
+      "python I:/Programming/devin-baseline/tools/implementation_gate/verify.py --root I:/Programming/hapemos-ime --staged",
+      "python I:/Programming/devin-baseline/tools/implementation_gate/verify.py --root I:/Programming/hapemos-ime --unpushed"
     ],
     "results": [
       {
@@ -130,7 +130,7 @@
         "summary": "internal entrypoint accepted begin/partial and composition was observed without submit; direct-final first-text-event path showed scripted conversion candidates; target partial→final path failed closed because manual direct TSF activation does not make compositions Mozc-owner CLSID visible; ITfClientId alone did not reproduce formal activation; no install/registration attempted"
       },
       {
-        "command": "python I:/Programming/devin-baseline/tools/implementation_gate/verify.py --root I:/Programming/mozkey",
+        "command": "python I:/Programming/devin-baseline/tools/implementation_gate/verify.py --root I:/Programming/hapemos-ime",
         "exit_code": 0,
         "status": "pass",
         "recorded_at": "2026-12-12",

@@ -64,9 +64,9 @@
 - `src/win32/tip/tip_keyevent_handler.cc`
 - `src/win32/tip/tip_surrounding_text.cc`
 - `src/protocol/commands.proto`
-- `I:/Programming/via/docs/dr/2026-12-10-mozkey-voice-ime-integration.md`
-- `I:/Programming/via/docs/dr/mozkey-update-composition-poc.md`
-- `I:/Programming/via/docs/dr/voice-composition-preprocess.md`
+- `I:/Programming/Hapemos/docs/dr/2026-12-10-mozkey-voice-ime-integration.md`
+- `I:/Programming/Hapemos/docs/dr/mozkey-update-composition-poc.md`
+- `I:/Programming/Hapemos/docs/dr/voice-composition-preprocess.md`
 
 ## 設計判断
 
@@ -190,15 +190,15 @@
 
 1. `tip_voice_input_controller_test` を先に追加し、module不在で失敗することを確認する。
 2. `src/` で次を実行する（本機ではbazeliskをnpx経由で起動し、LLVMを明示する）:
-   `BAZEL_LLVM=I:/Programming/mozkey/src/third_party/llvm npx --yes @bazel/bazelisk test --config oss_windows -c dbg --test_output=errors //win32/tip:tip_voice_input_controller_test //win32/tip:tip_voice_input_bridge_test`
+   `BAZEL_LLVM=I:/Programming/hapemos-ime/src/third_party/llvm npx --yes @bazel/bazelisk test --config oss_windows -c dbg --test_output=errors //win32/tip:tip_voice_input_controller_test //win32/tip:tip_voice_input_bridge_test`
 3. 既存の関連testを実行する。少なくとも:
-   `BAZEL_LLVM=I:/Programming/mozkey/src/third_party/llvm npx --yes @bazel/bazelisk test --config oss_windows -c dbg --test_output=errors //win32/tip:tip_input_mode_manager_test //win32/tip:tip_surrounding_text_test //win32/tip:tip_zenz_context_request_test`
+   `BAZEL_LLVM=I:/Programming/hapemos-ime/src/third_party/llvm npx --yes @bazel/bazelisk test --config oss_windows -c dbg --test_output=errors //win32/tip:tip_input_mode_manager_test //win32/tip:tip_surrounding_text_test //win32/tip:tip_zenz_context_request_test`
 4. `src/` で probeを build する:
-   `BAZEL_LLVM=I:/Programming/mozkey/src/third_party/llvm npx --yes @bazel/bazelisk build --config oss_windows -c dbg //win32/tip:tip_voice_input_probe`
+   `BAZEL_LLVM=I:/Programming/hapemos-ime/src/third_party/llvm npx --yes @bazel/bazelisk build --config oss_windows -c dbg //win32/tip:tip_voice_input_probe`
 5. probeの basic review scenario で、partial composition更新、final後conversion表示、未確定停止、物理typing後のstale partial拒否、private/password拒否を確認する。
 6. transcript本文ではなく状態名・件数・世代番号だけを出力することを確認する。
 7. `git diff --check` を実行する。
-8. `python I:/Programming/devin-baseline/tools/implementation_gate/verify.py --root I:/Programming/mozkey --staged`
+8. `python I:/Programming/devin-baseline/tools/implementation_gate/verify.py --root I:/Programming/hapemos-ime --staged`
 9. commit+push前に `Gate: mozkey-tip-voice-bridge-prototype` trailerを付け、pre-push `--unpushed` PASSを記録する。
 10. 実施できなかった検証はDR結果とhandoffへ明記し、実機互換性を検証済みと誤称しない。
 
@@ -212,7 +212,7 @@
   `//win32/tip:tip_zenz_context_request_test`（3 tests pass。voiceイベント無しの通常typing経路の退化なし）。
 - PASS: `//win32/tip:tip_voice_input_probe` の debug build。
 - PASS: `git diff --check`（exit 0）。
-- PASS（registry audit）: `python I:/Programming/devin-baseline/tools/implementation_gate/verify.py --root I:/Programming/mozkey`。
+- PASS（registry audit）: `python I:/Programming/devin-baseline/tools/implementation_gate/verify.py --root I:/Programming/hapemos-ime`。
 
 ### probe runtime（process-scoped profile synthetic host）
 

@@ -39,8 +39,8 @@ gate_id: `rename-to-hapemos`
 
 ## 参照文書
 
-- `I:/Programming/via/DESIGN.md` 命名(確定)/命名の由来
-- `I:/Programming/via/docs/dr/rename-to-hapemos.md`
+- `I:/Programming/Hapemos/DESIGN.md` 命名(確定)/命名の由来
+- `I:/Programming/Hapemos/docs/dr/rename-to-hapemos.md`
 - ユーザー指示: 「Hapemosでいくか?」「内部も統一した方が筋が通る」
   GUID新規発行「OK」、リポジトリ hapemos-ime「推しでいい」
 
