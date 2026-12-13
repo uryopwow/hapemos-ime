@@ -43,6 +43,7 @@
 #include "win32/base/surrogate_pair_observer.h"
 #include "win32/tip/tip_text_service.h"
 #include "win32/tip/tip_ui_element_manager.h"
+#include "win32/tip/tip_voice_input_bridge.h"
 
 namespace mozc {
 namespace win32 {
@@ -60,6 +61,7 @@ class TipPrivateContext::InternalState {
   SurrogatePairObserver surrogate_pair_observer_;
   commands::Output last_output_;
   TipZenzContextRequestState zenz_context_request_state_;
+  TipVoiceInputBridge voice_input_bridge_;
   WritingDirection composition_writing_direction_ =
       WritingDirection::kUnknown;
   bool pending_roman_display_sample_attempted_ = false;
@@ -135,6 +137,10 @@ Output* TipPrivateContext::mutable_last_output() {
 TipZenzContextRequestState*
 TipPrivateContext::mutable_zenz_context_request_state() {
   return &state_->zenz_context_request_state_;
+}
+
+TipVoiceInputBridge* TipPrivateContext::mutable_voice_input_bridge() {
+  return &state_->voice_input_bridge_;
 }
 
 const VirtualKey& TipPrivateContext::last_down_key() const {

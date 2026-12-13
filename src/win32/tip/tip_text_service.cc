@@ -77,6 +77,7 @@
 #include "win32/tip/tip_status.h"
 #include "win32/tip/tip_thread_context.h"
 #include "win32/tip/tip_ui_handler.h"
+#include "win32/tip/tip_voice_input_bridge.h"
 
 namespace mozc {
 namespace win32 {
@@ -823,6 +824,7 @@ class TipTextServiceImpl
              ->HasPendingFocusIndicatorRequest(::GetTickCount64())) {
       ResetFocusIndicator();
     }
+    InvalidateVoiceInputInDocument(previous);
     OnDocumentMgrChanged(focused);
     return S_OK;
   }
@@ -877,6 +879,7 @@ class TipTextServiceImpl
       GetThreadContext()->IncrementFocusRevision();
     }
     ResetFocusIndicator();
+    InvalidateAllVoiceInput();
     // See the comment in OnSetThreadFocus().
     TipUiHandler::OnFocusChange(this, nullptr);
     return S_OK;
@@ -1178,6 +1181,17 @@ class TipTextServiceImpl
     }
   }
 
+  TipVoiceInputDecision HandleVoiceInputEvent(
+      ITfContext* context, const TipVoiceInputEvent& event) override {
+    TipPrivateContext* private_context = GetPrivateContext(context);
+    if (private_context == nullptr ||
+        private_context->mutable_voice_input_bridge() == nullptr) {
+      return {};
+    }
+    return private_context->mutable_voice_input_bridge()
+        ->HandleEvent(this, context, private_context->GetClient(), event);
+  }
+
   void UpdateLangbar(bool enabled, uint32_t mozc_mode) override {
     const bool private_input =
         thread_context_ != nullptr &&
@@ -1346,6 +1360,38 @@ class TipTextServiceImpl
       StartFocusIndicatorMouseTimer();
     }
   }
+
+
+  void InvalidateVoiceInputInDocument(ITfDocumentMgr* document_mgr) {
+    if (document_mgr == nullptr) {
+      return;
+    }
+    wil::com_ptr_nothrow<IEnumTfContexts> enum_context;
+    if (FAILED(document_mgr->EnumContexts(&enum_context)) ||
+        enum_context == nullptr) {
+      return;
+    }
+    while (true) {
+      wil::com_ptr_nothrow<ITfContext> context;
+      ULONG fetched = 0;
+      const HRESULT hr = enum_context->Next(1, &context, &fetched);
+      if (FAILED(hr) || hr == S_FALSE || fetched == 0) {
+        break;
+      }
+      TipPrivateContext* private_context = GetPrivateContext(context.get());
+      if (private_context != nullptr &&
+          private_context->mutable_voice_input_bridge() != nullptr) {
+        private_context->mutable_voice_input_bridge()->Invalidate();
+      }
+    }
+  }
+
+  void InvalidateAllVoiceInput() {
+    for (const auto& [context, private_context] : private_context_map_) {
+      if (private_context != nullptr &&
+          private_context->get()->mutable_voice_input_bridge() != nullptr) {
+        private_context->get()->mutable_voice_input_bridge()->Invalidate();
+      }
 
   HRESULT OnDocumentMgrChanged(ITfDocumentMgr* document_mgr) {
     // nullptr document is not an error.

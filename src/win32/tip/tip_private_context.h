@@ -50,6 +50,7 @@ namespace win32 {
 namespace tsf {
 
 class TipUiElementManager;
+class TipVoiceInputBridge;
 
 class TipPrivateContext {
  public:
@@ -68,6 +69,7 @@ class TipPrivateContext {
   const commands::Output& last_output() const;
   commands::Output* mutable_last_output();
   TipZenzContextRequestState* mutable_zenz_context_request_state();
+  TipVoiceInputBridge* mutable_voice_input_bridge();
   const VirtualKey& last_down_key() const;
   VirtualKey* mutable_last_down_key();
 

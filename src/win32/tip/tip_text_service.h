@@ -37,6 +37,8 @@
 
 #include <cstdint>
 
+#include "win32/tip/tip_voice_input_controller.h"
+
 namespace mozc {
 namespace commands {
 class SessionCommand;
@@ -74,6 +76,14 @@ class TipTextService : public IUnknown {
     ITfContext* context,
     const mozc::commands::SessionCommand& command,
     uint32_t delay_millisec) = 0;
+
+  // Internal prototype entry point for scripted voice events. This is not a
+  // COM interface or IPC endpoint. The default rejects events so test doubles
+  // and unextended implementations fail closed.
+  virtual TipVoiceInputDecision HandleVoiceInputEvent(
+      ITfContext* /*context*/, const TipVoiceInputEvent& /*event*/) {
+    return {};
+  }
 
   // Returns the GUID atom for the display attributes.
   virtual TfGuidAtom input_attribute() const = 0;

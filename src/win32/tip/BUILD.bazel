@@ -32,6 +32,7 @@
 load(
     "//:build_defs.bzl",
     "MOZC_TAGS",
+    "mozc_cc_binary",
     "mozc_cc_library",
     "mozc_cc_test",
     "mozc_py_binary",
@@ -163,7 +164,9 @@ mozc_win32_cc_prod_binary(
     target_compatible_with = ["@platforms//os:windows"],
     deps = [
         ":tip_status",
+        "//base:util",
         "//base/win32:scoped_com",
+        "//client",
         "//win32/base:msctf_dll",
         "//win32/base:tsf_profile",
     ],
@@ -249,7 +252,10 @@ mozc_cc_library(
     hdrs = ["tip_text_service.h"],
     tags = MOZC_TAGS.WIN_ONLY,
     target_compatible_with = ["@platforms//os:windows"],
-    deps = ["@com_microsoft_wil//:wil"],
+    deps = [
+        ":tip_voice_input_controller",
+        "@com_microsoft_wil//:wil",
+    ],
 )
 
 mozc_cc_library(
@@ -274,6 +280,7 @@ mozc_cc_library(
         ":tip_text_service",
         ":tip_thread_context",
         ":tip_ui_handler",
+        ":tip_voice_input_bridge",
         "//base:const",
         "//base:process",
         "//base:system_util",
@@ -426,6 +433,7 @@ mozc_cc_library(
         ":tip_thread_context",
         ":tip_ui_element_delegate",
         ":tip_ui_element_manager",
+        ":tip_voice_input_bridge",
         ":tip_zenz_context_request",
         "//base/win32:wide_char",
         "//client:client_interface",
@@ -685,6 +693,92 @@ mozc_cc_library(
     ],
 )
 
+mozc_cc_binary(
+    name = "tip_voice_input_probe",
+    testonly = True,
+    srcs = ["tip_voice_input_probe.cc"],
+    tags = MOZC_TAGS.WIN_ONLY,
+    target_compatible_with = ["@platforms//os:windows"],
+    deps = [
+        ":mozc_tip_resource",
+        ":tip_dll_module",
+        ":tip_private_context",
+        ":tip_status",
+        ":tip_text_service",
+        ":tip_text_service_impl",
+        ":tip_ui_handler_impl",
+        ":tip_voice_input_controller",
+        "//base:util",
+        "//base/win32:scoped_com",
+        "//client",
+        "//win32/base:msctf_dll",
+        "//win32/base:tsf_profile",
+        "@com_microsoft_wil//:wil",
+    ],
+)
+
+mozc_cc_library(
+    name = "tip_voice_input_controller",
+    srcs = ["tip_voice_input_controller.cc"],
+    hdrs = ["tip_voice_input_controller.h"],
+    tags = MOZC_TAGS.WIN_ONLY,
+    target_compatible_with = ["@platforms//os:windows"],
+    deps = [
+        "//base:util",
+    ],
+)
+
+mozc_cc_test(
+    name = "tip_voice_input_controller_test",
+    size = "small",
+    srcs = ["tip_voice_input_controller_test.cc"],
+    tags = MOZC_TAGS.WIN_ONLY,
+    target_compatible_with = ["@platforms//os:windows"],
+    deps = [
+        ":tip_voice_input_controller",
+        "//testing:gunit_main",
+    ],
+)
+
+mozc_cc_library(
+    name = "tip_voice_input_bridge",
+    srcs = ["tip_voice_input_bridge.cc"],
+    hdrs = ["tip_voice_input_bridge.h"],
+    tags = MOZC_TAGS.WIN_ONLY,
+    target_compatible_with = ["@platforms//os:windows"],
+    deps = [
+        ":tip_composition_util",
+        ":tip_dll_module",
+        ":tip_edit_session",
+        ":tip_private_context_h",
+        ":tip_range_util",
+        ":tip_surrounding_text",
+        ":tip_text_service",
+        ":tip_voice_input_controller",
+        "//base/win32:com",
+        "//base/win32:com_implements",
+        "//client:client_interface",
+        "//protocol:commands_cc_proto",
+        "//protocol:config_cc_proto",
+        "@com_microsoft_wil//:wil",
+    ],
+)
+
+mozc_cc_test(
+    name = "tip_voice_input_bridge_test",
+    size = "small",
+    srcs = ["tip_voice_input_bridge_test.cc"],
+    tags = MOZC_TAGS.WIN_ONLY,
+    target_compatible_with = ["@platforms//os:windows"],
+    deps = [
+        ":tip_private_context",
+        ":tip_ui_handler_impl",
+        ":tip_voice_input_bridge",
+        "//bazel/win32:gdi32",
+        "//testing:gunit_main",
+    ],
+)
+
 mozc_cc_library(
     name = "tip_private_context_h",
     hdrs = ["tip_private_context.h"],
@@ -712,6 +806,7 @@ mozc_cc_library(
         ":tip_private_context_h",
         ":tip_text_service",
         ":tip_ui_element_manager",
+        ":tip_voice_input_bridge",
         "//client",
         "//client:client_interface",
         "//protocol:commands_cc_proto",

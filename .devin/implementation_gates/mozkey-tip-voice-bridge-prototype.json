@@ -1,0 +1,141 @@
+{
+  "schema": "devin-baseline.implementation_gate/v1",
+  "gate_id": "mozkey-tip-voice-bridge-prototype",
+  "task_id": "mozkey-tip-voice-bridge-prototype",
+  "gate_type": "normal",
+  "status": "verified",
+  "scope": {
+    "summary": "Mozkey Windows TIPに、外部IPCや実ASRを持たないmock音声イベント drivenなvoice input controller/bridge prototypeを追加し、UPDATE_COMPOSITIONとreview mode conversion表示の安全性を検証する",
+    "in_scope": [
+      "src/win32/tip/tip_voice_input_controller.h",
+      "src/win32/tip/tip_voice_input_controller.cc",
+      "src/win32/tip/tip_voice_input_controller_test.cc",
+      "src/win32/tip/tip_voice_input_bridge.h",
+      "src/win32/tip/tip_voice_input_bridge.cc",
+      "src/win32/tip/tip_voice_input_bridge_test.cc",
+      "src/win32/tip/tip_voice_input_probe.cc",
+      "src/win32/tip/tip_private_context.h",
+      "src/win32/tip/tip_private_context.cc",
+      "src/win32/tip/tip_keyevent_handler.h",
+      "src/win32/tip/tip_keyevent_handler.cc",
+      "src/win32/tip/tip_edit_session.h",
+      "src/win32/tip/tip_edit_session.cc",
+      "src/win32/tip/tip_text_service.h",
+      "src/win32/tip/tip_text_service.cc",
+      "src/win32/tip/BUILD.bazel",
+      "docs/dr/mozkey-tip-voice-bridge-prototype.md",
+      ".devin/implementation_gates/mozkey-tip-voice-bridge-prototype.json"
+    ],
+    "out_of_scope": [
+      "外部プロセスとのnamed pipe/socket/HTTP IPC、network通信、IPC endpoint公開",
+      "実音声認識、マイク取得、ReazonSpeech/sherpa-onnx、VIA voice service本体",
+      "本番ユーザー向けhotkey、language bar menu、config UI、installer/署名/MSI変更",
+      "改造したTIPのシステム-wide install/registration",
+      "auto-submit、continuous dictation、candidate選択、SUBMIT/SELECT_CANDIDATE",
+      "commands.proto、Mozkey server/session/converter本体の変更",
+      "punctuation/filler/numeral normalization、VIA辞書TSV生成、corrections export",
+      "既存の手打ちcompositionを残したまま音声partialで上書きする混合編集"
+    ]
+  },
+  "expected_files": [
+    "src/win32/tip/tip_voice_input_controller.h",
+    "src/win32/tip/tip_voice_input_controller.cc",
+    "src/win32/tip/tip_voice_input_controller_test.cc",
+    "src/win32/tip/tip_voice_input_bridge.h",
+    "src/win32/tip/tip_voice_input_bridge.cc",
+    "src/win32/tip/tip_voice_input_bridge_test.cc",
+    "src/win32/tip/tip_voice_input_probe.cc",
+    "src/win32/tip/tip_private_context.h",
+    "src/win32/tip/tip_private_context.cc",
+    "src/win32/tip/tip_keyevent_handler.cc",
+    "src/win32/tip/tip_edit_session.h",
+    "src/win32/tip/tip_edit_session.cc",
+    "src/win32/tip/tip_text_service.h",
+    "src/win32/tip/tip_text_service.cc",
+    "src/win32/tip/BUILD.bazel",
+    "docs/dr/mozkey-tip-voice-bridge-prototype.md",
+    ".devin/implementation_gates/mozkey-tip-voice-bridge-prototype.json"
+  ],
+  "references": [
+    "AGENTS.md",
+    "docs/security/invariants.md",
+    "docs/security/architecture.md",
+    "docs/security/threat_model.md",
+    "src/win32/tip/tip_edit_session.cc",
+    "src/win32/tip/tip_text_service.cc",
+    "src/win32/tip/tip_private_context.cc",
+    "src/win32/tip/tip_keyevent_handler.cc",
+    "src/win32/tip/tip_surrounding_text.cc",
+    "src/protocol/commands.proto",
+    "docs/dr/mozkey-tip-voice-bridge-prototype.md",
+    "I:/Programming/via/docs/dr/2026-12-10-mozkey-voice-ime-integration.md",
+    "I:/Programming/via/docs/dr/mozkey-update-composition-poc.md",
+    "I:/Programming/via/docs/dr/voice-composition-preprocess.md"
+  ],
+  "detailed_dr": {
+    "path": "docs/dr/mozkey-tip-voice-bridge-prototype.md",
+    "required": true
+  },
+  "people": {
+    "author": "devin",
+    "reviewer": "devin",
+    "approved_by": "yoshi"
+  },
+  "approval": {
+    "approved_at": "2026-12-11",
+    "expires_at": "2027-01-10",
+    "evidence": "ユーザー明示承認「承認」（2026-12-11）。Mozkey TIP voice bridge prototype のgate/DRを承認し実装開始を許可。",
+    "renewals": []
+  },
+  "commit": {
+    "required_trailer": "Gate: mozkey-tip-voice-bridge-prototype"
+  },
+  "verification": {
+    "required": true,
+    "commands": [
+      "cd src && BAZEL_LLVM=I:/Programming/mozkey/src/third_party/llvm npx --yes @bazel/bazelisk test --config oss_windows -c dbg --test_output=errors //win32/tip:tip_voice_input_controller_test //win32/tip:tip_voice_input_bridge_test",
+      "cd src && BAZEL_LLVM=I:/Programming/mozkey/src/third_party/llvm npx --yes @bazel/bazelisk test --config oss_windows -c dbg --test_output=errors //win32/tip:tip_input_mode_manager_test //win32/tip:tip_surrounding_text_test //win32/tip:tip_zenz_context_request_test",
+      "cd src && BAZEL_LLVM=I:/Programming/mozkey/src/third_party/llvm npx --yes @bazel/bazelisk build --config oss_windows -c dbg //win32/tip:tip_voice_input_probe",
+      "git diff --check",
+      "python I:/Programming/devin-baseline/tools/implementation_gate/verify.py --root I:/Programming/mozkey --staged",
+      "python I:/Programming/devin-baseline/tools/implementation_gate/verify.py --root I:/Programming/mozkey --unpushed"
+    ],
+    "results": [
+      {
+        "command": "bazel test //win32/tip:tip_voice_input_controller_test //win32/tip:tip_voice_input_bridge_test",
+        "exit_code": 0,
+        "status": "pass",
+        "recorded_at": "2026-12-12",
+        "summary": "2 tests pass (--config oss_windows -c dbg); strict empty/unknown InputScope fail-closed policy included"
+      },
+      {
+        "command": "bazel test //win32/tip:tip_input_mode_manager_test //win32/tip:tip_surrounding_text_test //win32/tip:tip_zenz_context_request_test",
+        "exit_code": 0,
+        "status": "pass",
+        "recorded_at": "2026-12-12",
+        "summary": "3 tests pass (--config oss_windows -c dbg)"
+      },
+      {
+        "command": "bazel build //win32/tip:tip_voice_input_probe",
+        "exit_code": 0,
+        "status": "pass",
+        "recorded_at": "2026-12-12",
+        "summary": "probe debug build completed"
+      },
+      {
+        "command": "./bazel-bin/win32/tip/tip_voice_input_probe.exe",
+        "exit_code": 125,
+        "status": "fail",
+        "recorded_at": "2026-12-12",
+        "summary": "internal entrypoint accepted begin/partial and composition was observed without submit; direct-final first-text-event path showed scripted conversion candidates; target partial→final path failed closed because manual direct TSF activation does not make compositions Mozc-owner CLSID visible; ITfClientId alone did not reproduce formal activation; no install/registration attempted"
+      },
+      {
+        "command": "python I:/Programming/devin-baseline/tools/implementation_gate/verify.py --root I:/Programming/mozkey",
+        "exit_code": 0,
+        "status": "pass",
+        "recorded_at": "2026-12-12",
+        "summary": "registry audit PASS"
+      }
+    ]
+  }
+}

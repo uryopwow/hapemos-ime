@@ -54,6 +54,8 @@
 #include "win32/tip/tip_private_context.h"
 #include "win32/tip/tip_status.h"
 #include "win32/tip/tip_surrounding_text.h"
+#include "win32/tip/tip_voice_input_bridge.h"
+
 #include "win32/tip/tip_zenz_context_request.h"
 #include "win32/tip/tip_text_service.h"
 #include "win32/tip/tip_thread_context.h"
@@ -550,6 +552,13 @@ HRESULT OnKey(TipTextService* text_service, ITfContext* context,
   const LParamKeyInfo key_info(lparam);
   const KeyboardStatus keyboard_status(key_state);
   VirtualKey vk = GetVK(wparam, keyboard_status);
+
+  // Voice injection is generation-scoped. A physical key press is explicit
+  // user input, so no late voice partial may replace the subsequent edit.
+  // Synthetic voice conversion does not pass through this keyevent handler.
+  if (is_key_down) {
+    private_context->mutable_voice_input_bridge()->InvalidateForPhysicalInput();
+  }
 
   const ClientAction vk_back_action = private_context->GetDeleter()->OnKeyEvent(
       vk.virtual_key(), is_key_down, false);
