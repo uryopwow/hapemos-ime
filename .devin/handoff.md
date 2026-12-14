@@ -131,3 +131,12 @@ rollback: env 変数を削除して host 再起動。
 - 誰でも導入: (1) setup_voice_ime.bat を管理者実行 (2) run-voice-ime.bat
   を起動 の2手順。rollback: `HAPEMOS_VOICE_INPUT=0` + host再起動、
   または setup_voice_ime.bat /unreg
+
+### voice-ipc-distribution DR（2026-12-14）
+
+- `docs/dr/voice-ipc-distribution.md` 追加（配布構成: 上流 Mozc64.msi +
+  Hapemos PyInstaller exe 別配布、選択肢C。モデル非同梱・署名なしは
+  残余リスクとして記録）
+- Hapemos 側 gate `pyinstaller-packaging` が本 DR を参照
+- 残: `//win32/installer:installer` 実機ビルド（`third_party/qt` は
+  build_qt.py --release で生成中）
