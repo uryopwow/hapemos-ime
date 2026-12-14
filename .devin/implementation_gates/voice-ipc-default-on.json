@@ -3,7 +3,7 @@
   "gate_id": "voice-ipc-default-on",
   "task_id": "voice-ipc-default-on",
   "gate_type": "normal",
-  "status": "approved",
+  "status": "closed",
   "scope": {
     "summary": "TIP connector を opt-in→opt-out 既定有効化（HAPEMOS_VOICE_INPUT=0 のみ無効化）+ tools/setup_voice_ime.bat で regsvr32 登録を1コマンド化。共有DR voice-ipc-zero-config",
     "in_scope": [
@@ -53,6 +53,9 @@
       "python I:/Programming/devin-baseline/tools/implementation_gate/verify.py --root I:/Programming/hapemos-ime --staged",
       "python I:/Programming/devin-baseline/tools/implementation_gate/verify.py --root I:/Programming/hapemos-ime --unpushed"
     ],
-    "results": []
+    "results": [
+      "tip_text_service_impl build OK; voice 4/4 tests PASS (bazel --config oss_windows -c dbg)",
+      "gate --staged PASS gate=voice-ipc-default-on; commit pending push"
+    ]
   }
 }
