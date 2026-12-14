@@ -140,3 +140,15 @@ rollback: env 変数を削除して host 再起動。
 - Hapemos 側 gate `pyinstaller-packaging` が本 DR を参照
 - 残: `//win32/installer:installer` 実機ビルド（`third_party/qt` は
   build_qt.py --release で生成中）
+
+### Mozc64.msi 実機ビルド成功（2026-12-14）
+
+- 前提解消: `build_qt.py --release` で `third_party/qt` 生成済み、
+  `tools/dictionary/prepare_daily_dictionary.ps1` で daily 辞書
+  生成済み（※ merge-ut 上流スクリプトは Python 3.12+ 構文を要求。
+  実行時は Python312 を PATH 先頭にする必要あり — 3.11 だと
+  `f'{'\t'.join(entry)}'` で SyntaxError になる）
+- `bazel build //win32/installer:installer --config oss_windows` で
+  `bazel-bin/win32/installer/Mozc64.msi`（126MB）生成確認
+- 残: MSI の実機インストール検証（管理者権限・再起動要）、
+  Hapemos exe との end-to-end
