@@ -621,12 +621,14 @@ class TipTextServiceImpl
       return Deactivate();
     }
 
-    // Opt-in voice IPC connector (DR: docs/dr/voice-ipc-bridge.md).
-    // Disabled unless HAPEMOS_VOICE_INPUT is set; clearing it and
-    // restarting the host application rolls the connector back out.
-    wchar_t voice_env[2] = {};
-    if (::GetEnvironmentVariableW(L"HAPEMOS_VOICE_INPUT", voice_env, 2) >
-        0) {
+    // Voice IPC connector is enabled by default (opt-out).
+    // DR: docs/dr/voice-ipc-zero-config.md. Set HAPEMOS_VOICE_INPUT=0
+    // and restart the host application to roll the connector back out;
+    // an absent or any other value means enabled.
+    wchar_t voice_env[4] = {};
+    const DWORD voice_env_len =
+        ::GetEnvironmentVariableW(L"HAPEMOS_VOICE_INPUT", voice_env, 4);
+    if (!(voice_env_len == 1 && voice_env[0] == L'0')) {
       voice_input_client_.Start(task_window_handle_, kVoiceInputMessage);
     }
 

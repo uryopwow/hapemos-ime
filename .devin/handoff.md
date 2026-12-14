@@ -116,3 +116,18 @@ rollback: env 変数を削除して host 再起動。
   を追跡対象にするかの承認待ち。承認されれば commit 可能。
 - 上記 E2E 実機手順はユーザー実機作業
 - `data/` は生成 evidence のため意図的に untracked 維持
+
+## 2026-12-14 — voice-ipc-zero-config 実装（gate `voice-ipc-default-on`）
+
+- TIP connector を opt-in → opt-out に変更: `HAPEMOS_VOICE_INPUT=0`
+  のみ無効化。未設定/その他の値では既定有効（全 host に pipe client
+  常駐。service 不在時は 3s backoff 待機のみ）
+- `tools/setup_voice_ime.bat` 追加: 管理者権限で mozc_tip64/32.dll を
+  regsvr32 登録/解除するワンコマンド化
+- Hapemos 側は `hapemos run --ime` + `run-voice-ime.bat`（gate
+  `voice-ime-launch`、別repo）
+- 検証: tip_text_service_impl build OK、voice 系 4/4 test pass、
+  `git diff --check` clean
+- 誰でも導入: (1) setup_voice_ime.bat を管理者実行 (2) run-voice-ime.bat
+  を起動 の2手順。rollback: `HAPEMOS_VOICE_INPUT=0` + host再起動、
+  または setup_voice_ime.bat /unreg

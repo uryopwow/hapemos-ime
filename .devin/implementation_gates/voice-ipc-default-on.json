@@ -1,0 +1,58 @@
+{
+  "schema": "devin-baseline.implementation_gate/v1",
+  "gate_id": "voice-ipc-default-on",
+  "task_id": "voice-ipc-default-on",
+  "gate_type": "normal",
+  "status": "approved",
+  "scope": {
+    "summary": "TIP connector を opt-in→opt-out 既定有効化（HAPEMOS_VOICE_INPUT=0 のみ無効化）+ tools/setup_voice_ime.bat で regsvr32 登録を1コマンド化。共有DR voice-ipc-zero-config",
+    "in_scope": [
+      "src/win32/tip/tip_text_service.cc",
+      "tools/setup_voice_ime.bat"
+    ],
+    "out_of_scope": [
+      "wire protocol 変更",
+      "capability token",
+      "installer 本体"
+    ]
+  },
+  "expected_files": [
+    "src/win32/tip/tip_text_service.cc",
+    "tools/setup_voice_ime.bat",
+    "docs/dr/voice-ipc-zero-config.md",
+    ".devin/implementation_gates/voice-ipc-default-on.json",
+    ".devin/handoff.md"
+  ],
+  "references": [
+    "docs/dr/voice-ipc-zero-config.md",
+    "docs/dr/voice-ipc-bridge.md"
+  ],
+  "detailed_dr": {
+    "path": "docs/dr/voice-ipc-zero-config.md",
+    "required": true
+  },
+  "people": {
+    "author": "devin",
+    "reviewer": "devin",
+    "approved_by": "yoshi"
+  },
+  "approval": {
+    "approved_at": "2026-12-14",
+    "expires_at": "2027-01-13",
+    "evidence": "ユーザーが「両方」（デフォルトON+ワンクリック＋setupスクリプト）を選択・指示（ask_user_question 2026-12-14）",
+    "renewals": []
+  },
+  "commit": {
+    "required_trailer": "Gate: voice-ipc-default-on"
+  },
+  "verification": {
+    "required": true,
+    "commands": [
+      "cd src && BAZEL_LLVM=I:/Programming/hapemos-ime/src/third_party/llvm npx --yes @bazel/bazelisk test --config oss_windows -c dbg --test_output=errors //win32/tip:tip_voice_input_frame_test //win32/tip:tip_voice_input_client_test //win32/tip:tip_voice_input_controller_test //win32/tip:tip_voice_input_bridge_test",
+      "cd src && BAZEL_LLVM=I:/Programming/hapemos-ime/src/third_party/llvm npx --yes @bazel/bazelisk build --config oss_windows -c dbg //win32/tip:tip_text_service_impl",
+      "python I:/Programming/devin-baseline/tools/implementation_gate/verify.py --root I:/Programming/hapemos-ime --staged",
+      "python I:/Programming/devin-baseline/tools/implementation_gate/verify.py --root I:/Programming/hapemos-ime --unpushed"
+    ],
+    "results": []
+  }
+}
