@@ -93,3 +93,26 @@
   `rename-to-hapemos`(approved/実装push済) → closed(曖昧判定解消)。
 - 未コミット残置: `.devin/hooks.v1.json`(kosmos ローカルhook設定)、
   `data/`(生成evidence)。
+
+## 2026-12-14 — E2E 実機検証手順（voice-ipc-bridge）
+
+service 側 loopback スモークは既定 pipe 名で PASS 済み（HELLO/FOCUS/
+BEGIN/FINAL 配送 + unfocused drop）。TIP 統合の実機手順:
+
+1. hapemos-ime TIP を OS に登録（既存インストーラ/レジストリ手順。管理者権限）
+2. システム環境変数 `HAPEMOS_VOICE_INPUT=1` を設定（対象 host プロセスの
+   起動前に有効である必要あり — TIP は Activate 時に env を読む）
+3. Hapemos: config.toml で `output.mode = "ime"` にして起動
+   （voice service が `\.\pipe\HapemosVoiceInput` を listen）
+4. Notepad 等で TSF 入力 → 発話 → FINAL がテキスト注入されることを確認。
+   フォーカスを外した状態で発話 → 注入されない（drop）ことを確認
+5. service 停止 → 再接続 backoff で typing 影響なしを確認
+
+rollback: env 変数を削除して host 再起動。
+
+### 残件
+
+- `track-kosmos-hooks-config` gate (under_review): `.devin/hooks.v1.json`
+  を追跡対象にするかの承認待ち。承認されれば commit 可能。
+- 上記 E2E 実機手順はユーザー実機作業
+- `data/` は生成 evidence のため意図的に untracked 維持
