@@ -1,0 +1,62 @@
+{
+  "SessionStart": [
+    {
+      "matcher": "",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "python \"I:/Programming/kosmos/tools/kosmos_hook.py\" session-start",
+          "timeout": 10
+        }
+      ]
+    }
+  ],
+  "UserPromptSubmit": [
+    {
+      "matcher": "",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "python \"I:/Programming/kosmos/tools/kosmos_order_hook.py\" user-prompt",
+          "timeout": 4
+        }
+      ]
+    }
+  ],
+  "PreToolUse": [
+    {
+      "matcher": "^(edit|write|notebook_edit|apply_patch|exec)$",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "python \"I:/Programming/kosmos/tools/kosmos_order_hook.py\" pre-tool",
+          "timeout": 4
+        }
+      ]
+    }
+  ],
+  "PostToolUse": [
+    {
+      "matcher": "^(exec|edit|write|notebook_edit|apply_patch)$|kosmos_task_order$",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "python \"I:/Programming/kosmos/tools/kosmos_order_hook.py\" post-tool",
+          "timeout": 4
+        }
+      ]
+    }
+  ],
+  "Stop": [
+    {
+      "matcher": "",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "python \"I:/Programming/kosmos/tools/kosmos_order_hook.py\" stop",
+          "timeout": 2
+        }
+      ]
+    }
+  ]
+}

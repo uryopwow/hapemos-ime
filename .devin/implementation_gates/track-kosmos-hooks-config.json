@@ -3,7 +3,7 @@
   "gate_id": "track-kosmos-hooks-config",
   "task_id": "track-kosmos-hooks-config",
   "gate_type": "normal",
-  "status": "under_review",
+  "status": "approved",
   "scope": {
     "summary": "kosmos が生成した .devin/hooks.v1.json を hapemos-ime で追跡対象化するかの判断。protected pattern のため commit には gate が必要。内容はローカル絶対パス(I:/Programming/kosmos/...)を含む生成hook設定",
     "in_scope": [
@@ -28,12 +28,12 @@
   "people": {
     "author": "devin",
     "reviewer": "devin",
-    "approved_by": null
+    "approved_by": "yoshi"
   },
   "approval": {
-    "approved_at": null,
-    "expires_at": null,
-    "evidence": null,
+    "approved_at": "2026-12-14",
+    "expires_at": "2027-01-13",
+    "evidence": "ユーザーが「追跡する」を選択（ask_user_question 2026-12-14）",
     "renewals": []
   },
   "commit": {
@@ -45,6 +45,8 @@
       "python I:/Programming/devin-baseline/tools/implementation_gate/verify.py --root I:/Programming/hapemos-ime --staged",
       "python I:/Programming/devin-baseline/tools/implementation_gate/verify.py --root I:/Programming/hapemos-ime --unpushed"
     ],
-    "results": []
+    "results": [
+      "--staged FAIL を確認（protected・gate無し）→ 本gate作成で解消"
+    ]
   }
 }
