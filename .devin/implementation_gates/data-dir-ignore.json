@@ -1,0 +1,54 @@
+{
+  "schema": "devin-baseline.implementation_gate/v1",
+  "gate_id": "data-dir-ignore",
+  "task_id": "data-dir-ignore",
+  "gate_type": "normal",
+  "status": "approved",
+  "scope": {
+    "summary": "実行時データディレクトリ data/ を .gitignore に追加して未追跡残滓を解消する",
+    "in_scope": [
+      ".gitignore",
+      "docs/dr/data-dir-ignore.md",
+      ".devin/implementation_gates/data-dir-ignore.json"
+    ],
+    "out_of_scope": [
+      "data/ 配下のコンテンツ変更・削除",
+      "その他のgitignore規則・ソースコード変更"
+    ]
+  },
+  "expected_files": [
+    ".gitignore",
+    "docs/dr/data-dir-ignore.md",
+    ".devin/implementation_gates/data-dir-ignore.json"
+  ],
+  "references": [
+    ".gitignore",
+    "docs/dr/data-dir-ignore.md"
+  ],
+  "detailed_dr": {
+    "path": "docs/dr/data-dir-ignore.md",
+    "required": true
+  },
+  "people": {
+    "author": "devin",
+    "reviewer": "user",
+    "approved_by": "user"
+  },
+  "approval": {
+    "approved_at": "2026-12-15",
+    "evidence": "ユーザーが会話で『良いです』と承認（data/ をignoreする提案に対して）",
+    "renewals": [],
+    "expires_at": "2027-01-15"
+  },
+  "commit": {
+    "required_trailer": "Gate: data-dir-ignore"
+  },
+  "verification": {
+    "required": true,
+    "commands": [
+      "python I:/Programming/devin-baseline/tools/implementation_gate/verify.py --root I:/Programming/hapemos-ime --staged",
+      "python I:/Programming/devin-baseline/tools/implementation_gate/verify.py --root I:/Programming/hapemos-ime --unpushed"
+    ],
+    "results": []
+  }
+}

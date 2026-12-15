@@ -77,3 +77,6 @@ MODULE.bazel.lock
 /src/android/tests/libs/
 
 dist/
+
+# runtime data
+/data/
