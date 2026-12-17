@@ -1,5 +1,10 @@
 # 詳細DR: voice-ipc-bridge
 
+> transport の wire 記述は gate `voice-ipc-pipe-framing`
+> （DR: docs/dr/voice-ipc-pipe-framing.md）により訂正済み:
+> AF_PIPE はメッセージ境界依存であり u32 長プレフィックスは付かない。
+> payload フォーマット（ver/type/gen/seq/tail）は変更なし。
+
 日付: 2026-12-13
 状態: under_review（実装未承認）
 対象: `TipVoiceInputController/Bridge`（実装済み prototype）へ外部 voice service からの
@@ -52,8 +57,11 @@
    TIP 側に listening socket を持たせない。pipe server の ACL は
    「作成 user のみ + NETWORK SID 明示拒否」で loopback のみ許可。
 
-2. **バイナリ長さ前置フレーム**（JSON依存を C++ 側へ入れない）:
-   `[u32 len][u8 version=1][u8 type][u64 generation][u64 sequence][u16 text_len][utf-8 text]`
+2. **バイナリペイロード + AF_PIPE メッセージ境界**（JSON依存を C++ 側へ入れない）:
+   `[u8 version=1][u8 type][u64 generation][u64 sequence][u16 text_len][utf-8 text]`
+   - transport: `multiprocessing.connection` の AF_PIPE はメッセージモードで、
+     1 WriteFile = 1 メッセージ。**ワイヤ上に長さプレフィックスは存在しない**
+     （初版で「u32 len 前置」と誤記述 → gate `voice-ipc-pipe-framing` で訂正）
    - type: TIP→svc `HELLO(1)` `FOCUS(2, +u8 focused)`、
      svc→TIP `BEGIN(3)` `PARTIAL(4)` `FINAL(5)` `CANCEL(6)` `ERROR(7)`
    - `generation`/`sequence`/`text` は `TipVoiceInputEvent` と 1:1 対応。

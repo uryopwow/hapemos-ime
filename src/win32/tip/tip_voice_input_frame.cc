@@ -165,49 +165,6 @@ std::optional<TipVoiceInputEvent> VoiceInputFrameToEvent(
   }
 }
 
-bool TipVoiceInputFrameReader::Feed(std::string_view bytes) {
-  if (poisoned_) {
-    return false;
-  }
-  if (buffer_.size() + bytes.size() > kVoiceInputMaxPayload * 4) {
-    // Bound memory growth: an endless partial frame starves the reader.
-    poisoned_ = true;
-    return false;
-  }
-  buffer_.append(bytes.data(), bytes.size());
-  return true;
-}
-
-std::optional<TipVoiceInputFrame> TipVoiceInputFrameReader::Next() {
-  if (poisoned_ || buffer_.size() < kVoiceInputFramePrefixSize) {
-    return std::nullopt;
-  }
-  const uint32_t len = ReadBe32(buffer_.data());
-  if (len == 0 || len > kVoiceInputMaxPayload) {
-    poisoned_ = true;
-    return std::nullopt;
-  }
-  if (buffer_.size() < kVoiceInputFramePrefixSize + len) {
-    return std::nullopt;
-  }
-  const std::string_view payload(
-      buffer_.data() + kVoiceInputFramePrefixSize, len);
-  const auto frame = DecodeVoiceInputPayload(payload);
-  buffer_.erase(0, kVoiceInputFramePrefixSize + len);
-  if (!frame.has_value()) {
-    // Malformed payload: poison the stream instead of resyncing,
-    // fail closed like the service side.
-    poisoned_ = true;
-    return std::nullopt;
-  }
-  return frame;
-}
-
-void TipVoiceInputFrameReader::Reset() {
-  buffer_.clear();
-  poisoned_ = false;
-}
-
 }  // namespace tsf
 }  // namespace win32
 }  // namespace mozc

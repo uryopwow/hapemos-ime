@@ -41,11 +41,12 @@ namespace win32 {
 namespace tsf {
 
 // Wire protocol v1 shared with the Hapemos voice service.
-// DR: docs/dr/voice-ipc-bridge.md
+// DR: docs/dr/voice-ipc-bridge.md, docs/dr/voice-ipc-pipe-framing.md
 //
-// transport frame: [u32 BE payload_len][payload]
-//   (identical to multiprocessing.Connection pipe framing; the TIP reads
-//    raw named-pipe bytes)
+// transport: AF_PIPE message boundary — one WriteFile carries one complete
+//   payload, one ReadFile returns one complete payload. No length prefix is
+//   used on the wire (identical to multiprocessing.Connection AF_PIPE,
+//   whose send_bytes/recv_bytes map to a single WriteFile/ReadFile pair).
 // payload: [u8 version=1][u8 type][u64 BE gen][u64 BE seq][tail]
 //   tail by type:
 //     HELLO / BEGIN / CANCEL / ERROR / PARTIAL / FINAL:
@@ -69,7 +70,6 @@ constexpr size_t kVoiceInputMaxPayload = 64 * 1024;
 constexpr size_t kVoiceInputMaxText =
     TipVoiceInputController::kMaxTextBytes;
 constexpr size_t kVoiceInputHeaderSize = 18;  // ver+type+gen+seq
-constexpr size_t kVoiceInputFramePrefixSize = 4;  // BE u32 length
 
 struct TipVoiceInputFrame {
   TipVoiceInputMessageType type = TipVoiceInputMessageType::kHello;
@@ -79,12 +79,12 @@ struct TipVoiceInputFrame {
   bool focused = false;  // kFocus payload
 };
 
-// Decodes one payload (without the 4-byte length prefix).
+// Decodes one payload (one complete pipe message).
 // Returns std::nullopt on any malformed input.
 std::optional<TipVoiceInputFrame> DecodeVoiceInputPayload(
     std::string_view payload);
 
-// Encodes service-bound payloads (no length prefix).
+// Encodes service-bound payloads (sent as a single pipe message).
 std::string EncodeVoiceHello();
 std::string EncodeVoiceFocus(bool focused);
 
@@ -93,25 +93,6 @@ std::string EncodeVoiceFocus(bool focused);
 // message type has no TipVoiceInputEventType counterpart.
 std::optional<TipVoiceInputEvent> VoiceInputFrameToEvent(
     const TipVoiceInputFrame& frame);
-
-// Streaming decoder for the length-prefixed wire format.
-// Feed bytes; drains complete frames. If an oversize length prefix is
-// seen, the stream is poisoned and further feeds fail closed.
-class TipVoiceInputFrameReader {
- public:
-  // Appends bytes. Returns false once the stream is poisoned.
-  bool Feed(std::string_view bytes);
-
-  // Extracts one complete frame if available.
-  std::optional<TipVoiceInputFrame> Next();
-
-  bool poisoned() const { return poisoned_; }
-  void Reset();
-
- private:
-  std::string buffer_;
-  bool poisoned_ = false;
-};
 
 }  // namespace tsf
 }  // namespace win32

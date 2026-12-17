@@ -77,33 +77,22 @@ class TestPipeServer {
     return true;
   }
 
-  // Reads exactly one transport frame; returns its payload.
+  // Reads one pipe message; returns its payload. The wire protocol uses
+  // AF_PIPE message boundaries: no length prefix on the wire.
   std::optional<std::string> ReadPayload() {
     std::string frame = ReadAll();
-    if (frame.size() < kVoiceInputFramePrefixSize) {
+    if (frame.empty()) {
       return std::nullopt;
     }
-    const auto* p = reinterpret_cast<const uint8_t*>(frame.data());
-    uint32_t len = 0;
-    for (int i = 0; i < 4; ++i) len = (len << 8) | p[i];
-    if (frame.size() != kVoiceInputFramePrefixSize + len) {
-      return std::nullopt;
-    }
-    return frame.substr(kVoiceInputFramePrefixSize);
+    return frame;
   }
 
   bool WritePayload(const std::string& payload) {
-    std::string frame;
-    const uint32_t len = static_cast<uint32_t>(payload.size());
-    for (int shift = 24; shift >= 0; shift -= 8) {
-      frame.push_back(static_cast<char>(len >> shift));
-    }
-    frame.append(payload);
     DWORD written = 0;
-    return ::WriteFile(pipe_, frame.data(),
-                       static_cast<DWORD>(frame.size()), &written,
+    return ::WriteFile(pipe_, payload.data(),
+                       static_cast<DWORD>(payload.size()), &written,
                        nullptr) &&
-           written == frame.size();
+           written == payload.size();
   }
 
   void Close() {

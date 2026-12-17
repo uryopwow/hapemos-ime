@@ -36,19 +36,9 @@ namespace {
 
 constexpr DWORD kReconnectBackoffMs = 3000;
 constexpr DWORD kReadPollMs = 200;
-constexpr size_t kReadChunkSize = 4096;
-
-// Wraps the transport frame: BE u32 length + payload.
-std::string WrapFrame(const std::string& payload) {
-  std::string out;
-  const uint32_t len = static_cast<uint32_t>(payload.size());
-  out.reserve(kVoiceInputFramePrefixSize + len);
-  for (int shift = 24; shift >= 0; shift -= 8) {
-    out.push_back(static_cast<char>(len >> shift));
-  }
-  out.append(payload);
-  return out;
-}
+// Read buffer must hold one complete message: oversized messages make
+// ReadFile report ERROR_MORE_DATA, which we treat as a poisoned stream.
+constexpr size_t kReadBufferSize = kVoiceInputMaxPayload + 16;
 
 }  // namespace
 
@@ -140,18 +130,20 @@ bool TipVoiceInputClient::ConnectAndServe(const std::wstring& pipe_name) {
   write_ovl.hEvent = ::CreateEventW(nullptr, TRUE, FALSE, nullptr);
   bool ok = (read_ovl.hEvent != nullptr && write_ovl.hEvent != nullptr);
 
+  // One WriteFile carries one complete payload message. AF_PIPE is
+  // message-boundary based: no length prefix is added on the wire
+  // (multiprocessing.Connection send_bytes does the same).
   auto send_payload = [&](const std::string& payload) -> bool {
-    const std::string frame = WrapFrame(payload);
     ::ResetEvent(write_ovl.hEvent);
     DWORD written = 0;
-    BOOL result = ::WriteFile(pipe, frame.data(),
-                              static_cast<DWORD>(frame.size()), &written,
+    BOOL result = ::WriteFile(pipe, payload.data(),
+                              static_cast<DWORD>(payload.size()), &written,
                               &write_ovl);
     if (!result && ::GetLastError() == ERROR_IO_PENDING) {
       result = ::GetOverlappedResult(pipe, &write_ovl, &written,
                                      TRUE /* wait */);
     }
-    return result && written == frame.size();
+    return result && written == payload.size();
   };
 
   // Initial handshake: HELLO then any queued FOCUS.
@@ -159,8 +151,7 @@ bool TipVoiceInputClient::ConnectAndServe(const std::wstring& pipe_name) {
     ok = false;
   }
 
-  TipVoiceInputFrameReader reader;
-  std::string read_buf(kReadChunkSize, '\0');
+  std::string read_buf(kReadBufferSize, '\0');
   while (ok && !stop_requested_.load()) {
     // Flush pending sends (FOCUS reports).
     for (;;) {
@@ -199,19 +190,19 @@ bool TipVoiceInputClient::ConnectAndServe(const std::wstring& pipe_name) {
                                           FALSE);
     }
     if (!read_result || read_len == 0) {
-      break;  // disconnected
+      break;  // disconnected or oversized message (ERROR_MORE_DATA)
     }
-    if (!reader.Feed(std::string_view(read_buf.data(), read_len))) {
-      break;  // poisoned stream
+    // One ReadFile returns one complete message (the payload).
+    auto frame = DecodeVoiceInputPayload(
+        std::string_view(read_buf.data(), read_len));
+    if (!frame.has_value()) {
+      break;  // malformed payload → poisoned stream
     }
-    while (auto frame = reader.Next()) {
-      auto event = VoiceInputFrameToEvent(*frame);
-      if (event.has_value()) {
-        EnqueueEvent(*event);
-      }
-      // Non-event frames (HELLO/FOCUS echo) are ignored: the service
-      // never sends them in v1.
+    if (auto event = VoiceInputFrameToEvent(*frame)) {
+      EnqueueEvent(*event);
     }
+    // Non-event frames (HELLO/FOCUS echo) are ignored: the service
+    // never sends them in v1.
   }
 
   if (read_ovl.hEvent) {

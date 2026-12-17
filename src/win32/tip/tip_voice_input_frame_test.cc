@@ -54,16 +54,6 @@ std::string EventPayload(uint8_t type, uint64_t gen, uint64_t seq,
   return out;
 }
 
-std::string Wrap(const std::string& payload) {
-  std::string out;
-  const uint32_t len = static_cast<uint32_t>(payload.size());
-  for (int shift = 24; shift >= 0; shift -= 8) {
-    out.push_back(static_cast<char>(len >> shift));
-  }
-  out.append(payload);
-  return out;
-}
-
 TEST(TipVoiceInputFrameTest, DecodeEventTypes) {
   for (uint8_t t = 3; t <= 7; ++t) {
     const auto frame = DecodeVoiceInputPayload(
@@ -138,53 +128,6 @@ TEST(TipVoiceInputFrameTest, FrameToEventMapping) {
   const auto hello =
       DecodeVoiceInputPayload(EventPayload(1, 0, 0, ""));
   EXPECT_FALSE(VoiceInputFrameToEvent(*hello).has_value());
-}
-
-TEST(TipVoiceInputFrameReaderTest, FullFrame) {
-  TipVoiceInputFrameReader reader;
-  const std::string wire =
-      Wrap(EventPayload(5, 4, 1, "テスト"));
-  ASSERT_TRUE(reader.Feed(wire));
-  const auto frame = reader.Next();
-  ASSERT_TRUE(frame.has_value());
-  EXPECT_EQ(frame->type, TipVoiceInputMessageType::kFinal);
-  EXPECT_EQ(frame->text, "テスト");
-  EXPECT_FALSE(reader.Next().has_value());
-}
-
-TEST(TipVoiceInputFrameReaderTest, SplitFeed) {
-  TipVoiceInputFrameReader reader;
-  const std::string wire = Wrap(EventPayload(3, 1, 1, ""));
-  for (char c : wire) {
-    ASSERT_TRUE(reader.Feed(std::string_view(&c, 1)));
-  }
-  ASSERT_TRUE(reader.Next().has_value());
-}
-
-TEST(TipVoiceInputFrameReaderTest, TwoFramesOneFeed) {
-  TipVoiceInputFrameReader reader;
-  const std::string wire = Wrap(EventPayload(3, 1, 1, "")) +
-                           Wrap(EventPayload(5, 1, 2, "x"));
-  ASSERT_TRUE(reader.Feed(wire));
-  EXPECT_EQ(reader.Next()->type, TipVoiceInputMessageType::kBegin);
-  EXPECT_EQ(reader.Next()->type, TipVoiceInputMessageType::kFinal);
-}
-
-TEST(TipVoiceInputFrameReaderTest, PoisonOnBadLengthAndPayload) {
-  TipVoiceInputFrameReader reader;
-  // oversize length
-  std::string bad_len;
-  bad_len.append("\xff\xff\xff\xff", 4);
-  EXPECT_TRUE(reader.Feed(bad_len));
-  EXPECT_FALSE(reader.Next().has_value());
-  EXPECT_TRUE(reader.poisoned());
-  EXPECT_FALSE(reader.Feed("x"));
-
-  // malformed payload poisons too
-  reader.Reset();
-  EXPECT_TRUE(reader.Feed(Wrap("not-a-payload")));
-  EXPECT_FALSE(reader.Next().has_value());
-  EXPECT_TRUE(reader.poisoned());
 }
 
 }  // namespace

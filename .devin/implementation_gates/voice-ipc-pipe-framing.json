@@ -1,0 +1,86 @@
+{
+  "schema": "devin-baseline.implementation_gate/v1",
+  "gate_id": "voice-ipc-pipe-framing",
+  "task_id": "voice-ipc-pipe-framing",
+  "gate_type": "normal",
+  "status": "approved",
+  "scope": {
+    "summary": "AF_PIPE メッセージ境界プロトコル不一致のバグ修正: WrapFrame(u32長プレフィックス)除去、受信を1ReadFile=1メッセージ化、FrameReader/prefix廃止、共有DRとvoice_protocol.pyのwire format記述訂正",
+    "in_scope": [
+      "src/win32/tip/tip_voice_input_client.cc",
+      "src/win32/tip/tip_voice_input_client.h",
+      "src/win32/tip/tip_voice_input_client_test.cc",
+      "src/win32/tip/tip_voice_input_frame.h",
+      "src/win32/tip/tip_voice_input_frame.cc",
+      "src/win32/tip/tip_voice_input_frame_test.cc",
+      "docs/dr/voice-ipc-bridge.md",
+      "docs/dr/voice-ipc-pipe-framing.md",
+      ".devin/implementation_gates/voice-ipc-pipe-framing.json"
+    ],
+    "out_of_scope": [
+      "voice service 本体（Hapemos repo・別gate voice-ipc-service）",
+      "実ASR、マイク取得、network通信、socket/HTTP IPC",
+      "auto-submit、continuous dictation、candidate選択",
+      "capability token / 相互認証",
+      "commands.proto、server/session/converter 本体の変更",
+      "installer/MSI/署名、language bar menu、hotkey",
+      "実アプリでの実機検証（ユーザー作業）"
+    ]
+  },
+  "expected_files": [
+    "src/win32/tip/tip_voice_input_client.h",
+    "src/win32/tip/tip_voice_input_client.cc",
+    "src/win32/tip/tip_voice_input_client_test.cc",
+    "src/win32/tip/tip_voice_input_frame.h",
+    "src/win32/tip/tip_voice_input_frame.cc",
+    "src/win32/tip/tip_voice_input_frame_test.cc",
+    "src/win32/tip/tip_text_service.h",
+    "src/win32/tip/tip_text_service.cc",
+    "src/win32/tip/tip_private_context.h",
+    "src/win32/tip/tip_private_context.cc",
+    "src/win32/tip/BUILD.bazel",
+    "docs/dr/voice-ipc-bridge.md",
+    ".devin/implementation_gates/voice-ipc-tip-connector.json"
+  ],
+  "references": [
+    "AGENTS.md",
+    "docs/security/invariants.md",
+    "docs/security/architecture.md",
+    "docs/security/threat_model.md",
+    "src/win32/tip/tip_voice_input_controller.h",
+    "src/win32/tip/tip_voice_input_bridge.h",
+    "src/win32/tip/tip_text_service.cc",
+    "docs/dr/voice-ipc-bridge.md",
+    "docs/dr/mozkey-tip-voice-bridge-prototype.md",
+    "I:/Programming/Hapemos/docs/dr/2026-12-10-mozkey-voice-ime-integration.md"
+  ],
+  "detailed_dr": {
+    "path": "I:/Programming/hapemos-ime/docs/dr/voice-ipc-pipe-framing.md",
+    "required": true
+  },
+  "people": {
+    "author": "devin",
+    "reviewer": "devin",
+    "approved_by": "yoshi"
+  },
+  "approval": {
+    "approved_at": "2026-12-17",
+    "expires_at": "2027-01-12",
+    "evidence": "E2E実機で判明した実バグの修正。ユーザーは音声注入E2E復旧を指示済み。プローブ実測: TIP client 接続は来るが WrapFrame プレフィックス込み24Bが1メッセージとして届き decode=None→fail-closed 切断を確認。multiprocessing AF_PIPE はメッセージ境界依存で長さプレフィックス無し（CPython PipeConnection._send_bytes が buf をそのまま WriteFile）",
+    "renewals": []
+  },
+  "commit": {
+    "required_trailer": "Gate: voice-ipc-pipe-framing"
+  },
+  "verification": {
+    "required": true,
+    "commands": [
+      "cd src && BAZEL_LLVM=I:/Programming/hapemos-ime/src/third_party/llvm npx --yes @bazel/bazelisk test --config oss_windows -c dbg --test_output=errors //win32/tip:tip_voice_input_frame_test //win32/tip:tip_voice_input_client_test",
+      "cd src && BAZEL_LLVM=I:/Programming/hapemos-ime/src/third_party/llvm npx --yes @bazel/bazelisk test --config oss_windows -c dbg --test_output=errors //win32/tip:tip_voice_input_controller_test //win32/tip:tip_voice_input_bridge_test",
+      "git diff --check",
+      "python I:/Programming/devin-baseline/tools/implementation_gate/verify.py --root I:/Programming/hapemos-ime --staged",
+      "python I:/Programming/devin-baseline/tools/implementation_gate/verify.py --root I:/Programming/hapemos-ime --unpushed"
+    ],
+    "results": []
+  }
+}
