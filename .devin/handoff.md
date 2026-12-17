@@ -152,3 +152,21 @@ rollback: env 変数を削除して host 再起動。
   `bazel-bin/win32/installer/Mozc64.msi`（126MB）生成確認
 - 残: MSI の実機インストール検証（管理者権限・再起動要）、
   Hapemos exe との end-to-end
+
+### voice-ipc-pipe-framing 修正（2026-12-17）
+
+- E2Eで判明した実バグ: C++ `WrapFrame` が u32 長プレフィックスを付与するが
+  `multiprocessing` AF_PIPE はメッセージ境界のみ（長さ無し）→ service が
+  version=0 と判定し全 TIP client を fail-closed 切断。実機プローブで実測
+- 修正: send は payload 直接 WriteFile、recv は 1 ReadFile=1メッセージで
+  `DecodeVoiceInputPayload` 直接。`TipVoiceInputFrameReader`/`kVoiceInputFramePrefixSize` 廃止
+- gate `voice-ipc-pipe-framing` 作成(approved→実装)、DR `docs/dr/voice-ipc-pipe-framing.md`、
+  bridge.md の transport 記述訂正
+- 検証: bazel 4/4 test PASS、`//win32/tip:mozc_tip64` build OK、gate --staged PASS
+- コミット `82fe983`（Kosmos task_6a47002a014c）
+- **未push**: push hook の --unpushed が upstream=origin/main(書込不可)基準で
+  過去16コミットを再検証し、旧 connector コミットの Gate trailer が
+  新gateと不一致として FAIL。対処はユーザー判断待ち（--no-verify or
+  upstream→fork/main 変更）
+- 残: 修正 dll (`bazel-bin/win32/tip/mozc_tip64.dll`) を
+  `C:\Program Files (x86)\Mozc\` へ差替（要管理者）+ 対象アプリ再起動 → E2E確認
