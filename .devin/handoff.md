@@ -188,3 +188,14 @@ rollback: env 変数を削除して host 再起動。
 - 次の一手: 配備 dll を再差替（rename .old4 + copy）→ Notepad 再起動 →
   発話 → tip_voice_ui.log の reject=N で原因確定
   （候補: 7=kPrivacyBlocked GetConfig失敗 / 8=kContextBlocked / 9=kScheduleFailed）
+
+### bridge reject 原因絞込み: kScheduleFailed（2026-12-17 続き2）
+
+- reject_reason 計装で確定: BEGIN `reject=9`(kScheduleFailed) =
+  `ProbeVoiceStartContext` の RequestEditSession(TF_ES_SYNC|TF_ES_READ) 失敗。
+  FINAL `reject=4`(kNoActiveGeneration) は BEGIN 失敗の連鎖
+- bridge.cc に probe 内訳ログ追加（req hr / es result / InspectVoiceContext
+  の GetDefaultSelection・GetInputScopes 失敗）。gate json expected_files に
+  bridge.cc 追加（in_scope だけでは edit block が通らなかった）
+- dll 再ビルド済み。次: 差替(.old5)→Notepad再起動→発話→
+  tip_voice_ui.log の `probe: req hr=...` で失敗箇所特定
