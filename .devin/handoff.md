@@ -199,3 +199,15 @@ rollback: env 変数を削除して host 再起動。
   bridge.cc 追加（in_scope だけでは edit block が通らなかった）
 - dll 再ビルド済み。次: 差替(.old5)→Notepad再起動→発話→
   tip_voice_ui.log の `probe: req hr=...` で失敗箇所特定
+
+### probe 内訳: GetInputScopes が E_FAIL（2026-12-17 続き3）
+
+- 計装結果: `req hr=S_OK es=E_FAIL` → EditSession は実行され、
+  DoEditSession 内 `InspectVoiceContext` の `GetInputScopes` が
+  `0x80004005` で失敗 → kScheduleFailed → reject
+- `GetReadOnlyAppProperty` 内のどちらか（GetAppProperty or GetValue）を
+  特定するため GetAppProperty 直叩きログを追加・dll 再ビルド済み
+- 次: 差替(.old6)→発話→`inspect: GetAppProperty hr=...` 確認。
+  有力仮説: Notepad が GUID_PROP_INPUTSCOPE 非実装 →
+  「スコープ取得失敗=情報なし」扱いへの修正が必要か（password fail-closed
+  方針との整合を要検討）
