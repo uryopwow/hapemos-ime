@@ -211,3 +211,15 @@ rollback: env 変数を削除して host 再起動。
   有力仮説: Notepad が GUID_PROP_INPUTSCOPE 非実装 →
   「スコープ取得失敗=情報なし」扱いへの修正が必要か（password fail-closed
   方針との整合を要検討）
+
+### E2E 根本原因確定: InputScope fail-closed 設計との衝突（2026-12-17 続き4）
+
+- `GetAppProperty`=S_OK/prop有り、`GetValue`=E_FAIL → Notepad は
+  GUID_PROP_INPUTSCOPE を未設定（標準的動作。大半のアプリが同じ）
+- `IsInputScopeAllowed` は「空/取得不可=プライバシー境界未確認→拒否」の
+  意図的 fail-closed（bridge.cc comment・DR の prototype 方針）
+- 緩和すると明示宣言された IS_PASSWORD 等は引き続き拒否可能。
+  スコープ未宣言のシークレット欄は原理的に検出不能だが物理入力と同じ
+  脅威モデルになる
+- **方針をユーザーへ提示中（要議論の回答）**: 緩和 / configフラグ付き緩和 /
+  fail-closed維持。決定後に実装+計装除去
