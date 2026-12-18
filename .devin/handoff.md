@@ -233,3 +233,16 @@ rollback: env 変数を削除して host 再起動。
   緩和は「欠陥修正」ではなく「実用化に伴う方針見直し」であり、
   DR 追記（脅威モデル再評価）が必要
 - 3選択肢（緩和/configフラグ/維持）を説明済み、ユーザー判断待ち
+
+### 多層 context 判定の設計提案（2026-12-17 続き6）
+
+- ユーザー指示: 「将来性を見据えた設計」→ 単純緩和でなく多層検出へ
+- 提案: VoiceContextGate 層構造
+  L1 明示 InputScope(sensitive)→拒否(維持)
+  L2 UIA IsPassword→拒否(新設・本命)
+  L3 ES_PASSWORD(EDIT class)→拒否(新設)
+  L4 incognito/in_composition/read-only→拒否(維持)
+  L5 全て判定不能→許可（物理入力同等）
+- 新規モジュール tip_voice_context_gate.{h,cc}、uiautomationcore 依存追加
+- 残リスク: UIA/ES_PASSWORD すり抜けの自作シークレット欄（物理入力同等）
+- **ユーザー承認待ち**。承認後: 最小DR→gate→実装→計装除去
