@@ -170,3 +170,21 @@ rollback: env 変数を削除して host 再起動。
   upstream→fork/main 変更）
 - 残: 修正 dll (`bazel-bin/win32/tip/mozc_tip64.dll`) を
   `C:\Program Files (x86)\Mozc\` へ差替（要管理者）+ 対象アプリ再起動 → E2E確認
+
+### E2E 継続デバッグ: bridge がイベントを reject（2026-12-17 続き）
+
+- 修正 dll 配備後も E2E 失敗。計装で断点を特定:
+  - `tip_voice_events.log`(EnqueueEvent): BEGIN/FINAL が UI スレッドキューへ到達
+  - `tip_voice_ui.log`(OnVoiceInputMessage): `handled accepted=0` →
+    **TipVoiceInputBridge::HandleEvent が両イベントを reject**
+  - GetFocus/GetTop 成功（drop ログ無し）、mozc_server 正常稼働
+- 未コミットの一時計装（検証後に除去予定・意図的に未コミット）:
+  - `tip_voice_input_client.cc`: EnqueueEvent → %TEMP%\tip_voice_events.log
+  - `tip_text_service.cc`: OnVoiceInputMessage → %TEMP%\tip_voice_ui.log
+    （reject_reason も出力するよう拡張済み・dll 再ビルド済み）
+  - gate json scope 拡張（計装ファイルをカバー）
+- Hapemos 側計装: `voice_service.py` に client connect/focus/emit の
+  print（emit type=3 BEGIN / type=5 FINAL、focused 追跡は正常に動作確認済み）
+- 次の一手: 配備 dll を再差替（rename .old4 + copy）→ Notepad 再起動 →
+  発話 → tip_voice_ui.log の reject=N で原因確定
+  （候補: 7=kPrivacyBlocked GetConfig失敗 / 8=kContextBlocked / 9=kScheduleFailed）
