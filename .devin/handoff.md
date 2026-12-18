@@ -246,3 +246,10 @@ rollback: env 変数を削除して host 再起動。
 - 新規モジュール tip_voice_context_gate.{h,cc}、uiautomationcore 依存追加
 - 残リスク: UIA/ES_PASSWORD すり抜けの自作シークレット欄（物理入力同等）
 - **ユーザー承認待ち**。承認後: 最小DR→gate→実装→計装除去
+
+### 詳細DR voice-context-gate 作成（2026-12-18）
+
+- `docs/dr/voice-context-gate.md` 作成（状態: under_review、承認待ち）
+- 5層判定（InputScope明示/UIA IsPassword/ES_PASSWORD/既存条件/
+  全層判定不能→許可）＋脅威モデル再評価＋退路（早期return）
+- 承認後: gate json approved 作成 → 実装 → 計装除去 → E2E
