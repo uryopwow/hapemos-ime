@@ -253,3 +253,17 @@ rollback: env 変数を削除して host 再起動。
 - 5層判定（InputScope明示/UIA IsPassword/ES_PASSWORD/既存条件/
   全層判定不能→許可）＋脅威モデル再評価＋退路（早期return）
 - 承認後: gate json approved 作成 → 実装 → 計装除去 → E2E
+
+### voice-context-gate 実装完了（2026-12-18）
+
+- gate json 作成（approved・approved_by=yoshi）、DR status→approved
+- 実装: `tip_voice_context_gate.{h,cc}` 新設（L1 InputScope明示/
+  L2 UIA IsPassword/L3 ES_PASSWORD/全層判定不能→許可）、
+  InspectVoiceContext を gate 呼出しへ置換、IsInputScopeAllowed を
+  空→許可に変更、BUILD.bazel + bazel/win32/BUILD.bazel
+  (uiautomationcore) 追加
+- pipe-framing gate から bridge.cc/BUILD.bazel を外して曖昧ブロック解消
+- 検証: gate_test + bridge_test 2/2 PASS、mozc_tip64 ビルド OK
+- **未コミット意図的**: E2E 実機確認を優先（計装dllでgateシグナル観測）。
+  実機PASS後に計装除去→クリーンcommit。未コミット=実装+計装混在
+- 次: dll差替(.old7)→Notepad→挿入確認→パスワード欄拒否確認
