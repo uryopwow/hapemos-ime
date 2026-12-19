@@ -274,3 +274,28 @@ rollback: env 変数を削除して host 再起動。
   `emit` の _next_seq が BEGIN を seq=1 で送出していた
 - 修正は Hapemos repo `voice_service.py`（begin は seq=0 固定）
 - 残未コミットは実装+計装混在のため実機PASS後に整理してコミット
+
+### IME フリーズ計装 拡張（2026-12-19）
+
+- gate `key-timing-instrumentation` approved（初回 OnKey 5点計装は
+  `13d13e0` でコミット・push済み）
+- 初回実測: OnKey 内計測点に数秒級ブロックなし（最大 sendkey_ipc
+  Enter=1594ms）。フリーズは計測範囲外と判明
+- ユーザー追加情報: 「初回文字確定後に文字入力を受け付けない」
+- 拡張コミット `65d84f7`（ローカル・未push）:
+  - `TipKeyTimingScope` を `tip_edit_session.h` に集約、
+    絶対tick `t=` 付与（tip_key_timing_debug.h は gate 競合で断念→削除）
+  - 新規計測点: `output_impl`/`output_doedit`/`session_cmd_doedit`/
+    `switch_mode_doedit`/`setfocus_doedit`/`update_context`
+  - tip_text_service.cc・BUILD.bazel は voice-context-gate との
+    expected_files 競合で対象外（focus 実体は edit_session 側で捕捉）
+- **push ブロッカー**: `.devin/order_control.json` trailer_mode=enforce
+  + repo-local pre-push hook が `origin/main..HEAD`（upstream mozkey
+  からの全29コミット）を scan-rev → 過去コミットの trailer 欠落で fail。
+  hook 生成元: `I:/Programming/kosmos/tools/install_order_git_hooks.py`
+  （push range でなく origin/main 固定）。対処はユーザー判断待ち
+  （hook修正 / trailer_mode warn 戻し / push後回し）
+- Kosmos-Task: `task_4c7cb11fa5f0`（workspace hapemos-ime。
+  旧 task_e20070ae2587 は project workspace=hapemos で mismatch）
+- 次: ユーザーが dll 差替（.old9）→アプリ再起動→フリーズ再現→
+  `%TEMP%\tip_key_timing.log` 解析
