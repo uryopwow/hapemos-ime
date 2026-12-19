@@ -267,3 +267,10 @@ rollback: env 変数を削除して host 再起動。
 - **未コミット意図的**: E2E 実機確認を優先（計装dllでgateシグナル観測）。
   実機PASS後に計装除去→クリーンcommit。未コミット=実装+計装混在
 - 次: dll差替(.old7)→Notepad→挿入確認→パスワード欄拒否確認
+
+### E2E 第3根因: BEGIN seq=1 で送出（2026-12-18）
+
+- gate 通過後 reject=1(kInvalidEvent) を確認 → サービス側
+  `emit` の _next_seq が BEGIN を seq=1 で送出していた
+- 修正は Hapemos repo `voice_service.py`（begin は seq=0 固定）
+- 残未コミットは実装+計装混在のため実機PASS後に整理してコミット
