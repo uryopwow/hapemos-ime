@@ -1117,6 +1117,7 @@ HRESULT OnEndEditImpl(TipTextService* text_service, ITfContext* context,
   }
   *update_ui = false;
 
+  TipKeyTimingScope timing("onendedit");
   HRESULT result = S_OK;
 
   {
@@ -1258,6 +1259,7 @@ HRESULT TipEditSessionImpl::OnCompositionTerminated(
     return E_FAIL;
   }
 
+  TipKeyTimingScope timing("comp_terminated");
   // This callback is also the authoritative cleanup path when an application
   // terminates the composition externally.
   TipPrivateContext* private_context = text_service->GetPrivateContext(context);
