@@ -3,7 +3,7 @@
   "gate_id": "key-timing-instrumentation",
   "task_id": "key-timing-instrumentation",
   "gate_type": "normal",
-  "status": "approved",
+  "status": "closed",
   "scope": {
     "summary": "IMEフリーズ調査: TIP の同期ブロッキングポイントに RAII 経過時間計測（TEMP debug、一時コード）を追加。OnKey/OnTestKey の5点に加え、commit/focus 経路（OnOutputReceivedImpl・DoEditSession・UpdateContext・AsyncSetFocusEditSessionImpl）へ拡張し、絶対タイムスタンプを付与。挙動不変・文字内容は記録しない",
     "in_scope": [
