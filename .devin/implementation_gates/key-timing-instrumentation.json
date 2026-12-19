@@ -1,0 +1,60 @@
+{
+  "schema": "devin-baseline.implementation_gate/v1",
+  "gate_id": "key-timing-instrumentation",
+  "task_id": "key-timing-instrumentation",
+  "gate_type": "normal",
+  "status": "approved",
+  "scope": {
+    "summary": "IMEフリーズ調査: tip_keyevent_handler.cc の OnKey/OnTestKey 同期ブロッキングポイント5箇所に RAII 経過時間計測（TEMP debug、一時コード）を追加。挙動不変・文字内容は記録しない",
+    "in_scope": [
+      "src/win32/tip/tip_keyevent_handler.cc",
+      "docs/dr/key-timing-instrumentation.md",
+      ".devin/implementation_gates/key-timing-instrumentation.json"
+    ],
+    "out_of_scope": [
+      "計装対象ロジック自体の変更",
+      "tip_surrounding_text / tip_edit_session / client / ipc 各層の変更",
+      "voice 系・focus indicator・zenz 判定ロジック",
+      "配布物・installer・設定",
+      "既存未コミット変更（voice-context-gate 等）への干渉"
+    ]
+  },
+  "expected_files": [
+    "src/win32/tip/tip_keyevent_handler.cc",
+    "docs/dr/key-timing-instrumentation.md",
+    ".devin/implementation_gates/key-timing-instrumentation.json"
+  ],
+  "references": [
+    "docs/dr/key-timing-instrumentation.md",
+    "docs/security/invariants.md",
+    "docs/dr/voice-context-gate.md"
+  ],
+  "detailed_dr": {
+    "path": "I:/Programming/hapemos-ime/docs/dr/key-timing-instrumentation.md",
+    "required": true
+  },
+  "people": {
+    "author": "devin",
+    "reviewer": "devin",
+    "approved_by": "yoshi"
+  },
+  "approval": {
+    "approved_at": "2026-12-19",
+    "expires_at": "2027-01-13",
+    "evidence": "ユーザー明示承認（「承認する」2026-12-19）。直前に最小DR（対象範囲/設計判断/副作用と退路）と詳細DR docs/dr/key-timing-instrumentation.md を提示済み",
+    "renewals": []
+  },
+  "commit": {
+    "required_trailer": "Gate: key-timing-instrumentation"
+  },
+  "verification": {
+    "required": true,
+    "commands": [
+      "cd src && BAZEL_LLVM=I:/Programming/hapemos-ime/src/third_party/llvm npx --yes @bazel/bazelisk build --config oss_windows //win32/tip:mozc_tip64",
+      "git diff --check",
+      "python I:/Programming/devin-baseline/tools/implementation_gate/verify.py --root I:/Programming/hapemos-ime --staged",
+      "python I:/Programming/devin-baseline/tools/implementation_gate/verify.py --root I:/Programming/hapemos-ime --unpushed"
+    ],
+    "results": []
+  }
+}
