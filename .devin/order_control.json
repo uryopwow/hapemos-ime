@@ -1,0 +1,6 @@
+{
+  "schema": "kosmos.order-control/v1",
+  "trailer_mode": "enforce",
+  "pilot": "hapemos-ime",
+  "notes": "Implementation commits require Kosmos-Task trailer (DR-2026-12-19-order-hook-governance rollout)."
+}
