@@ -299,3 +299,22 @@ rollback: env 変数を削除して host 再起動。
   旧 task_e20070ae2587 は project workspace=hapemos で mismatch）
 - 次: ユーザーが dll 差替（.old9）→アプリ再起動→フリーズ再現→
   `%TEMP%\tip_key_timing.log` 解析
+
+### IME フリーズ計装 打ち切り（2026-12-19）
+
+- ユーザー判断: 数時間の調査で犯人未特定のため計装を中止。
+  「ユーザーの実利用報告がほぼイコール」との判断
+- `274bdee`: TipKeyTimingScope + 全計測点を revert（コードは
+  計装導入前の状態へ完全復帰）
+- `fb26eb5`: gate `key-timing-instrumentation` / DR を closed 化
+- クリーン dll 再ビルド済み（bazel-bin・計装なし。
+  voice-context-gate WIP は作業ツリーに残るため含まれる）
+- `%TEMP%\tip_key_timing.log` 削除済み
+- **残タスク**: インストール済み dll は計装版のまま → クリーン版への
+  差替が必要（Rename-Item .old11 + Copy-Item、アプリ再起動）
+- 解析で得た知見（記録）: UIスレッド上の同期ブロッキング候補は
+  TF_ES_SYNC edit session grant 待ち（無期限）と mozc_server IPC
+  （kDefaultTimeout=30秒）、特に OnCompositionTerminated 内の
+  SendCommand(SUBMIT)。フリーズ再発時はこの知見で対処を検討
+- push 未完了コミット複数（pre-push の trailer scan が
+  origin/main..HEAD 全件対象で過去コミット fail。要方針判断）
