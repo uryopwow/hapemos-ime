@@ -9,17 +9,24 @@ gate: `key-timing-instrumentation`
 
 ### in_scope
 
-- `src/win32/tip/tip_keyevent_handler.cc` のみ:
-  OnKey / OnTestKey 内の同期ブロッキングポイント5箇所を
-  `TipKeyTimingScope`（RAII・経過msを `%TEMP%\tip_key_timing.log` へ追記）
-  で計測する TEMP debug コードの追加
+- `src/win32/tip/tip_edit_session.h`:
+  `TipKeyTimingScope`（RAII・絶対tick + 経過msを
+  `%TEMP%\tip_key_timing.log` へ追記）クラス定義の追加
+- `src/win32/tip/tip_keyevent_handler.cc`:
+  OnKey / OnTestKey 内の同期ブロッキングポイントへの計測適用
+- `src/win32/tip/tip_edit_session.cc`:
+  commit/focus 経路の計測適用（`output_impl`・`output_doedit`・
+  `session_cmd_doedit`・`switch_mode_doedit`・`setfocus_doedit`）
+- `src/win32/tip/tip_edit_session_impl.cc`:
+  `UpdateContext`（composition/commit の実書き込み）への計測適用
+  （`update_context`）
 - 本DR・`.devin/implementation_gates/key-timing-instrumentation.json`
 
 ### out_of_scope
 
 - 計装対象ロジック自体の変更（計測のみ・挙動不変）
-- `tip_surrounding_text.cc` / `tip_edit_session*.cc` / `client/*.cc` /
-  `ipc/*.cc` の変更（呼び出し側の tip_keyevent_handler.cc のみで計測）
+- `tip_surrounding_text.cc` / `tip_text_service.cc` / `client/*.cc` /
+  `ipc/*.cc` の変更
 - voice 系・focus indicator・zenz 判定ロジックの変更
 - 配布物・installer・設定の変更
 
@@ -46,10 +53,32 @@ gate: `key-timing-instrumentation`
   4. `ImeToAsciiEx`（SendKey IPC）
   5. `OnOutputReceivedSync`（変換結果 write・TF_ES_SYNC）
 - OnTestKey の `ImeProcessKey` も `testkey_ipc` として計測
-- 記録内容: 計測点名・VKコード・key down/up・経過ミリ秒のみ
-  （文字列・composition・context 本文は記録しない）
+- 記録内容: 絶対tick（`t=`）・計測点名・detail（VK/mode等）・flag・
+  経過ミリ秒のみ（文字列・composition・context 本文は記録しない）
 - 全キーで記録（スパース化しない）。フリーズ再現時に
   「どの計測点で長時間ブロックされたか」が一意に分かる
+
+### スコープ拡張（2026-12-19・ユーザー承認「良いです」）
+
+初回計装の実測で OnKey 内の計測点に数秒級ブロックが検出されず
+（最大 1594ms・Enter の sendkey_ipc のみ）、フリーズは計測範囲外
+（commit/focus 経路または状態不整合）と判明。以下を追加:
+
+- ログ行に絶対タイムスタンプ `t=` を付与（エントリ間ギャップで
+  フリーズ区間を可視化）
+- commit/focus 経路の計測点:
+  - `output_impl`: `OnOutputReceivedImpl` 全体（RequestEditSession 待ち含む）
+  - `output_doedit`: `SyncEditSessionImpl::DoEditSession`（出力適用）
+  - `session_cmd_doedit`: `AsyncSessionCommandEditSessionImpl::DoEditSession`
+    （内部で SendCommand IPC を呼ぶ）
+  - `switch_mode_doedit`: `AsyncSwitchInputModeEditSessionImpl::DoEditSession`
+  - `setfocus_doedit`: `AsyncSetFocusEditSessionImpl::DoEditSession`
+    （フィールドフォーカス時の入力スコープ取得・UI更新）
+  - `update_context`: `TipEditSessionImpl::UpdateContext`
+    （composition/commit の text store 書き込み）
+- `TipKeyTimingScope` を `tip_edit_session.h` へ移動（BUILD.bazel 変更を
+  回避するため。voice-context-gate が BUILD.bazel を担当中で
+  expected_files が競合するため）
 
 ### 却下案
 
@@ -85,7 +114,8 @@ gate: `key-timing-instrumentation`
 ## 副作用範囲
 
 - `mozc_tip64.dll` に `TipKeyTimingScope` が追加されるのみ。
-  1キーあたり最大7回の fopen/fclose（TestKey 1 + OnKey 最大6）。
+  1キーあたり OnKey/OnTestKey で最大7回 + edit session 経路で
+  イベント毎に数回の fopen/fclose。
   デバッグ目的の一時コードであり、本番では除去前提
 - ログファイル `%TEMP%\tip_key_timing.log` が増大する
   （長時間タイピングで数MB〜数十MB。診断後に削除）

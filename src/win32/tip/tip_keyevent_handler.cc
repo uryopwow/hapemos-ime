@@ -68,33 +68,6 @@ namespace win32 {
 namespace tsf {
 namespace {
 
-// TEMP debug: per-key timing of synchronous blocking points on the UI
-// thread (IME freeze investigation, gate key-timing-instrumentation).
-// Remove after diagnosis.
-class TipKeyTimingScope {
- public:
-  TipKeyTimingScope(const char* name, WPARAM wparam, bool is_key_down)
-      : name_(name), wparam_(wparam), is_key_down_(is_key_down),
-        start_(::GetTickCount64()) {}
-  ~TipKeyTimingScope() {
-    const uint64_t elapsed = ::GetTickCount64() - start_;
-    if (FILE* f = ::_wfopen(
-            L"C:\\Users\\yoshi\\AppData\\Local\\Temp\\tip_key_timing.log",
-            L"a")) {
-      ::fprintf(f, "%s vk=0x%04lx down=%d ms=%llu\n", name_,
-                static_cast<unsigned long>(wparam_), is_key_down_ ? 1 : 0,
-                static_cast<unsigned long long>(elapsed));
-      ::fclose(f);
-    }
-  }
-
- private:
-  const char* name_;
-  WPARAM wparam_;
-  bool is_key_down_;
-  uint64_t start_;
-};
-
 using ::mozc::commands::CompositionMode;
 using ::mozc::commands::Context;
 using ::mozc::commands::SessionCommand;

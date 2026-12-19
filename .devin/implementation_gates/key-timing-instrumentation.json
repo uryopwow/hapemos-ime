@@ -5,15 +5,18 @@
   "gate_type": "normal",
   "status": "approved",
   "scope": {
-    "summary": "IMEフリーズ調査: tip_keyevent_handler.cc の OnKey/OnTestKey 同期ブロッキングポイント5箇所に RAII 経過時間計測（TEMP debug、一時コード）を追加。挙動不変・文字内容は記録しない",
+    "summary": "IMEフリーズ調査: TIP の同期ブロッキングポイントに RAII 経過時間計測（TEMP debug、一時コード）を追加。OnKey/OnTestKey の5点に加え、commit/focus 経路（OnOutputReceivedImpl・DoEditSession・UpdateContext・AsyncSetFocusEditSessionImpl）へ拡張し、絶対タイムスタンプを付与。挙動不変・文字内容は記録しない",
     "in_scope": [
       "src/win32/tip/tip_keyevent_handler.cc",
+      "src/win32/tip/tip_edit_session.h",
+      "src/win32/tip/tip_edit_session.cc",
+      "src/win32/tip/tip_edit_session_impl.cc",
       "docs/dr/key-timing-instrumentation.md",
       ".devin/implementation_gates/key-timing-instrumentation.json"
     ],
     "out_of_scope": [
       "計装対象ロジック自体の変更",
-      "tip_surrounding_text / tip_edit_session / client / ipc 各層の変更",
+      "tip_surrounding_text / tip_text_service / client / ipc 各層の変更",
       "voice 系・focus indicator・zenz 判定ロジック",
       "配布物・installer・設定",
       "既存未コミット変更（voice-context-gate 等）への干渉"
@@ -21,6 +24,9 @@
   },
   "expected_files": [
     "src/win32/tip/tip_keyevent_handler.cc",
+    "src/win32/tip/tip_edit_session.h",
+    "src/win32/tip/tip_edit_session.cc",
+    "src/win32/tip/tip_edit_session_impl.cc",
     "docs/dr/key-timing-instrumentation.md",
     ".devin/implementation_gates/key-timing-instrumentation.json"
   ],
@@ -41,7 +47,7 @@
   "approval": {
     "approved_at": "2026-12-19",
     "expires_at": "2027-01-13",
-    "evidence": "ユーザー明示承認（「承認する」2026-12-19）。直前に最小DR（対象範囲/設計判断/副作用と退路）と詳細DR docs/dr/key-timing-instrumentation.md を提示済み",
+    "evidence": "ユーザー明示承認（「承認する」2026-12-19）。直前に最小DR（対象範囲/設計判断/副作用と退路）と詳細DR docs/dr/key-timing-instrumentation.md を提示済み。スコープ拡張（commit/focus 経路 + タイムスタンプ）は 2026-12-19 にユーザーへ提示し「良いです」で承認",
     "renewals": []
   },
   "commit": {
