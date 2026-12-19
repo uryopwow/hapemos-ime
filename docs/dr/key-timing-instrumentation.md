@@ -1,7 +1,7 @@
 # 詳細DR: key-timing-instrumentation
 
 日付: 2026-12-19
-状態: approved
+状態: closed（2026-12-19 ユーザー判断により計装打ち切り・コードは revert 済み）
 gate: `key-timing-instrumentation`
 対象: IME フリーズ調査のための OnKey 同期ブロッキングポイント計装（一時コード）
 

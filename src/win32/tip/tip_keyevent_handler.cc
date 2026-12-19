@@ -34,7 +34,6 @@
 #include <windows.h>
 
 #include <cstdint>
-#include <cstdio>
 #include <memory>
 #include <string>
 
@@ -367,15 +366,10 @@ HRESULT OnTestKey(TipTextService* text_service, ITfContext* context,
   std::unique_ptr<Win32KeyboardInterface> keyboard(
       Win32KeyboardInterface::CreateDefault());
 
-  KeyEventHandlerResult result;
-  {
-    TipKeyTimingScope timing("testkey_ipc", wparam, is_key_down);
-    result = KeyEventHandler::ImeProcessKey(
-        vk, key_info.GetScanCodeForMapVirtualKey(), is_key_down,
-        keyboard_status, behavior, input_state, mozc_context,
-        private_context->GetClient(), keyboard.get(), &next_state,
-        &temporal_output);
-  }
+  const KeyEventHandlerResult result = KeyEventHandler::ImeProcessKey(
+      vk, key_info.GetScanCodeForMapVirtualKey(), is_key_down, keyboard_status,
+      behavior, input_state, mozc_context, private_context->GetClient(),
+      keyboard.get(), &next_state, &temporal_output);
   if (!result.succeeded) {
     *eaten = FALSE;
     return S_OK;
@@ -478,13 +472,11 @@ void FillMozcContextForOnKey(
   TipSurroundingTextInfo extended_info;
   const TipZenzTsfNativeAcquisitionLengths native_lengths =
       GetZenzTsfNativeAcquisitionLengths(zenz_context_request);
-  bool has_extended_info = false;
-  if (needs_extended_acquisition) {
-    TipKeyTimingScope timing("zenz_get", 0, false);
-    has_extended_info = TipSurroundingText::GetForZenzContext(
-        text_service, context, native_lengths.preceding,
-        native_lengths.following, &extended_info);
-  }
+  const bool has_extended_info =
+      needs_extended_acquisition &&
+      TipSurroundingText::GetForZenzContext(
+          text_service, context, native_lengths.preceding,
+          native_lengths.following, &extended_info);
   const bool has_trusted_extended_info =
       has_extended_info && !extended_info.used_legacy_imm32_fallback;
   // Reuse any veto from an already requested, trusted extended TSF read.
@@ -666,12 +658,8 @@ HRESULT OnKey(TipTextService* text_service, ITfContext* context,
     // For TSF, this same read also reports whether an ITfComposition currently
     // exists. This is a stronger boundary signal than cached server output.
     TipSurroundingTextInfo generic_info;
-    bool has_generic_info = false;
-    {
-      TipKeyTimingScope timing("surrounding_get", wparam, is_key_down);
-      has_generic_info =
-          TipSurroundingText::Get(text_service, context, &generic_info);
-    }
+    const bool has_generic_info =
+        TipSurroundingText::Get(text_service, context, &generic_info);
 
     // Some TSF hosts deliver OnKey without the matching OnTestKey. Synthesize
     // TestSendKey only for trusted TSF surrounding text outside an existing
@@ -690,15 +678,11 @@ HRESULT OnKey(TipTextService* text_service, ITfContext* context,
       std::unique_ptr<Win32KeyboardInterface> test_keyboard(
           Win32KeyboardInterface::CreateDefault());
 
-      KeyEventHandlerResult test_result;
-      {
-        TipKeyTimingScope timing("zenz_fallback_ipc", wparam, is_key_down);
-        test_result = KeyEventHandler::ImeProcessKey(
-            vk, key_info.GetScanCodeForMapVirtualKey(), is_key_down,
-            keyboard_status, behavior, ime_state, test_mozc_context,
-            private_context->GetClient(), test_keyboard.get(), &test_next_state,
-            &test_output);
-      }
+      const KeyEventHandlerResult test_result = KeyEventHandler::ImeProcessKey(
+          vk, key_info.GetScanCodeForMapVirtualKey(), is_key_down,
+          keyboard_status, behavior, ime_state, test_mozc_context,
+          private_context->GetClient(), test_keyboard.get(), &test_next_state,
+          &test_output);
       if (test_result.succeeded) {
         TipZenzContextRequestState fallback_request_state;
         fallback_request_state.UpdateFromOutput(test_output);
@@ -718,12 +702,9 @@ HRESULT OnKey(TipTextService* text_service, ITfContext* context,
     Context mozc_context;
     bool typing_sound_scope_blocked =
         has_generic_info && generic_info.typing_sound_scope_blocked;
-    {
-      TipKeyTimingScope timing("fill_context", wparam, is_key_down);
-      FillMozcContextForOnKey(
-          text_service, context, has_generic_info ? &generic_info : nullptr,
-          zenz_context_request, &mozc_context, typing_sound_scope_blocked);
-    }
+    FillMozcContextForOnKey(
+        text_service, context, has_generic_info ? &generic_info : nullptr,
+        zenz_context_request, &mozc_context, typing_sound_scope_blocked);
 
     // Reuse scope vetoes from the existing reads, but do not require a
     // surrounding-text read to succeed. Unknown scopes may play audio;
@@ -738,15 +719,10 @@ HRESULT OnKey(TipTextService* text_service, ITfContext* context,
     }
 
     InputState next_state;
-    KeyEventHandlerResult result;
-    {
-      TipKeyTimingScope timing("sendkey_ipc", wparam, is_key_down);
-      result = KeyEventHandler::ImeToAsciiEx(
-          vk, key_info.GetScanCodeForMapVirtualKey(), is_key_down,
-          keyboard_status, behavior, ime_state, mozc_context,
-          private_context->GetClient(), keyboard.get(), &next_state,
-          &temporal_output);
-    }
+    const KeyEventHandlerResult result = KeyEventHandler::ImeToAsciiEx(
+        vk, key_info.GetScanCodeForMapVirtualKey(), is_key_down, keyboard_status,
+        behavior, ime_state, mozc_context, private_context->GetClient(),
+        keyboard.get(), &next_state, &temporal_output);
 
     if (!result.succeeded) {
       // no message generated.
@@ -789,11 +765,8 @@ HRESULT OnKey(TipTextService* text_service, ITfContext* context,
   // fallback Space result when nothing is selected. If reconversion handles
   // selected text, the callback also requires the physical key to be eaten.
   bool callback_consumed_key_event = false;
-  {
-    TipKeyTimingScope timing("output_sync", wparam, is_key_down);
-    TipEditSession::OnOutputReceivedSync(text_service, context, temporal_output,
-                                         &callback_consumed_key_event);
-  }
+  TipEditSession::OnOutputReceivedSync(text_service, context, temporal_output,
+                                       &callback_consumed_key_event);
   if (callback_consumed_key_event) {
     ignore_this_keyevent = false;
   }

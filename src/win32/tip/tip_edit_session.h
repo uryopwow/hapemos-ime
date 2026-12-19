@@ -33,7 +33,6 @@
 #include <msctf.h>
 
 #include <cstdint>
-#include <cstdio>
 #include <string>
 #include <string_view>
 
@@ -123,35 +122,6 @@ class TipEditSession {
   // Begins an async edit session to set |text| to |range|.
   static bool SetTextAsync(TipTextService* text_service, std::wstring_view text,
                            ITfRange* range);
-};
-
-// TEMP debug instrumentation for the IME freeze investigation
-// (gate key-timing-instrumentation). Remove after diagnosis.
-//
-// Records, per scope, an absolute tick timestamp, a fixed label, an
-// optional detail value, and the elapsed milliseconds. No text content,
-// context strings, or keystroke-derived characters are logged.
-class TipKeyTimingScope {
- public:
-  TipKeyTimingScope(const char* name, unsigned long detail = 0, int flag = -1)
-      : name_(name), detail_(detail), flag_(flag), start_(::GetTickCount64()) {}
-  ~TipKeyTimingScope() {
-    const uint64_t elapsed = ::GetTickCount64() - start_;
-    if (FILE* f = ::_wfopen(
-            L"C:\\Users\\yoshi\\AppData\\Local\\Temp\\tip_key_timing.log",
-            L"a")) {
-      ::fprintf(f, "t=%llu %s d=0x%lx f=%d ms=%llu\n",
-                static_cast<unsigned long long>(start_), name_, detail_,
-                flag_, static_cast<unsigned long long>(elapsed));
-      ::fclose(f);
-    }
-  }
-
- private:
-  const char* name_;
-  unsigned long detail_;
-  int flag_;
-  uint64_t start_;
 };
 
 }  // namespace tsf

@@ -142,7 +142,6 @@ class AsyncSetFocusEditSessionImpl final
   // This function is called back by the TSF thread manager when an edit
   // request is granted.
   STDMETHODIMP DoEditSession(TfEditCookie read_cookie) override {
-    TipKeyTimingScope timing("setfocus_doedit");
     TipThreadContext* thread_context = text_service_->GetThreadContext();
     if (thread_context == nullptr ||
         thread_context->GetFocusRevision() != focus_revision_) {
@@ -219,7 +218,6 @@ class AsyncSwitchInputModeEditSessionImpl final
   // This function is called back by the TSF thread manager when an edit
   // request is granted.
   STDMETHODIMP DoEditSession(TfEditCookie write_cookie) override {
-    TipKeyTimingScope timing("switch_mode_doedit");
     TipPrivateContext* private_context =
         text_service_->GetPrivateContext(context_.get());
     if (!private_context) {
@@ -304,7 +302,6 @@ class AsyncSessionCommandEditSessionImpl final
   // This function is called back by the TSF thread manager when an edit
   // request is granted.
   STDMETHODIMP DoEditSession(TfEditCookie write_cookie) override {
-    TipKeyTimingScope timing("session_cmd_doedit");
     Output output;
     TipPrivateContext* private_context =
         text_service_->GetPrivateContext(context_.get());
@@ -628,7 +625,6 @@ class SyncEditSessionImpl final : public TipComImplements<ITfEditSession> {
   // This function is called back by the TSF thread manager when an edit
   // request is granted.
   STDMETHODIMP DoEditSession(TfEditCookie write_cookie) override {
-    TipKeyTimingScope timing("output_doedit");
     const HRESULT result = TipEditSessionImpl::UpdateContext(
         text_service_.get(), context_.get(), write_cookie, output_);
     if (SUCCEEDED(result) &&
@@ -661,8 +657,6 @@ bool OnOutputReceivedImpl(TipTextService* text_service,
                           Output new_output,
                           EditSessionMode mode,
                           bool* should_consume_key_event) {
-  TipKeyTimingScope timing("output_impl",
-                           static_cast<unsigned long>(mode));
   if (should_consume_key_event != nullptr) {
     *should_consume_key_event = false;
   }
