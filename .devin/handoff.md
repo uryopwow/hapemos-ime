@@ -1,3 +1,11 @@
+## 2026-12-26 【凍結】このファイルは正本ではなくなりました（DR-2026-12-21-handoff-db-migration H5 cutover）
+
+- **handoff の正本は kosmos DB（handoff_entry テーブル）に移行しました。このファイルにはもう書かないでください**
+- 書く: MCP `kosmos_handoff_post`（daemon 停止時は自動的に outbox queue → 復旧時 replay でゼロロス）
+- 読む: session start 時に当該 repo の直近 handoff が自動注入されます。過去分は全て import 済み
+- 人間の閲覧: Mission Control「ハンドオフ」タブ
+- このファイルは git 追跡を外れました（履歴参照用に残置・編集しても共有されません）
+
 # hapemos handoff
 
 ## 2026-12-12 — hapemos-tip-voice-bridge-prototype（完了）
@@ -318,3 +326,12 @@ rollback: env 変数を削除して host 再起動。
   SendCommand(SUBMIT)。フリーズ再発時はこの知見で対処を検討
 - push 未完了コミット複数（pre-push の trailer scan が
   origin/main..HEAD 全件対象で過去コミット fail。要方針判断）
+
+## 2026-12-20 — 通達#3（認知アーキテクチャ共通パターン: episode 蒸留型 reflection loop）
+
+- 【全ノード共通】episode → cluster → 蒸留（maker/checker）→ deterministic validation → lifecycle 管理（active/unverified/stale/contested）の反射機構は、AgentOS・Language_Learner・endokosmos で共有すべき認知アーキテクチャの共通パターンとする。reference implementation は kosmos help loop（DR-2026-12-17、`src/kosmos/help*.py`）
+- 【全ノード共通】LLM をリアルタイム判断経路に入れない。LLM 生成物は隔離領域にデータとして保存し、決定論的 validation を通過したものだけが利用される設計とする（kosmos help loop・Language_Learner LLM バックグラウンド層・endokosmos reader runtime で独立に収斂した実績あり）
+- 【全ノード共通】LLM 出力の構造制約は学習やプロンプト指示に依存せず、decode-time enforcement（grammar/schema constrained decoding）で構成的に保証する。実測証拠は endokosmos `docs/dr/wave6-reader-architecture-pivot.md`
+- 【endokosmos】reading episode 基盤として本パターンを採用し、curriculum を実使用から自律成長させる設計を reader runtime v1 後続フェーズに組込む
+- 【Language_Learner】LLM バックグラウンド層 spec は本パターンと同型。実装時は kosmos help loop の schema/lifecycle 設計を参照すること
+- 【kosmos】help loop は reference implementation と位置づけ、dogfood 計測結果を共有知識化する
