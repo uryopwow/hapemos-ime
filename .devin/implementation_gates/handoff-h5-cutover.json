@@ -1,0 +1,62 @@
+{
+ "schema": "devin-baseline.implementation_gate/v1",
+ "gate_id": "handoff-h5-cutover",
+ "status": "approved",
+ "task_id": "task_67119aff38e0",
+ "dr_path": "I:/Programming/kosmos/docs/dr/DR-2026-12-21-handoff-db-migration.md",
+ "expected_files": [
+  ".gitignore",
+  ".devin/handoff.md",
+  ".devin/implementation_gates/handoff-h5-cutover.json"
+ ],
+ "people": {
+  "author": "devin",
+  "reviewer": "user",
+  "approved_by": "user"
+ },
+ "approval": {
+  "approved_at": "2026-12-26",
+  "expires_at": "2027-01-26",
+  "evidence": "approved — umbrella DR-2026-12-21 承認（2026-12-21）に H5 含有・明示指示 2026-12-25「実施」・継続 2026-12-26「進めて」",
+  "renewals": []
+ },
+ "verification": {
+  "required": true,
+  "commands": [
+   "git ls-files .devin/handoff.md (空=untrack 確認)"
+  ],
+  "results": []
+ },
+ "gate_type": "normal",
+ "scope": {
+  "summary": "handoff.md cutover: git 追跡停止（untrack + ignore 追加 + gate 登録）",
+  "in_scope": [
+   ".gitignore",
+   ".devin/handoff.md",
+   ".devin/implementation_gates/handoff-h5-cutover.json"
+  ],
+  "out_of_scope": [
+   "src",
+   "tests",
+   "他ファイル全般"
+  ]
+ },
+ "risk": {
+  "level": "low",
+  "notes": "ignore 追加と untrack のみ"
+ },
+ "references": [
+  "I:/Programming/kosmos/docs/dr/DR-2026-12-21-handoff-db-migration.md"
+ ],
+ "lifecycle": {
+  "created_at": "2026-12-26",
+  "updated_at": "2026-12-26"
+ },
+ "detailed_dr": {
+  "path": "I:/Programming/kosmos/docs/dr/DR-2026-12-21-handoff-db-migration.md",
+  "required": true
+ },
+ "commit": {
+  "required_trailer": "Gate: handoff-h5-cutover"
+ }
+}

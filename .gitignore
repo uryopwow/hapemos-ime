@@ -80,3 +80,5 @@ dist/
 
 # runtime data
 /data/
+.devin/active-gate
+.devin/handoff.md
